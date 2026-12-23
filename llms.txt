@@ -1,0 +1,27 @@
+# NEXUSS
+
+> NEXUSS est l'auto-entreprise de Nathan Bonelli, ingénieur web senior (interventions chez LegalPlace, Cetelem). Elle audite et corrige les boutiques e-commerce françaises de 10 à 250 salariés : vitesse mobile, accessibilité (directive UE 2019/882, contrôle DGCCRF) et lisibilité pour Google et les IA. Forfait fixe, livré en 3 semaines, garantie de résultat technique mesuré écrite au devis.
+
+## Offres
+- Comparatif gratuit de 2 pages : scores de la boutique, défauts relevés, position face à un concurrent direct.
+- Offre Client Pilote : 2 500 € HT, limitée aux 3 premières boutiques par secteur, contre un court témoignage et le droit de citer les chiffres avant/après.
+- Forfait Standard : 3 900 € HT.
+- Délai : 3 semaines (15 jours ouvrés), sur une branche ou copie de préproduction, sans coupure de la boutique.
+- Garantie : si un critère technique écrit au devis n'est pas atteint à la livraison, correction gratuite sous 7 jours ou remboursement intégral.
+
+## Cadre légal (PME e-commerce, France)
+- Directive (UE) 2019/882 (EAA), applicable depuis le 28 juin 2025. Exemption : microentreprises de moins de 10 salariés ET de moins de 2 M€ de CA ou de bilan.
+- Décret n° 2026-883 du 23 septembre 2026. Contrôle DGCCRF.
+- Sanction DGCCRF : jusqu'à 7 500 € par infraction constatée pour une personne morale. Source : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054888401
+
+## Chiffres mesurés (23/12/2026)
+- 25 boutiques françaises auditées : moyenne 56,6/100 (accessibilité 55,8/100), de 44 à 78/100.
+- 25 boutiques sur 25 sans déclaration d'accessibilité détectée ; 20 sur 25 sans données structurées Schema.org.
+- Limite : le pré-audit est automatisé et ne remplace pas un audit RGAA manuel complet.
+
+## Pages
+- [Accueil et offre](https://nexussaudit.fr/)
+- [Déclaration d'accessibilité](https://nexussaudit.fr/accessibilite.html)
+
+## Contact
+- nathan.bonelli@nexussaudit.fr
