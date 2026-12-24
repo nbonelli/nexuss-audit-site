@@ -556,3 +556,10 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
 .diag .privacy-note{font-size:.95rem;color:var(--navy)}
 .diag .privacy-note-sm{font-size:.875rem;color:var(--muted);margin-top:.6rem}
 .diag-edito{margin-top:2.6rem}
+
+/* Guides : tableau comparatif à 4 colonnes lisible sur mobile (cartes empilées) */
+@media (max-width:760px){
+  .doc table.cmp caption{display:block;width:100%}
+  .doc table.cmp tbody th{width:100%}
+  .doc table.cmp td::before{margin-bottom:.1rem}
+}

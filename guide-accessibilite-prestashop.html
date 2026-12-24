@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibilité PrestaShop : checklist technique EAA | NEXUSS</title>
+<meta name="description" content="Checklist technique d’accessibilité pour une boutique PrestaShop française : navigation, filtres, fiche produit, tunnel de commande, modules et information sur l’accessibilité.">
+<link rel="canonical" href="https://nexussaudit.fr/guide-accessibilite-prestashop.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="NEXUSS">
+<meta property="og:title" content="Accessibilité PrestaShop : checklist technique EAA | NEXUSS">
+<meta property="og:description" content="Checklist technique d’accessibilité pour une boutique PrestaShop française : navigation, filtres, fiche produit, tunnel de commande, modules et information sur l’accessibilité.">
+<meta property="og:url" content="https://nexussaudit.fr/guide-accessibilite-prestashop.html">
+<meta property="og:image" content="https://nexussaudit.fr/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUSS, audit et correction de boutiques e-commerce en 3 semaines">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Accessibilité PrestaShop : checklist technique EAA | NEXUSS">
+<meta name="twitter:description" content="Checklist technique d’accessibilité pour une boutique PrestaShop française : navigation, filtres, fiche produit, tunnel de commande, modules et information sur l’accessibilité.">
+<meta name="twitter:image" content="https://nexussaudit.fr/assets/og-preview.png">
+<meta name="twitter:image:alt" content="NEXUSS, audit et correction de boutiques e-commerce en 3 semaines">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="describedby" href="llms.txt">
+<link rel="preload" href="assets/fonts/ibm-plex-sans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://nexussaudit.fr/guide-accessibilite-prestashop.html#page",
+      "url": "https://nexussaudit.fr/guide-accessibilite-prestashop.html",
+      "headline": "Accessibilité EAA sur PrestaShop : checklist technique pour boutiques françaises",
+      "description": "Checklist technique d’accessibilité pour une boutique PrestaShop française : navigation, filtres, fiche produit, tunnel de commande, modules et information sur l’accessibilité.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Person",
+        "name": "Nathan Bonelli"
+      },
+      "publisher": {
+        "@id": "https://nexussaudit.fr/#nexuss"
+      },
+      "image": "https://nexussaudit.fr/assets/og-preview.png",
+      "isPartOf": {
+        "@id": "https://nexussaudit.fr/#site"
+      },
+      "breadcrumb": {
+        "@id": "https://nexussaudit.fr/guide-accessibilite-prestashop.html#fil"
+      },
+      "mainEntityOfPage": "https://nexussaudit.fr/guide-accessibilite-prestashop.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nexussaudit.fr/guide-accessibilite-prestashop.html#fil",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://nexussaudit.fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://nexussaudit.fr/guides.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Accessibilité PrestaShop",
+          "item": "https://nexussaudit.fr/guide-accessibilite-prestashop.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nexussaudit.fr/guide-accessibilite-prestashop.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Une mise à jour de PrestaShop peut-elle casser l’accessibilité ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, si la mise à jour remplace un fichier de thème ou de module qui avait été corrigé. Il est utile de repasser la checklist après chaque mise à jour importante."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les modules de paiement sont-ils à vérifier ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, dès qu’ils affichent un formulaire ou une fenêtre sur votre boutique. Un client doit pouvoir choisir son moyen de paiement et valider au clavier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il refaire le thème PrestaShop ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En général non. Les corrections se font dans le thème existant et dans les réglages des modules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte la mise en conformité ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’offre Client Pilote est à 2 500 € HT au lieu de 3 900 € HT pour les 3 premières boutiques de chaque secteur. Le forfait standard est à 3 900 € HT."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nexussaudit.fr/#site",
+      "url": "https://nexussaudit.fr/",
+      "name": "NEXUSS",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@id": "https://nexussaudit.fr/#nexuss"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://nexussaudit.fr/#nexuss",
+      "name": "NEXUSS",
+      "url": "https://nexussaudit.fr/",
+      "email": "nathan.bonelli@nexussaudit.fr"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu principal</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="./" aria-label="NEXUSS, retour à l’accueil"><img src="assets/nexuss-logo-dark.svg" alt="NEXUSS, audit et performance web" width="320" height="72"></a>
+  <nav class="nav" aria-label="Navigation principale"><a class="nav-keep" href="guides.html">Guides</a><a class="nav-keep" href="diagnostic-eaa/">Diagnostic en 60&nbsp;s</a><a class="btn btn-primary btn-sm" href="./#contact">Comparatif gratuit</a></nav>
+</div></header>
+<main id="contenu" class="wrap guide" tabindex="-1">
+<nav class="breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="./">Accueil</a></li><li><a href="guides.html">Guides</a></li><li aria-current="page">Accessibilité PrestaShop</li></ol></nav>
+<article class="doc">
+  <h1>Accessibilité EAA sur PrestaShop : checklist technique pour boutiques françaises</h1>
+  <p class="chapo">Une boutique PrestaShop se juge sur son thème, ses modules et ses surcharges de fichiers. Cette checklist passe en revue la navigation, les filtres, la fiche produit, le tunnel de commande et les modules, pour repérer les blocages avant un contrôle.</p>
+  <p class="maj">Par Nathan Bonelli, ingénieur web senior. Mis à jour le 24 décembre 2026.</p>
+<h2>Ce qui rend PrestaShop particulier pour l’accessibilité</h2>
+<p>PrestaShop est très répandu chez les boutiques françaises, souvent avec un thème acheté sur la place de marché officielle puis modifié par une agence ou un développeur. Le résultat dépend donc autant du thème que des modules installés et des surcharges de fichiers. Une mise à jour du thème ou d’un module peut aussi faire revenir un défaut déjà corrigé, donc la checklist ci-dessous sert autant à corriger qu’à vérifier après chaque changement.</p>
+
+<h2>Checklist technique pour une boutique PrestaShop</h2>
+<h3>Structure et navigation</h3>
+<ul>
+  <li>La langue de la page est déclarée (<code>lang="fr"</code>) sur la boutique française et sur chaque version traduite.</li>
+  <li>Chaque type de page a un titre unique : accueil, catégorie, fiche produit, panier, commande.</li>
+  <li>Un lien « Aller au contenu » apparaît au premier appui sur Tabulation.</li>
+  <li>Le menu principal et le menu mobile s’ouvrent et se ferment au clavier, avec un état annoncé.</li>
+  <li>Le fil d’Ariane est une vraie liste de liens, lisible par un lecteur d’écran.</li>
+</ul>
+<h3>Catégories, filtres et recherche</h3>
+<ul>
+  <li>Les filtres de la navigation à facettes ont une étiquette, et le nombre de produits trouvés est annoncé après chaque choix.</li>
+  <li>La pagination indique la page courante.</li>
+  <li>Le champ de recherche a une étiquette, et les suggestions ne bloquent pas la navigation au clavier.</li>
+  <li>Les vignettes produit ont un texte alternatif utile, ou un texte vide si l’image ne fait que répéter le nom du produit écrit à côté.</li>
+</ul>
+<h3>Fiche produit et panier</h3>
+<ul>
+  <li>Les déclinaisons (taille, couleur) se choisissent au clavier et annoncent la valeur sélectionnée.</li>
+  <li>Le bouton « Ajouter au panier » confirme l’ajout par un message annoncé, sans dépendre seulement d’une animation.</li>
+  <li>Les onglets de description suivent un ordre de titres cohérent.</li>
+  <li>Dans le panier, les boutons de quantité et de suppression ont un intitulé qui nomme le produit.</li>
+</ul>
+<h3>Tunnel de commande et compte client</h3>
+<ul>
+  <li>Chaque champ du formulaire de commande a une étiquette visible, et les champs attendus utilisent <code>autocomplete</code>.</li>
+  <li>Les erreurs sont écrites près du champ, en texte, avec une indication de correction.</li>
+  <li>Les étapes de commande (adresse, livraison, paiement) indiquent l’étape en cours.</li>
+  <li>Les modules de paiement et de livraison ne piègent pas le focus dans une fenêtre intégrée.</li>
+</ul>
+<h3>Modules et information</h3>
+<ul>
+  <li>Les modules d’avis, de chat, de cookies et de newsletter se ferment au clavier.</li>
+  <li>Les contrastes des prix, promotions et boutons atteignent 4,5:1 pour le texte courant.</li>
+  <li>Le pied de page contient un lien vers la page d’information sur l’accessibilité.</li>
+</ul>
+<div class="table-scroll" role="region" aria-labelledby="cap-presta" tabindex="0">
+<table>
+  <caption id="cap-presta">Défauts souvent liés aux modules PrestaShop</caption>
+  <thead><tr><th scope="col">Zone</th><th scope="col">Défaut observé</th><th scope="col">Piste de correction</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Bandeau cookies</th><td>Bouton « Accepter » visible, refus caché ou absent, focus non géré.</td><td>Deux choix de même niveau, fermeture au clavier, focus rendu à la page.</td></tr>
+    <tr><th scope="row">Avis clients</th><td>Étoiles affichées sans texte, formulaire d’avis sans étiquette.</td><td>Note écrite en texte (« 4 sur 5 »), étiquettes sur chaque champ.</td></tr>
+    <tr><th scope="row">Diaporama d’accueil</th><td>Défilement automatique sans bouton pause, images sans alternative.</td><td>Bouton pause, commandes nommées, texte alternatif sur chaque visuel porteur d’information.</td></tr>
+    <tr><th scope="row">Sélecteur de langue ou de devise</th><td>Liste ouverte au survol seulement.</td><td>Bouton utilisable au clavier et au toucher.</td></tr>
+  </tbody>
+</table>
+</div>
+<h2>Ordre de correction conseillé</h2>
+<ol>
+  <li>Commencez par le tunnel de commande, parce qu’un blocage à cette étape empêche directement l’achat.</li>
+  <li>Traitez ensuite la fiche produit et le panier, puis les catégories et les filtres.</li>
+  <li>Terminez par les modules périphériques et la page d’information sur l’accessibilité.</li>
+  <li>Gardez la checklist pour la repasser après chaque mise à jour de thème ou de module.</li>
+</ol>
+<p>Pour le cadre général propre à cette plateforme, voir aussi <a href="accessibilite-prestashop-conformite-eaa/">Conformité accessibilité PrestaShop</a>.</p>
+<h2>Ce que propose NEXUSS</h2>
+<p>NEXUSS corrige votre boutique dans son code existant, sans widget ni surcouche d’accessibilité. L’intervention dure 3 semaines (15 jours ouvrés) et se fait sur une branche ou une copie de préproduction, donc votre boutique reste en ligne.</p>
+<ul>
+  <li><strong>Offre Client Pilote : 2 500 € HT</strong> au lieu de 3 900 € HT, pour les 3 premières boutiques de chaque secteur, en échange d’un court témoignage et du droit de citer les chiffres avant/après.</li>
+  <li><strong>Forfait Standard : 3 900 € HT</strong>, une fois les places pilotes du secteur prises.</li>
+  <li><strong>Garantie de résultat technique mesuré</strong> : les critères de réussite sont écrits au devis. Si l’un d’eux n’est pas atteint à la livraison, la correction est gratuite sous 7 jours ou vous êtes remboursé intégralement.</li>
+</ul>
+<p>Avant tout engagement, vous recevez un comparatif gratuit de 2 pages : vos mesures sur mobile, votre position face à un concurrent direct et 3 priorités expliquées sans jargon. Aucun chiffre d’affaires n’est promis, parce que seuls les scores techniques se mesurent avant et après.</p>
+<section class="faq" aria-labelledby="t-faq"><h2 id="t-faq">Questions fréquentes</h2>
+<details><summary>Une mise à jour de PrestaShop peut-elle casser l’accessibilité ?</summary><p>Oui, si la mise à jour remplace un fichier de thème ou de module qui avait été corrigé. Il est utile de repasser la checklist après chaque mise à jour importante.</p></details>
+<details><summary>Les modules de paiement sont-ils à vérifier ?</summary><p>Oui, dès qu’ils affichent un formulaire ou une fenêtre sur votre boutique. Un client doit pouvoir choisir son moyen de paiement et valider au clavier.</p></details>
+<details><summary>Faut-il refaire le thème PrestaShop ?</summary><p>En général non. Les corrections se font dans le thème existant et dans les réglages des modules.</p></details>
+<details><summary>Combien coûte la mise en conformité ?</summary><p>L’offre Client Pilote est à 2 500 € HT au lieu de 3 900 € HT pour les 3 premières boutiques de chaque secteur. Le forfait standard est à 3 900 € HT.</p></details>
+</section>
+<p class="src-line">Sources : <a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/professionnels-vos-produits-et-services-doivent-etre-conformes-la-directive-accessibilite" rel="noopener">DGCCRF, fiche pratique directive Accessibilité</a>, <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054888401" rel="noopener">Légifrance, décret n° 2026-883 du 23 septembre 2026</a>, <a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-e-commerce/accessibilite-des-sites-de-e-commerce" rel="noopener">France Num, accessibilité des sites e-commerce</a>. Ces pages donnent une information générale et ne remplacent pas un avis juridique.</p>
+<aside class="cta-box" aria-labelledby="t-cta">
+  <h2 id="t-cta">Sachez où en est votre boutique avant un contrôle</h2>
+  <p>Répondez à 5 questions en 60 secondes pour connaître votre statut, ou demandez directement votre pré-audit PDF personnalisé de 2 pages. Vous le recevez sous 24&nbsp;h, gratuitement et sans engagement.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="diagnostic-eaa/">Faire le diagnostic en 60&nbsp;secondes</a><a class="btn btn-ghost" href="./#contact">Demander mon pré-audit PDF (2&nbsp;pages)</a></div>
+</aside>
+<nav class="related" aria-labelledby="t-rel"><h2 id="t-rel">À lire aussi</h2><ul><li><a href="accessibilite-prestashop-conformite-eaa/">Conformité accessibilité PrestaShop</a></li><li><a href="guide-accessibilite-shopify.html">Accessibilité Shopify : erreurs de thème</a></li><li><a href="guide-accessibilite-woocommerce.html">Accessibilité WooCommerce : thèmes, filtres et tunnel d’achat</a></li><li><a href="guide-declaration-accessibilite-rgaa.html">Rédiger une déclaration d’accessibilité e-commerce</a></li><li><a href="guide-vitesse-mobile-conversion-ecommerce.html">Vitesse mobile et accessibilité</a></li><li><a href="guides.html">Tous les guides NEXUSS</a></li></ul></nav>
+</article>
+</main>
+<footer><div class="wrap"><img src="assets/nexuss-logo-light.svg" alt="NEXUSS, audit et performance web" width="320" height="72"><span>NEXUSS, auto-entreprise de Nathan Bonelli</span><nav class="footer-links" aria-label="Informations légales"><a href="./">Accueil</a><a href="guides.html">Guides</a><a href="diagnostic-eaa/">Diagnostic accessibilité</a><a href="accessibilite.html">Accessibilité</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU &amp; Confidentialité</a><a href="cgv.html">CGV</a></nav></div></footer>
+<script>
+  document.querySelector(".skip").addEventListener("click", function () {
+    window.setTimeout(function () { document.getElementById("contenu").focus({ preventScroll: true }); }, 0);
+  });
+</script>
+</body>
+</html>
