@@ -32,5 +32,13 @@
 - [CGU et politique de confidentialité (RGPD)](https://nexussaudit.fr/cgu.html)
 - [CGV B2B](https://nexussaudit.fr/cgv.html)
 
+## Diagnostic et guides pour dirigeants
+- [Diagnostic accessibilité en 60 secondes](https://nexussaudit.fr/diagnostic-eaa/) : 5 questions pour savoir si une boutique est soumise au décret n° 2026-883 et au contrôle DGCCRF, ce qu'elle risque et ses 3 priorités selon sa plateforme. Indicatif, sans mesure technique.
+- [Sanctions accessibilité e-commerce DGCCRF](https://nexussaudit.fr/sanctions-accessibilite-dgccrf-ecommerce/) : seuils 10 salariés / 2 M€, 7 500 € par infraction, 15 000 € en récidive, amendes cumulatives.
+- [Accessibilité Shopify](https://nexussaudit.fr/accessibilite-shopify-conformite-eaa/)
+- [Accessibilité PrestaShop](https://nexussaudit.fr/accessibilite-prestashop-conformite-eaa/)
+- [Accessibilité WooCommerce](https://nexussaudit.fr/accessibilite-woocommerce-conformite-eaa/)
+- [Déclaration d'accessibilité e-commerce](https://nexussaudit.fr/declaration-accessibilite-ecommerce/)
+
 ## Contact
 - nathan.bonelli@nexussaudit.fr
