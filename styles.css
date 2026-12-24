@@ -480,3 +480,79 @@ footer a[aria-current="page"]{text-decoration:underline;text-decoration-thicknes
 
 /* Pied de page : liens légaux */
 footer .footer-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+/* Pages dirigeants (diagnostic EAA et guides SEO), ajoutées le 24 décembre 2026 */
+.guides-band{background:var(--slate-50);border-top:1px solid var(--rule);padding:2.6rem 0}
+.guides-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem 3rem;align-items:start}
+.guides-band h2{font-size:1.5rem}
+.guides-band .guides-k{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+.guides-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.2rem 1.6rem}
+.guides-list a{display:inline-flex;align-items:center;min-height:32px;padding:.3rem 0}
+@media (max-width:760px){.guides-grid{grid-template-columns:minmax(0,1fr)}}
+
+.breadcrumb{font-size:.875rem;color:var(--muted);margin:0 0 1.2rem}
+.breadcrumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem .5rem}
+.breadcrumb li+li::before{content:"/";margin-right:.5rem;color:var(--slate-500)}
+.guide{padding-block:2.4rem 4rem}
+.guide .doc{padding-block:0;max-width:48rem}
+.guide h1{font-size:clamp(1.9rem,1.5rem + 1.6vw,2.7rem);margin-bottom:.7rem}
+.guide .chapo{font-size:1.2rem;color:var(--navy);line-height:1.5}
+.guide .maj{font-size:.875rem;color:var(--muted)}
+.guide h2{font-size:clamp(1.4rem,1.2rem + .7vw,1.75rem);margin-top:2.4rem}
+.guide h3{margin-top:1.6rem}
+.guide ul,.guide ol{padding-left:1.3rem;margin:0 0 1rem}
+.guide li{margin-bottom:.45rem}
+.guide .faq{margin-top:2.6rem}
+.guide .faq h2{margin-top:0;font-size:1.4rem}
+.callout{border-left:3px solid var(--amber);background:var(--slate-50);padding:.9rem 1.1rem;margin:1.4rem 0}
+.callout p:last-child{margin-bottom:0}
+.cta-box{background:var(--navy);color:var(--slate-200);padding:1.6rem 1.5rem;margin:2.4rem 0 0;border-radius:var(--r)}
+.cta-box h2{color:#fff;margin-top:0;font-size:1.45rem}
+.cta-box a:not(.btn){color:#fff}
+.cta-box .btn-primary{color:var(--navy)}
+.cta-box .btn-primary:hover{color:#fff}
+.cta-box .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+.cta-box .btn-ghost{color:#fff;border-color:var(--slate-400)}
+.cta-box .btn-ghost:hover{border-color:#fff;color:#fff}
+.related{margin-top:2.6rem;border-top:1px solid var(--rule);padding-top:1.4rem}
+.related h2{margin-top:0;font-size:1.25rem}
+.related ul{list-style:none;padding:0}
+.related li{margin-bottom:.3rem}
+@media (max-width:480px){.cta-box .btn{width:100%;white-space:normal;text-align:center;line-height:1.3}}
+
+/* Diagnostic dirigeant */
+.diag{max-width:44rem}
+.diag-progress{font-family:var(--mono);font-size:.875rem;color:var(--muted);margin:0 0 .5rem}
+.diag-bar{height:4px;background:var(--slate-200);margin:0 0 1.6rem;border-radius:2px;overflow:hidden}
+.diag-bar i{display:block;height:100%;background:var(--navy);width:var(--p,20%);transition:width .2s var(--ease-out)}
+.diag fieldset{border:0;margin:0;padding:0;min-width:0}
+.diag legend{font-size:clamp(1.3rem,1.1rem + .8vw,1.6rem);font-weight:600;color:var(--navy);line-height:1.25;padding:0;margin:0 0 .4rem}
+.diag .q-help{color:var(--muted);font-size:.95rem;margin:0 0 1rem}
+.diag .choices{display:grid;gap:.6rem;margin:0 0 1.2rem}
+.diag .choice{position:relative;display:flex;align-items:center;gap:.8rem;border:1px solid var(--slate-300);border-radius:var(--r);padding:.9rem 1rem;min-height:52px;cursor:pointer;color:var(--navy);background:#fff}
+.diag .choice:hover{border-color:var(--navy)}
+.diag .choice input{width:1.2rem;height:1.2rem;margin:0;accent-color:var(--navy);flex:none}
+.diag .choice:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:var(--slate-50)}
+.diag .choice:has(input:focus-visible){outline:3px solid var(--amber);outline-offset:3px}
+.diag-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.diag .field-error{color:#B91C1C;font-weight:500;margin:.2rem 0 1rem}
+.diag-step[hidden],.diag-result[hidden]{display:none}
+.result-status{border:1px solid var(--slate-300);border-top:4px solid var(--navy);padding:1.2rem 1.3rem;margin:0 0 1.6rem;background:var(--slate-50)}
+.result-status.soumis,.result-status.grand{border-top-color:var(--amber-hover)}
+.result-status h2{font-size:1.45rem;margin-bottom:.5rem}
+.result-status p:last-child{margin-bottom:0}
+.diag-result h3{margin-top:1.8rem}
+.recap{width:100%;border-collapse:collapse;font-size:.95rem;margin:.4rem 0 1rem}
+.recap th,.recap td{border-bottom:1px solid var(--rule);padding:.5rem .4rem;text-align:left;vertical-align:top}
+.recap th{color:var(--navy);font-weight:600;width:45%}
+.mail-fallback{margin-top:1rem;font-size:.95rem}
+.mail-fallback code{font-family:var(--mono);background:var(--slate-100);padding:.1rem .35rem;border-radius:2px;overflow-wrap:break-word}
+.noscript-note{border:1px solid var(--slate-300);padding:1rem 1.1rem;margin:1rem 0}
+
+/* Boutons longs du diagnostic et des guides : retour à la ligne sur petit écran */
+@media (max-width:560px){.diag .btn,.cta-box .btn{white-space:normal;text-align:center;line-height:1.3;max-width:100%}.diag .diag-actions .btn-primary{width:100%}}
+[hidden]{display:none!important}
+
+/* Mention confidentialité du diagnostic */
+.diag .privacy-note{font-size:.95rem;color:var(--navy)}
+.diag .privacy-note-sm{font-size:.875rem;color:var(--muted);margin-top:.6rem}
+.diag-edito{margin-top:2.6rem}
