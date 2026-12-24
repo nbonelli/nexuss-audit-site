@@ -73,10 +73,11 @@ a:hover{color:var(--amber-hover)}
 .sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--rule);background:var(--navy);color:#fff}
 .sheet-head strong{font-weight:600;font-size:1rem;color:#fff}
 .sheet-head span{font-family:var(--mono);font-size:.8rem;color:var(--slate-300)}
-.switch{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
-.switch button{appearance:none;border:0;background:var(--slate-50);font:500 .95rem/1 var(--sans);color:var(--slate-600);padding:.9rem .5rem;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s ease,background-color .15s ease,border-color .15s ease}
-.switch button+button{border-left:1px solid var(--rule)}
-.switch button[aria-pressed="true"]{background:var(--white);color:var(--navy);border-bottom-color:var(--amber)}
+.nw{white-space:nowrap}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:.4rem .4rem 0;background:#E8EEF5;border-bottom:1px solid var(--slate-300)}
+.switch button{appearance:none;border:0;border-bottom:3px solid transparent;border-radius:4px 4px 0 0;background:transparent;font:500 .95rem/1 var(--sans);color:var(--slate-700);padding:.85rem .5rem;cursor:pointer;white-space:nowrap;transition:color .15s ease,background-color .15s ease,border-color .15s ease}
+.switch button:hover{color:var(--navy);background:rgba(255,255,255,.55)}
+.switch button[aria-pressed="true"],.switch button[aria-pressed="true"]:hover{background:var(--white);color:var(--navy);font-weight:700;border-bottom-color:var(--amber);box-shadow:0 -1px 0 var(--slate-300),1px 0 0 var(--slate-300),-1px 0 0 var(--slate-300)}
 .sheet table{width:100%;border-collapse:collapse}
 .sheet th,.sheet td{padding:.85rem 1.25rem;text-align:left;vertical-align:middle;border-bottom:1px solid var(--rule)}
 .sheet thead th{font-size:.8rem;font-weight:500;color:var(--muted);background:var(--slate-50)}

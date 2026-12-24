@@ -22,7 +22,7 @@
         setState(sheet.dataset.state === b.dataset.view ? "comparer" : b.dataset.view);
       });
     });
-    setState("comparer");
+    setState("apres");
   }
 
   /* Benchmark : un point par boutique, axe de 40 à 100 */
