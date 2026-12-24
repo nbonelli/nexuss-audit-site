@@ -44,12 +44,9 @@
       d.className = "dot";
       var same = scores.slice(0, i).filter(function (x) { return x === s; }).length;
       d.style.setProperty("--x", pos(s) + "%");
+      d.classList.add(s < 60 ? "low" : s < 85 ? "mid" : "ok");
       if (same) d.style.marginTop = (-7 - same * 11) + "px";
       strip.appendChild(d);
-    });
-    document.querySelectorAll(".strip .mark").forEach(function (mk) {
-      var label = mk.querySelector("span");
-      if (label && parseFloat(mk.style.getPropertyValue("--x")) > 60) { label.style.left = "auto"; label.style.right = ".45rem"; }
     });
   }
 

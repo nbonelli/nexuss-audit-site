@@ -131,15 +131,41 @@ table.cmp .price{font-family:var(--sans);font-weight:600;font-variant-numeric:ta
 .bench-stats .v{font-family:var(--mono);font-weight:600;font-size:2rem;color:var(--navy);line-height:1.1}
 .bench-stats .v small{font-size:1rem;font-weight:400;color:var(--muted)}
 .bench-stats .l{font-size:.9rem;color:var(--slate-600);margin-top:.25rem}
-.strip{position:relative;padding:2.2rem 0 2.4rem}
+.strip{position:relative;margin-top:3.4rem;padding:2.6rem 0 2.2rem}
+.strip-zones{position:absolute;inset:0;display:block}
+.strip-zones .zone{position:absolute;top:0;bottom:0;border-left:1px solid var(--slate-300)}
+.strip-zones .zone:first-child{border-left:0}
+.strip-zones .z-low{background:#FBEDEA}
+.strip-zones .z-mid{background:#FDF4E3}
+.strip-zones .z-goal{background:#E8EEF5;border-left:2px solid var(--navy)}
+.strip-heads{position:absolute;left:0;right:0;bottom:100%;height:1.6rem}
+.strip-heads span{position:absolute;bottom:.35rem;text-align:center;font-family:var(--mono);font-size:.78rem;font-weight:500;white-space:nowrap}
+.strip-heads .h-low{color:#8F2D1C}
+.strip-heads .h-mid{color:var(--amber-ink)}
+.strip-heads .h-goal{color:var(--navy)}
 .strip-line{position:relative;height:2px;background:var(--slate-300)}
 .strip .dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--slate-500);border:2px solid #fff;box-shadow:0 0 0 1px var(--slate-400);left:var(--x)}
-.strip .mark{position:absolute;top:-1.9rem;bottom:-2rem;left:var(--x);border-left:2px solid var(--navy)}
-.strip .mark.avg{border-left:2px dashed var(--amber-ink)}
-.strip .mark span{position:absolute;top:-.2rem;left:.45rem;white-space:nowrap;font-family:var(--mono);font-size:.8rem;color:var(--navy);font-weight:500}
-.strip .mark.avg span{top:auto;bottom:-.2rem;color:var(--amber-ink)}
-.strip .tick{position:absolute;top:2.3rem;left:var(--x);transform:translateX(-50%);font-family:var(--mono);font-size:.78rem;color:var(--muted)}
-.strip-axis{position:relative;height:1.2rem}
+.strip .dot.low{background:#B23A26;box-shadow:0 0 0 1px #8F2D1C}
+.strip .dot.mid{background:#D97706;box-shadow:0 0 0 1px var(--amber-ink)}
+.strip .dot.ok{background:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.strip .mark{position:absolute;top:0;bottom:-3.1rem;left:var(--x);border-left:2px solid var(--navy)}
+.strip .mark.avg{border-left:2px dashed var(--navy-3)}
+.strip .avg-label{position:absolute;top:100%;margin-top:3.3rem;left:var(--x);transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:.8rem;color:var(--navy);font-weight:500}
+.strip-axis{position:relative;height:3.1rem;margin-top:.35rem}
+.strip-axis .tick{position:absolute;top:.45rem;left:var(--x);transform:translateX(-50%);font-family:var(--mono);font-size:.78rem;color:var(--slate-600)}
+.strip-axis .tick::before{content:"";position:absolute;top:-.8rem;left:50%;width:1px;height:.45rem;background:var(--slate-400)}
+.strip-axis .tick:first-child{transform:none}
+.strip-axis .tick:first-child::before{left:0}
+.strip-axis .tick:last-child{transform:translateX(-100%)}
+.strip-axis .tick:last-child::before{left:auto;right:0}
+.strip-legend{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.9rem;color:var(--slate-700)}
+.strip-legend li{display:flex;align-items:center;gap:.5rem}
+.strip-legend strong{font-weight:600;color:var(--navy)}
+.strip-legend .key{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid #fff}
+.strip-legend .k-low{background:#B23A26;box-shadow:0 0 0 1px #8F2D1C}
+.strip-legend .k-mid{background:#D97706;box-shadow:0 0 0 1px var(--amber-ink)}
+.strip-legend .k-goal{background:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.strip-note{margin-top:.7rem}
 
 /* Offre */
 .offer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid var(--slate-300);border-radius:6px;overflow:hidden}
@@ -248,7 +274,12 @@ footer img{width:130px}
   .sheet th,.sheet td{padding:.75rem .9rem}
   .sheet td.v{font-size:1rem}
   .hero-actions .btn{width:100%}
-  .strip .mark span{font-size:.72rem}
+}
+
+@media (max-width:480px){
+  .strip-heads span{font-size:.7rem}
+  .strip .avg-label{font-size:.72rem}
+  .strip-axis .tick{font-size:.72rem}
 }
 
 /* Mobile : le formulaire ne doit jamais dépasser la largeur de l'écran */

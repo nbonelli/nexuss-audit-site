@@ -258,26 +258,43 @@
     </div>
 
     <div class="bench reveal">
-      <h3>Les 25 boutiques françaises auditées, score global NEXUSS</h3>
-      <p class="src-line">Mesures du 23 décembre 2026, même moteur et mêmes conditions mobiles. Chaque point est une boutique, sans nom.</p>
+      <h3>Où se situent 25 boutiques françaises en ligne aujourd’hui ?</h3>
+      <p class="src-line">Chaque point représente une boutique mesurée sur smartphone le 23 décembre 2026 (note sur 100 : rapidité, SEO, accessibilité). Plus un point est à droite, meilleur est le site. Aucune des 25 n’atteint notre objectif de 85/100.</p>
       <div class="bench-stats">
         <div><div class="v">56,6<small>/100</small></div><div class="l">Moyenne des 25 boutiques</div></div>
         <div><div class="v">55,8<small>/100</small></div><div class="l">Moyenne en accessibilité</div></div>
         <div><div class="v">44 à 78</div><div class="l">De la note la plus basse à la plus haute</div></div>
       </div>
-      <div class="strip" role="img" aria-label="Répartition des scores globaux des 25 boutiques, de 44 à 78 sur 100, moyenne 56,6. Objectif inscrit au devis : plus de 85.">
+      <div class="strip" role="img" aria-label="Répartition des scores globaux des 25 boutiques, de 44 à 78 sur 100, moyenne 56,6. 18 boutiques sont sous 60 (à corriger), 7 boutiques sont entre 60 et 84 (à améliorer). Objectif inscrit au devis : 85 ou plus, atteint par aucune des 25 boutiques.">
+        <div class="strip-zones" aria-hidden="true">
+          <div class="zone z-low" style="left:0;width:33.333%"></div>
+          <div class="zone z-mid" style="left:33.333%;width:41.667%"></div>
+          <div class="zone z-goal" style="left:75%;width:25%"></div>
+        </div>
+        <div class="strip-heads" aria-hidden="true">
+          <span class="h-low" style="left:0;width:33.333%">À corriger</span>
+          <span class="h-mid" style="left:33.333%;width:41.667%">À améliorer</span>
+          <span class="h-goal" style="left:75%;width:25%">Objectif 85+</span>
+        </div>
         <div class="strip-line" id="strip"></div>
-        <div class="mark avg" style="--x:27.7%"><span>moyenne 56,6</span></div>
-        <div class="mark" style="--x:75%"><span>objectif devis &gt; 85</span></div>
+        <div class="mark avg" style="--x:27.667%"></div>
+        <span class="avg-label" aria-hidden="true" style="--x:27.667%">moyenne 56,6</span>
       </div>
-      <div class="strip-axis" aria-hidden="true" style="position:relative">
-        <span class="tick" style="--x:0%;position:absolute;font-family:var(--mono);font-size:.78rem;color:var(--slate-600);transform:translateX(-50%)">40</span>
-        <span class="tick" style="--x:25%;position:absolute;font-family:var(--mono);font-size:.78rem;color:var(--slate-600);transform:translateX(-50%)">50</span>
-        <span class="tick" style="--x:50%;position:absolute;font-family:var(--mono);font-size:.78rem;color:var(--slate-600);transform:translateX(-50%)">60</span>
-        <span class="tick" style="--x:75%;position:absolute;font-family:var(--mono);font-size:.78rem;color:var(--slate-600);transform:translateX(-50%)">70</span>
-        <span class="tick" style="--x:100%;position:absolute;font-family:var(--mono);font-size:.78rem;color:var(--slate-600);transform:translateX(-50%)">80</span>
+      <div class="strip-axis" aria-hidden="true">
+        <span class="tick" style="--x:0%">40</span>
+        <span class="tick" style="--x:16.667%">50</span>
+        <span class="tick" style="--x:33.333%">60</span>
+        <span class="tick" style="--x:50%">70</span>
+        <span class="tick" style="--x:66.667%">80</span>
+        <span class="tick" style="--x:83.333%">90</span>
+        <span class="tick" style="--x:100%">100</span>
       </div>
-      <p class="src-line" style="margin-top:1.4rem">Axe gradué de 40 à 100. Le repère « objectif devis &gt; 85 » est placé à l’échelle : aucune des 25 boutiques mesurées ne l’atteint aujourd’hui.</p>
+      <ul class="strip-legend">
+        <li><span class="key k-low" aria-hidden="true"></span><strong>Moins de 60 : à corriger</strong>, 18 boutiques</li>
+        <li><span class="key k-mid" aria-hidden="true"></span><strong>60 à 84 : à améliorer</strong>, 7 boutiques</li>
+        <li><span class="key k-goal" aria-hidden="true"></span><strong>85 et plus : objectif devis NEXUSS</strong>, 0 boutique</li>
+      </ul>
+      <p class="src-line strip-note">Lecture : l’axe va de 40 à 100. La ligne pointillée marque la moyenne (56,6). La zone « Objectif » commence à 85, le score visé et écrit au devis.</p>
       <details class="bench-data">
         <summary>Voir les 25 scores en tableau</summary>
         <table>
