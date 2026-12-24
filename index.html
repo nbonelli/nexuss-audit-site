@@ -70,7 +70,7 @@
     <nav class="nav" aria-label="Navigation principale">
       <a href="#pourquoi">Pourquoi agir</a>
       <a href="#comparatif">Agence ou NEXUSS</a>
-      <a href="#simulateur">Simulateur</a>
+      <a href="#livrable">Aperçu du livrable</a>
       <a href="#offre">Offre</a>
       <a href="#sources">Sources</a>
       <a class="btn btn-primary btn-sm" href="#contact">Comparatif gratuit</a>
@@ -88,7 +88,7 @@
       <p class="lead">Je mesure votre boutique, je corrige le code sur une copie de préproduction, puis je vous remets les mesures avant et après. Un prix fixe, un seul interlocuteur, aucune coupure de votre boutique.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact">Demander mon comparatif gratuit (2&nbsp;pages)</a>
-        <a class="btn btn-ghost" href="#offre">Voir l’offre et la garantie</a>
+        <a class="btn btn-ghost" href="mailto:nathan.bonelli@nexussaudit.fr?subject=R%C3%A9servation%2015%20min%20apr%C3%A8s%20comparatif">Déjà reçu votre comparatif ? Réserver 15&nbsp;min</a>
       </div>
       <p class="placeholder-note">Pour les boutiques en ligne de 10 à 250 salariés. Réponse sous 48&nbsp;h ouvrées.</p>
       <ul class="credibility">
@@ -128,6 +128,13 @@
       </table>
       <figcaption class="sheet-foot"><p><strong>Avant mesuré</strong> : relevé du 23 décembre 2026 sur les 25 boutiques auditées (moyennes du score global et de l’accessibilité, nombre de boutiques où un lien « Déclaration d’accessibilité » a été détecté). <strong>Objectif écrit au devis</strong> : valeurs visées, fixées avec vous et vérifiées par une nouvelle mesure à la livraison. Ce ne sont pas des résultats clients déjà obtenus.</p></figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="identite" aria-label="Qui réalise l’audit">
+  <div class="wrap identite-in">
+    <p class="identite-k">Votre interlocuteur</p>
+    <p class="identite-txt"><strong>Nathan Bonelli</strong>, ingénieur web senior (diplômé EPITA, interventions chez LegalPlace et Cetelem), basé en France, 0 sous-traitance. La personne qui mesure votre boutique est celle qui écrit les corrections.</p>
   </div>
 </section>
 
@@ -199,41 +206,54 @@
   </div>
 </section>
 
-<section id="simulateur" aria-labelledby="t-simulateur">
+<section id="livrable" aria-labelledby="t-livrable">
   <div class="wrap">
     <div class="section-head">
       <p class="index">03</p>
-      <h2 id="t-simulateur">Simulateur d’impact et benchmark des 25 boutiques</h2>
-      <p>Une estimation volontairement prudente de ce qu’un mobile plus rapide peut représenter sur un an, puis la position réelle des 25 boutiques mesurées.</p>
+      <h2 id="t-livrable">Aperçu du livrable (2 pages)</h2>
+      <p>Le comparatif gratuit est un diagnostic de 2 pages, gratuit et sans engagement. Voici exactement ce qu’il contient, pour que vous jugiez sur pièces avant tout échange.</p>
     </div>
-    <div class="sim reveal">
-      <form class="sim-form" onsubmit="return false" aria-label="Paramètres du simulateur">
-        <p class="vh" id="sim-aide">Réglez la valeur avec les flèches du clavier. Le gain annuel estimé se met à jour automatiquement.</p>
-        <div class="field">
-          <label for="ca">Chiffre d’affaires mensuel <output id="ca-o" for="ca">120 000 €</output></label>
-          <input type="range" id="ca" min="20000" max="1000000" step="10000" value="120000" aria-valuetext="120 000 €" aria-describedby="sim-aide">
-          <div class="range-scale" aria-hidden="true"><span>20 000 €</span><span>1 000 000 €</span></div>
-        </div>
-        <div class="field">
-          <label for="panier">Panier moyen <output id="panier-o" for="panier">75 €</output></label>
-          <input type="range" id="panier" min="20" max="400" step="5" value="75" aria-valuetext="75 €" aria-describedby="sim-aide">
-          <div class="range-scale" aria-hidden="true"><span>20 €</span><span>400 €</span></div>
-        </div>
-        <div class="field">
-          <label for="mobile">Part du trafic sur mobile <output id="mobile-o" for="mobile">70 %</output></label>
-          <input type="range" id="mobile" min="30" max="95" step="1" value="70" aria-valuetext="70 %" aria-describedby="sim-aide">
-          <div class="range-scale" aria-hidden="true"><span>30 %</span><span>95 %</span></div>
-        </div>
-      </form>
-      <div class="sim-out">
-        <p class="k">Gain annuel estimé, fourchette prudente</p>
-        <p class="big" aria-live="polite"><span id="gain">+6 300 à +12 600 €</span></p>
-        <dl>
-          <dt>Commandes par mois (estimation)</dt><dd id="cmd">2 000</dd>
-          <dt>Dont commandes sur mobile</dt><dd id="cmdm">1 400</dd>
-          <dt>Hypothèse de hausse retenue</dt><dd>+0,5 % à +1 %</dd>
-        </dl>
-        <p class="hyp">Calcul : chiffre d’affaires mensuel × part mobile × 12 × 0,5 % à 1 %. Cette hypothèse est 8 à 9 fois plus basse que les gains publiés par Vodafone (+8 % de ventes) et Google/Deloitte (+9,2 % de panier moyen). C’est une estimation, pas un engagement : la garantie NEXUSS porte sur des critères techniques mesurés, pas sur le chiffre d’affaires.</p>
+    <div class="livrable reveal">
+      <ol class="livrable-list">
+        <li>
+          <p class="livrable-n" aria-hidden="true">01</p>
+          <h3>Mesures réelles sur mobile</h3>
+          <p>Vos scores techniques (rapidité mobile, accessibilité, lisibilité pour Google et les IA), relevés à une date précise avec Lighthouse, axe-core et le moteur NEXUSS.</p>
+        </li>
+        <li>
+          <p class="livrable-n" aria-hidden="true">02</p>
+          <h3>Comparaison chiffrée face à 1 concurrent direct</h3>
+          <p>Vos scores techniques mis côte à côte avec ceux d’un concurrent direct, mesurés le même jour et dans les mêmes conditions.</p>
+        </li>
+        <li>
+          <p class="livrable-n" aria-hidden="true">03</p>
+          <h3>3 priorités corrigibles sans refonte</h3>
+          <p>Les trois défauts techniques les plus pénalisants, expliqués simplement, avec la correction possible dans votre code existant.</p>
+        </li>
+        <li>
+          <p class="livrable-n" aria-hidden="true">04</p>
+          <h3>Cadre légal factuel</h3>
+          <p>Un rappel sourcé des obligations d’accessibilité applicables aux boutiques en ligne (directive (UE) 2019/882, décret n° 2026-883 du 23 septembre 2026, contrôle DGCCRF).</p>
+        </li>
+      </ol>
+      <div class="livrable-side">
+        <figure class="pages-mock" aria-labelledby="cap-mock">
+          <div class="mock-page" aria-hidden="true">
+            <span class="mock-k">Page 1</span>
+            <span class="mock-line w80"></span><span class="mock-line w60"></span>
+            <span class="mock-scores"><span>Vitesse</span><span>Accessibilité</span><span>Score global</span></span>
+            <span class="mock-line w90"></span><span class="mock-line w70"></span><span class="mock-line w50"></span>
+          </div>
+          <div class="mock-page" aria-hidden="true">
+            <span class="mock-k">Page 2</span>
+            <span class="mock-line w70"></span>
+            <span class="mock-duo"><span>Votre boutique</span><span>Concurrent</span></span>
+            <span class="mock-line w90"></span><span class="mock-line w80"></span><span class="mock-line w60"></span>
+          </div>
+          <figcaption id="cap-mock">Schéma des 2 pages : relevé de votre boutique, puis comparaison avec un concurrent direct et priorités.</figcaption>
+        </figure>
+        <p class="no-promise"><strong>Aucune promesse de chiffre d’affaires</strong> : uniquement des scores techniques mesurables avant et après intervention.</p>
+        <a class="btn btn-primary" href="#contact">Demander mon comparatif gratuit (2&nbsp;pages)</a>
       </div>
     </div>
 
@@ -290,7 +310,11 @@
           <li>Corrections dans votre code existant, sans widget ni surcouche</li>
           <li>Rapport avant/après mesuré avec le même moteur</li>
         </ul>
-        <a class="btn btn-primary" href="#contact">Demander mon comparatif gratuit (2&nbsp;pages)</a>
+        <p class="pilot-why"><strong>Pourquoi 2&#8239;500&#8239;€ HT au lieu de 3&#8239;900&#8239;€ HT</strong> : ce tarif est réservé aux 3 premiers dossiers pilotes, en échange d’un témoignage vérifié publié après la mesure finale.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">Demander mon comparatif gratuit (2&nbsp;pages)</a>
+          <a class="btn btn-ghost" href="mailto:nathan.bonelli@nexussaudit.fr?subject=R%C3%A9servation%2015%20min%20apr%C3%A8s%20comparatif">Déjà reçu votre comparatif ? Réserver 15&nbsp;min</a>
+        </div>
         <div class="std"><div><strong>Forfait Standard</strong><br><span class="src-line">Une fois les places pilotes du secteur prises</span></div><div class="p">3&#8239;900&#8239;€ HT</div></div>
       </div>
       <div class="offer-side">
@@ -310,6 +334,13 @@
         </div>
       </div>
     </div>
+
+    <ul class="garanties-op reveal" aria-label="Garanties opérationnelles">
+      <li><strong>Branche Git / préproduction uniquement</strong><span>Aucune modification directe de votre boutique en ligne.</span></li>
+      <li><strong>Validation conjointe avant mise en ligne</strong><span>Rien n’est publié sans votre accord écrit.</span></li>
+      <li><strong>Acompte 40 %, solde 60 % après mesure validée</strong><span>Le solde n’est dû qu’une fois les mesures avant/après vérifiées.</span></li>
+    </ul>
+    <p class="b2b-note">Prestation réservée aux professionnels (B2B), encadrée par nos <a href="cgv.html">CGV</a>.</p>
 
     <ol class="steps reveal">
       <li><h3>Audit et accès de travail</h3><p>Semaine 1. Mesure de départ, puis accès temporaire à votre code ou back-office, sur une branche ou une copie de préproduction.</p></li>
@@ -407,6 +438,7 @@
       <button class="btn btn-primary" type="submit">Demander mon comparatif gratuit (2&nbsp;pages)</button>
       <p class="hint">Le bouton ouvre votre logiciel de messagerie avec la demande déjà rédigée. Rien n’est envoyé sans votre validation.</p>
       <p class="status" id="statut" role="status" aria-live="polite"></p>
+      <p class="b2b-note">Prestation réservée aux professionnels (B2B), encadrée par nos <a href="cgv.html">CGV</a>. Vos données servent uniquement à répondre à votre demande (<a href="cgu.html">confidentialité</a>).</p>
     </form>
   </div>
 </section>
@@ -416,7 +448,7 @@
   <div class="wrap">
     <img src="assets/nexuss-logo-light.svg" alt="NEXUSS, audit et performance web" width="320" height="72">
     <span>NEXUSS, auto-entreprise de Nathan Bonelli</span>
-    <span><a href="accessibilite.html">Déclaration d’accessibilité</a> &nbsp; <a href="llms.txt">llms.txt</a></span>
+    <nav class="footer-links" aria-label="Informations légales"><a href="accessibilite.html">Accessibilité</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU &amp; Confidentialité</a><a href="cgv.html">CGV</a></nav>
   </div>
 </footer>
 <script src="app.js" defer></script>

@@ -3,8 +3,6 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
-  var fmt = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
-  var fmt1 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   /* Relevé avant / après */
   var sheet = $("releve");
@@ -25,46 +23,6 @@
       });
     });
     setState("comparer");
-  }
-
-  /* Simulateur avec chiffres qui défilent */
-  var ca = $("ca"), panier = $("panier"), mobile = $("mobile");
-  if (ca && panier && mobile) {
-    var current = { lo: 0, hi: 0 };
-    var raf = null;
-    var round10 = function (x) { return Math.round(x / 10) * 10; };
-    var render = function (lo, hi) { $("gain").textContent = "+" + fmt.format(lo) + " à +" + fmt.format(hi) + " €"; };
-    var animateTo = function (lo, hi) {
-      if (reduce) { current.lo = lo; current.hi = hi; render(lo, hi); return; }
-      if (raf) cancelAnimationFrame(raf);
-      var sLo = current.lo, sHi = current.hi, t0 = performance.now(), dur = 420;
-      var step = function (t) {
-        var k = Math.min(1, (t - t0) / dur);
-        var e = 1 - Math.pow(1 - k, 3);
-        current.lo = sLo + (lo - sLo) * e;
-        current.hi = sHi + (hi - sHi) * e;
-        render(round10(current.lo), round10(current.hi));
-        if (k < 1) raf = requestAnimationFrame(step); else { current.lo = lo; current.hi = hi; }
-      };
-      raf = requestAnimationFrame(step);
-    };
-    var update = function (animate) {
-      var c = +ca.value, p = +panier.value, m = +mobile.value / 100;
-      $("ca-o").textContent = fmt.format(c) + " €";
-      $("panier-o").textContent = fmt.format(p) + " €";
-      $("mobile-o").textContent = fmt.format(Math.round(m * 100)) + " %";
-      ca.setAttribute("aria-valuetext", fmt.format(c) + " €");
-      panier.setAttribute("aria-valuetext", fmt.format(p) + " €");
-      mobile.setAttribute("aria-valuetext", fmt.format(Math.round(m * 100)) + " %");
-      var orders = c / p;
-      $("cmd").textContent = fmt.format(Math.round(orders));
-      $("cmdm").textContent = fmt.format(Math.round(orders * m));
-      var base = c * m * 12;
-      var lo = round10(base * 0.005), hi = round10(base * 0.01);
-      if (animate) animateTo(lo, hi); else { current.lo = lo; current.hi = hi; render(lo, hi); }
-    };
-    [ca, panier, mobile].forEach(function (el) { el.addEventListener("input", function () { update(true); }); });
-    update(false);
   }
 
   /* Benchmark : un point par boutique, axe de 40 à 100 */

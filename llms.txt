@@ -19,9 +19,18 @@
 - 25 boutiques sur 25 sans déclaration d'accessibilité détectée ; 20 sur 25 sans données structurées Schema.org.
 - Limite : le pré-audit est automatisé et ne remplace pas un audit RGAA manuel complet.
 
+## Livrable
+- Comparatif gratuit de 2 pages : mesures réelles sur mobile, comparaison chiffrée face à 1 concurrent direct, 3 priorités corrigibles sans refonte, cadre légal factuel.
+- Aucune promesse de chiffre d'affaires : uniquement des scores techniques mesurables avant et après intervention.
+- Prestation réservée aux professionnels (B2B), encadrée par les CGV.
+
 ## Pages
 - [Accueil et offre](https://nexussaudit.fr/)
+- [Aperçu du livrable (2 pages)](https://nexussaudit.fr/#livrable)
 - [Déclaration d'accessibilité](https://nexussaudit.fr/accessibilite.html)
+- [Mentions légales](https://nexussaudit.fr/mentions-legales.html)
+- [CGU et politique de confidentialité (RGPD)](https://nexussaudit.fr/cgu.html)
+- [CGV B2B](https://nexussaudit.fr/cgv.html)
 
 ## Contact
 - nathan.bonelli@nexussaudit.fr
