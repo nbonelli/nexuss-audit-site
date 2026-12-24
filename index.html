@@ -42,11 +42,27 @@
       "image": "https://nexussaudit.fr/assets/og-preview.png",
       "email": "nathan.bonelli@nexussaudit.fr",
       "description": "Audit et correction de boutiques e-commerce françaises : vitesse mobile, accessibilité (directive UE 2019/882, contrôle DGCCRF) et lisibilité pour Google et les IA.",
-      "founder": {"@type": "Person", "name": "Nathan Bonelli", "alumniOf": "EPITA"},
+      "founder": {
+        "@type": "Person",
+        "name": "Nathan Bonelli",
+        "alumniOf": "EPITA"
+      },
       "areaServed": "FR",
       "makesOffer": [
-        {"@type": "Offer", "name": "Offre Client Pilote", "price": "2500", "priceCurrency": "EUR", "description": "Limité aux 3 premières boutiques par secteur, contre un court témoignage et le droit de citer les chiffres avant/après."},
-        {"@type": "Offer", "name": "Forfait Standard", "price": "3900", "priceCurrency": "EUR", "description": "Correction complète livrée en 3 semaines, garantie de résultat technique mesuré écrite au devis."}
+        {
+          "@type": "Offer",
+          "name": "Offre Client Pilote",
+          "price": "2500",
+          "priceCurrency": "EUR",
+          "description": "Limité aux 3 premières boutiques par secteur, contre un court témoignage et le droit de citer les chiffres avant/après."
+        },
+        {
+          "@type": "Offer",
+          "name": "Forfait Standard",
+          "price": "3900",
+          "priceCurrency": "EUR",
+          "description": "Correction complète livrée en 3 semaines, garantie de résultat technique mesuré écrite au devis."
+        }
       ]
     },
     {
@@ -55,7 +71,55 @@
       "url": "https://nexussaudit.fr/",
       "name": "NEXUSS",
       "inLanguage": "fr-FR",
-      "publisher": {"@id": "https://nexussaudit.fr/#nexuss"}
+      "publisher": {
+        "@id": "https://nexussaudit.fr/#nexuss"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nexussaudit.fr/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ma boutique sera-t-elle coupée pendant l’intervention ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Je travaille sur une branche ou une copie de préproduction, avec un accès temporaire à votre code ou back-office. Rien n’est mis en ligne sans votre validation, et la mise en ligne se fait avec vous."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi avez-vous besoin d’accéder à mon code ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parce que les corrections se font dans le code source : contrastes, intitulés de boutons, images, données structurées, llms.txt. Reconstruire un site à partir de ce qui est visible ne permet pas de corriger proprement ces éléments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Suis-je concerné par les obligations d’accessibilité ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depuis le 28 juin 2025, la directive (UE) 2019/882 s’applique aux sites de commerce électronique. Les microentreprises de moins de 10 salariés et de moins de 2 M€ de chiffre d’affaires ou de bilan sont exemptées. Pour une PME, le contrôle relève de la DGCCRF : jusqu’à 7 500 € par infraction constatée pour une personne morale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un widget d’accessibilité ne suffirait-il pas ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. La FTC a sanctionné accessiBe en 2025 pour avoir promis une conformité automatique, et le Forum européen des personnes handicapées rappelle qu’aucune surcouche ne rend un site conforme. Je corrige le code lui-même."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment savoir si le travail a réussi ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Je mesure votre boutique avec le même moteur avant et après, dans les mêmes conditions, et je vous remets les deux relevés. Si un critère écrit au devis n’est pas atteint, je corrige gratuitement sous 7 jours ou je vous rembourse intégralement."
+          }
+        }
+      ]
     }
   ]
 }
