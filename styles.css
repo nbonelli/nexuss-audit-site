@@ -556,3 +556,26 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
 .diag .privacy-note{font-size:.95rem;color:var(--navy)}
 .diag .privacy-note-sm{font-size:.875rem;color:var(--muted);margin-top:.6rem}
 .diag-edito{margin-top:2.6rem}
+
+/* Baromètre accessibilité e-commerce 2026 (ajouté le 24 décembre 2026) */
+.baro .doc{max-width:52rem}
+.baro-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.baro-kpis .v{font-size:1.8rem}
+.baro-kpis .v small{white-space:nowrap}
+@media (max-width:760px){.baro-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.baro-kpis div+div{padding-left:1.2rem;border-left:1px solid var(--rule);border-top:0}.baro-kpis div:nth-child(odd){padding-left:0;border-left:0}.baro-kpis div:nth-child(n+3){border-top:1px solid var(--rule)}}
+.baro-figure{margin:1.2rem 0 1.6rem;padding:0}
+.baro-figure .baro-chart{width:100%;max-width:560px;height:auto;margin-inline:auto}
+.baro-figure figcaption{font-size:.875rem;color:var(--muted);margin-top:.5rem}
+.baro-table td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.baro-sectors{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.2rem 1.6rem}
+.baro-sectors a{display:inline-flex;align-items:center;min-height:32px;padding:.3rem 0}
+.baro-check li{margin-bottom:.5rem}
+/* Tableau des secteurs sur petit écran : une ligne par secteur, libellés repris des en-têtes */
+@media (max-width: 640px){
+  .baro-table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .baro-table.stack,.baro-table.stack tbody,.baro-table.stack tr,.baro-table.stack th,.baro-table.stack td{display:block;width:100%}
+  .baro-table.stack tr{padding:.55rem 0;border-bottom:1px solid var(--rule)}
+  .baro-table.stack tbody th{border-bottom:0;font-weight:600;color:var(--navy);padding:.2rem 0}
+  .baro-table.stack td{border-bottom:0;display:flex;justify-content:space-between;gap:1rem;padding:.15rem 0}
+  .baro-table.stack td::before{content:attr(data-label);color:var(--muted);font-family:var(--sans)}
+}

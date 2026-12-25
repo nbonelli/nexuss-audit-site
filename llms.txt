@@ -40,5 +40,14 @@
 - [Accessibilité WooCommerce](https://nexussaudit.fr/accessibilite-woocommerce-conformite-eaa/)
 - [Déclaration d'accessibilité e-commerce](https://nexussaudit.fr/declaration-accessibilite-ecommerce/)
 
+## Baromètre accessibilité e-commerce 2026
+- [Baromètre accessibilité e-commerce France 2026](https://nexussaudit.fr/barometre-accessibilite-ecommerce-2026.html) : 122 boutiques e-commerce françaises mesurées sur mobile en décembre 2026, dont 114 relevés exploitables (8 pages de vérification anti-robot écartées). Score d’accessibilité moyen 48,9/100, médiane 48/100. Résultats agrégés par secteur, aucune marque citée.
+- [Secteur Mode & Accessoires](https://nexussaudit.fr/barometre-mode-accessoires.html) : n = 29, moyenne 49,9/100.
+- [Secteur Beauté & Cosmétiques](https://nexussaudit.fr/barometre-beaute-cosmetiques.html) : n = 7, moyenne 56,7/100.
+- [Secteur Maison & Déco](https://nexussaudit.fr/barometre-maison-deco.html) : n = 23, moyenne 47,3/100.
+- [Secteur Épicerie fine & Boissons](https://nexussaudit.fr/barometre-epicerie-boissons.html) : n = 24, moyenne 48,9/100.
+- [Secteur Sport & Outdoor](https://nexussaudit.fr/barometre-sport-outdoor.html) : n = 10, moyenne 48,9/100.
+- [Secteur Enfant, Puériculture & Autres](https://nexussaudit.fr/barometre-enfant-puericulture.html) : n = 21, moyenne 46,9/100.
+
 ## Contact
 - nathan.bonelli@nexussaudit.fr
