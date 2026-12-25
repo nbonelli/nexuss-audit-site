@@ -196,7 +196,7 @@ def head(title, desc, url, ld, og_type="article"):
 """
 
 
-FOOT = """<footer><div class="wrap"><img src="assets/nexuss-logo-light.svg" alt="NEXUSS, audit et performance web" width="320" height="72"><span>NEXUSS, auto-entreprise de Nathan Bonelli</span><nav class="footer-links" aria-label="Informations légales"><a href="./">Accueil</a><a href="barometre-accessibilite-ecommerce-2026.html">Baromètre 2026</a><a href="diagnostic-eaa/">Diagnostic accessibilité</a><a href="sanctions-accessibilite-dgccrf-ecommerce/">Guides dirigeants</a><a href="accessibilite.html">Accessibilité</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU &amp; Confidentialité</a><a href="cgv.html">CGV</a></nav></div></footer>
+FOOT = """<footer><div class="wrap"><img src="assets/nexuss-logo-light.svg" alt="NEXUSS, audit et performance web" width="320" height="72"><span>NEXUSS, auto-entreprise de Nathan Bonelli</span><nav class="footer-links" aria-label="Informations légales"><a href="./">Accueil</a><a href="barometre-accessibilite-ecommerce-2026.html">Baromètre 2026</a><a href="diagnostic-eaa/">Diagnostic accessibilité</a><a href="sanctions-accessibilite-dgccrf-ecommerce/">Guides dirigeants</a><a href="guides/">Guides</a><a href="accessibilite.html">Accessibilité</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU &amp; Confidentialité</a><a href="cgv.html">CGV</a></nav></div></footer>
 <script>
   document.querySelector(".skip").addEventListener("click", function () {
     window.setTimeout(function () { document.getElementById("contenu").focus({ preventScroll: true }); }, 0);
@@ -599,14 +599,78 @@ def build_sector(s):
     return head(title, desc, url, ld) + body + FOOT
 
 
+# ---------- URLs propres en dossiers (même format que les pages éditoriales de main) ----------
+# Les pages sont d'abord générées comme si elles étaient à la racine, puis déplacées :
+#   barometre-accessibilite-ecommerce-2026.html -> barometre/index.html            (/barometre/)
+#   barometre-<secteur>.html                   -> barometre/<secteur>/index.html  (/barometre/<secteur>/)
+import posixpath
+import re
+
+MAIN_DIR = "barometre"
+
+
+def slug_of(fname):
+    return fname[len("barometre-"):-len(".html")]
+
+
+def target_dir(fname):
+    if fname == MAIN:
+        return MAIN_DIR
+    return MAIN_DIR + "/" + slug_of(fname)
+
+
+def relocate(fname, content):
+    """Réécrit les URL absolues et les chemins relatifs pour une page placée dans target_dir(fname)."""
+    here = target_dir(fname)
+    depth = here.count("/") + 1
+    up = "../" * depth
+    names = [MAIN] + [s["file"] for s in SECTORS]
+
+    def abs_url(n):
+        return BASE + target_dir(n) + "/"
+
+    for n in names:
+        content = content.replace(BASE + n, abs_url(n))
+
+    def rel_to(n):
+        dest = target_dir(n)
+        if dest == here:
+            return "./"
+        return posixpath.relpath(dest, here) + "/"
+
+    def fix(m):
+        attr, val = m.group(1), m.group(2)
+        if re.match(r"^(https?:|mailto:|tel:|data:|#)", val):
+            return m.group(0)
+        frag = ""
+        if "#" in val:
+            val, frag = val.split("#", 1)
+            frag = "#" + frag
+        if val in names:
+            new = rel_to(val)
+            if frag and new == "./":
+                new = ""
+            return f'{attr}="{new}{frag}"'
+        if val in ("./", ""):
+            return f'{attr}="{up if val == "./" else ""}{frag}"'
+        if val.startswith("./"):
+            return f'{attr}="{up}{val[2:]}{frag}"'
+        return f'{attr}="{up}{val}{frag}"'
+
+    return re.sub(r'(href|src)="([^"]*)"', fix, content)
+
+
 def main():
     pages = {MAIN: build_main()}
     for s in SECTORS:
         pages[s["file"]] = build_sector(s)
     for name, content in pages.items():
-        with open(os.path.join(SITE, name), "w", encoding="utf-8") as fh:
-            fh.write(content)
-        print("écrit", name)
+        out_dir = os.path.join(SITE, target_dir(name))
+        os.makedirs(out_dir, exist_ok=True)
+        out = os.path.join(out_dir, "index.html")
+        with open(out, "w", encoding="utf-8") as fh:
+            fh.write(relocate(name, content))
+        print("écrit", os.path.relpath(out, SITE))
 
 
 if __name__ == "__main__":

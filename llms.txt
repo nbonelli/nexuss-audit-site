@@ -41,13 +41,24 @@
 - [Déclaration d'accessibilité e-commerce](https://nexussaudit.fr/declaration-accessibilite-ecommerce/)
 
 ## Baromètre accessibilité e-commerce 2026
-- [Baromètre accessibilité e-commerce France 2026](https://nexussaudit.fr/barometre-accessibilite-ecommerce-2026.html) : 122 boutiques e-commerce françaises mesurées sur mobile en décembre 2026, dont 114 relevés exploitables (8 pages de vérification anti-robot écartées). Score d’accessibilité moyen 48,9/100, médiane 48/100. Résultats agrégés par secteur, aucune marque citée.
-- [Secteur Mode & Accessoires](https://nexussaudit.fr/barometre-mode-accessoires.html) : n = 29, moyenne 49,9/100.
-- [Secteur Beauté & Cosmétiques](https://nexussaudit.fr/barometre-beaute-cosmetiques.html) : n = 7, moyenne 56,7/100.
-- [Secteur Maison & Déco](https://nexussaudit.fr/barometre-maison-deco.html) : n = 23, moyenne 47,3/100.
-- [Secteur Épicerie fine & Boissons](https://nexussaudit.fr/barometre-epicerie-boissons.html) : n = 24, moyenne 48,9/100.
-- [Secteur Sport & Outdoor](https://nexussaudit.fr/barometre-sport-outdoor.html) : n = 10, moyenne 48,9/100.
-- [Secteur Enfant, Puériculture & Autres](https://nexussaudit.fr/barometre-enfant-puericulture.html) : n = 21, moyenne 46,9/100.
+- [Baromètre accessibilité e-commerce France 2026](https://nexussaudit.fr/barometre/) : 122 boutiques e-commerce françaises mesurées sur mobile en décembre 2026, dont 114 relevés exploitables (8 pages de vérification anti-robot écartées). Score d’accessibilité moyen 48,9/100, médiane 48/100. Résultats agrégés par secteur, aucune marque citée.
+- [Secteur Mode & Accessoires](https://nexussaudit.fr/barometre/mode-accessoires/) : n = 29, moyenne 49,9/100.
+- [Secteur Beauté & Cosmétiques](https://nexussaudit.fr/barometre/beaute-cosmetiques/) : n = 7, moyenne 56,7/100.
+- [Secteur Maison & Déco](https://nexussaudit.fr/barometre/maison-deco/) : n = 23, moyenne 47,3/100.
+- [Secteur Épicerie fine & Boissons](https://nexussaudit.fr/barometre/epicerie-boissons/) : n = 24, moyenne 48,9/100.
+- [Secteur Sport & Outdoor](https://nexussaudit.fr/barometre/sport-outdoor/) : n = 10, moyenne 48,9/100.
+- [Secteur Enfant, Puériculture & Autres](https://nexussaudit.fr/barometre/enfant-puericulture/) : n = 21, moyenne 46,9/100.
+
+## Guides pratiques
+- [Tous les guides](https://nexussaudit.fr/guides/) : liste des guides pour dirigeants et responsables e-commerce de PME, avec le Baromètre accessibilité e-commerce 2026.
+- [Accessibilité Shopify](https://nexussaudit.fr/accessibilite-shopify-conformite-eaa/) : pourquoi un thème natif ne suffit pas, erreurs fréquentes des thèmes et plan de mise en conformité PME.
+- [Accessibilité PrestaShop](https://nexussaudit.fr/accessibilite-prestashop-conformite-eaa/) : checklist technique pour boutiques françaises.
+- [Accessibilité WooCommerce](https://nexussaudit.fr/accessibilite-woocommerce-conformite-eaa/) : corriger thèmes, filtres et tunnel d’achat.
+- [Sanctions accessibilité e-commerce DGCCRF](https://nexussaudit.fr/sanctions-accessibilite-dgccrf-ecommerce/) : contrôle DGCCRF, barème 7 500 € par manquement, 15 000 € en récidive, obligations et plan d’action.
+- [Coût d’une mise en conformité accessibilité e-commerce](https://nexussaudit.fr/cout-mise-en-conformite-eaa/) : comparaison agence, interne, forfait clé en main (2 500 € HT en offre Client Pilote, 3 900 € HT en forfait standard).
+- [Déclaration d’accessibilité e-commerce](https://nexussaudit.fr/declaration-accessibilite-ecommerce/) : contenu, emplacement, modèle et mentions à prévoir.
+- [Vitesse mobile et accessibilité](https://nexussaudit.fr/vitesse-mobile-conversion-ecommerce/) : pourquoi un site lent et non conforme perd des commandes.
+- [Boutique e-commerce lisible par ChatGPT, Perplexity et Google](https://nexussaudit.fr/referencement-ia-ecommerce/) : données structurées et pages propres.
 
 ## Contact
 - nathan.bonelli@nexussaudit.fr

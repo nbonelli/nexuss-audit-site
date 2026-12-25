@@ -573,9 +573,17 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
 /* Tableau des secteurs sur petit écran : une ligne par secteur, libellés repris des en-têtes */
 @media (max-width: 640px){
   .baro-table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .baro-table.stack caption{display:block;width:100%}
   .baro-table.stack,.baro-table.stack tbody,.baro-table.stack tr,.baro-table.stack th,.baro-table.stack td{display:block;width:100%}
   .baro-table.stack tr{padding:.55rem 0;border-bottom:1px solid var(--rule)}
   .baro-table.stack tbody th{border-bottom:0;font-weight:600;color:var(--navy);padding:.2rem 0}
   .baro-table.stack td{border-bottom:0;display:flex;justify-content:space-between;gap:1rem;padding:.15rem 0}
   .baro-table.stack td::before{content:attr(data-label);color:var(--muted);font-family:var(--sans)}
+}
+
+/* Guides : tableau comparatif à 4 colonnes lisible sur mobile (cartes empilées) */
+@media (max-width:760px){
+  .doc table.cmp caption{display:block;width:100%}
+  .doc table.cmp tbody th{width:100%}
+  .doc table.cmp td::before{margin-bottom:.1rem}
 }

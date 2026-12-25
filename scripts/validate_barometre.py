@@ -23,8 +23,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 CAMPAIGNS = os.environ.get("CAMPAIGNS_JSON", "/workspace/nexuss-audit/studio/data/campaigns.json")
 S = json.load(open(os.path.join(HERE, "barometre_stats.json"), encoding="utf-8"))
-MAIN = "barometre-accessibilite-ecommerce-2026.html"
-NEW = [MAIN] + [s["file"] for s in S["secteurs"]]
+MAIN = "barometre/index.html"  # URL publique : /barometre/
+
+
+def page_of(fname):
+    """Ancien nom de fichier -> chemin de la page en dossier propre."""
+    if fname == "barometre-accessibilite-ecommerce-2026.html":
+        return MAIN
+    return "barometre/" + fname[len("barometre-"):-len(".html")] + "/index.html"
+
+
+def url_of(page):
+    return "https://nexussaudit.fr/" + page[:-len("index.html")]
+
+
+NEW = [MAIN] + [page_of(s["file"]) for s in S["secteurs"]]
 errors = []
 
 
@@ -116,7 +129,7 @@ check_defects(MAIN, S["defauts"])
 check_bands(MAIN, E["tranches_accessibilite"], N)
 
 for s in S["secteurs"]:
-    p = s["file"]
+    p = page_of(s["file"])
     a = s["stats"]["accessibilite"]
     g = s["stats"]["global"]
     expect(p, [f"{f(a['moyenne'])}/100 (médiane {f(a['mediane'])}/100)", f"{a['min']} à {a['max']}",
@@ -247,7 +260,7 @@ try:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in tree.getroot().findall("s:url/s:loc", ns)]
     for n in NEW:
-        if "https://nexussaudit.fr/" + n not in locs:
+        if url_of(n) not in locs:
             errors.append(f"sitemap : {n} absent")
     for loc in locs:
         rel = loc.replace("https://nexussaudit.fr/", "")
