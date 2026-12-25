@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère les 7 pages du Baromètre Accessibilité E-commerce FR 2026 à partir de scripts/barometre_stats.json.
+"""Génère les 13 pages du Baromètre Accessibilité E-commerce FR 2026 à partir de scripts/barometre_stats.json.
 
 Tous les chiffres affichés viennent de ce JSON, lui-même produit par compute_barometre_stats.py.
 Usage : python3 scripts/build_barometre_pages.py
@@ -15,11 +15,15 @@ S = json.load(open(os.path.join(HERE, "barometre_stats.json"), encoding="utf-8")
 BASE = "https://nexussaudit.fr/"
 MAIN = "barometre-accessibilite-ecommerce-2026.html"
 E = S["ensemble_exploitable"]
-ALL = S["ensemble_122_fiches"]
+ALL = S["ensemble_fiches"]
 N = S["n_exploitables"]
 NF = S["n_fiches"]
-NX = S["n_ecartes_page_verification"]
+NX = S["n_ecartes"]
+NXV = S["n_ecartes_page_verification"]
+NXJ = S["n_ecartes_javascript_desactive"]
+DATES = "du 23 au 25 décembre 2026"
 SECTORS = S["secteurs"]
+NS = len(SECTORS)
 
 
 def f(x):
@@ -300,7 +304,7 @@ def build_main():
             f"{f(a['moyenne'])}/100 sur les {N} relevés exploitables, résultats par secteur et défauts les plus fréquents.")
     faq = [
         ("Combien de boutiques ont été analysées ?",
-         f"La base compte {NF} boutiques e-commerce françaises, mesurées les 23 et 24 décembre 2026. Pour {NX} d’entre elles, le site a renvoyé une page de vérification anti-robot au lieu de la boutique. Les statistiques publiées portent donc sur les {N} relevés exploitables."),
+         f"La base compte {NF} boutiques e-commerce françaises, mesurées {DATES}. Pour {NX} d’entre elles, la page mesurée n’était pas la boutique : {NXV} sites ont renvoyé une page de vérification anti-robot, et {NXJ} site une page « JavaScript is disabled ». Les statistiques publiées portent donc sur les {N} relevés exploitables."),
         ("Quel est le score moyen d’accessibilité ?",
          f"Sur les {N} boutiques exploitables, le score d’accessibilité moyen est de {f(a['moyenne'])}/100 et la médiane de {f(a['mediane'])}/100. {sous50} boutiques sur {N} sont sous 50/100."),
         ("Quel défaut revient le plus souvent ?",
@@ -320,10 +324,10 @@ def build_main():
          "breadcrumb": {"@id": url + "#fil"}, "mainEntityOfPage": url, "about": {"@id": url + "#donnees"}},
         {"@type": "Dataset", "@id": url + "#donnees", "name": "Baromètre Accessibilité E-commerce FR 2026",
          "description": (f"Scores d’accessibilité et score global NEXUSS de {NF} boutiques e-commerce françaises mesurées sur mobile en décembre 2026, "
-                         f"regroupés en 6 secteurs. {NX} relevés ont reçu une page de vérification anti-robot et sont exclus des moyennes publiées, calculées sur {N} boutiques. "
+                         f"regroupés en {NS} secteurs. {NX} relevés ne portaient pas sur la boutique elle-même ({NXV} pages de vérification anti-robot, {NXJ} page « JavaScript is disabled ») et sont exclus des moyennes publiées, calculées sur {N} boutiques. "
                          "Données agrégées et anonymisées : aucune marque n’est citée."),
          "url": url, "inLanguage": "fr-FR", "creator": {"@id": "https://nexussaudit.fr/#nexuss"},
-         "temporalCoverage": "2026-12-23/2026-12-24", "spatialCoverage": "FR",
+         "temporalCoverage": "2026-12-23/2026-12-25", "spatialCoverage": "FR",
          "variableMeasured": ["Score d’accessibilité (pré-audit automatisé, sur 100)", "Score global NEXUSS (sur 100)", "Défauts d’accessibilité détectés sur la page d’accueil mobile"],
          "measurementTechnique": "Pré-audit automatisé avec navigateur mobile (Playwright), page d’accueil"},
         {"@type": "BreadcrumbList", "@id": url + "#fil", "itemListElement": [
@@ -340,7 +344,7 @@ def build_main():
 <article class="doc">
   <h1>Baromètre accessibilité e-commerce France 2026</h1>
   <p class="chapo">Sur {N} boutiques e-commerce françaises mesurées sur mobile, le score d’accessibilité moyen est de {f(a['moyenne'])}/100, et {sous50} boutiques sur {N} sont sous 50/100. {d_decl['sites_en_defaut']} boutiques sur {N} n’affichent aucun lien vers une déclaration d’accessibilité.</p>
-  <p class="maj">Par Nathan Bonelli, ingénieur web senior. Étude publiée le 24 décembre 2026, mesures des 23 et 24 décembre 2026.</p>
+  <p class="maj">Par Nathan Bonelli, ingénieur web senior. Étude publiée le 24 décembre 2026, mesures {DATES}.</p>
 
 <div class="bench-stats baro-kpis">
   <div><div class="v">{f(a['moyenne'])}<small>/100</small></div><div class="l">Score d’accessibilité moyen ({N} boutiques)</div></div>
@@ -350,7 +354,7 @@ def build_main():
 </div>
 
 <h2 id="secteurs">Scores moyens par secteur</h2>
-<p>Les {NF} boutiques sont regroupées en 6 secteurs. Le secteur le mieux noté en accessibilité est {e(best['label'])} ({f(best['stats']['accessibilite']['moyenne'])}/100, n = {best['n']}), et le moins bien noté est {e(worst['label'])} ({f(worst['stats']['accessibilite']['moyenne'])}/100, n = {worst['n']}). Les écarts entre secteurs restent modestes face à l’écart entre la meilleure et la moins bonne boutique ({a['min']} à {a['max']}/100).</p>
+<p>Les {NF} boutiques sont regroupées en {NS} secteurs. Le secteur le mieux noté en accessibilité est {e(best['label'])} ({f(best['stats']['accessibilite']['moyenne'])}/100, n = {best['n']}), et le moins bien noté est {e(worst['label'])} ({f(worst['stats']['accessibilite']['moyenne'])}/100, n = {worst['n']}). Les écarts entre secteurs restent modestes face à l’écart entre la meilleure et la moins bonne boutique ({a['min']} à {a['max']}/100).</p>
 <figure class="baro-figure">
 {svg_sectors()}
 <figcaption>Score moyen d’accessibilité par secteur, sur 100. Le trait pointillé indique la moyenne des {N} boutiques.</figcaption>
@@ -369,23 +373,23 @@ def build_main():
 <p>Le score global NEXUSS, qui ajoute la performance mobile et la lisibilité pour Google et les IA, est plus élevé : {f(g['moyenne'])}/100 en moyenne (médiane {f(g['mediane'])}, de {g['min']} à {g['max']}).</p>
 
 <h2 id="defauts">Les défauts les plus fréquents</h2>
-<p>Le défaut le plus répandu touche les boutons et les liens sans intitulé accessible, comme une icône de panier ou de recherche qu’un lecteur d’écran annonce seulement comme « lien ». Viennent ensuite la déclaration d’accessibilité absente et les contrastes insuffisants.</p>
+<p>Le défaut le plus répandu touche les boutons et les liens sans intitulé accessible, comme une icône de panier ou de recherche qu’un lecteur d’écran annonce seulement comme « lien ». Viennent ensuite la déclaration d’accessibilité absente et les images sans alternative textuelle.</p>
 <figure class="baro-figure">
 {svg_defects()}
 <figcaption>Nombre de boutiques concernées par chaque défaut, sur les boutiques où le contrôle a pu être mesuré.</figcaption>
 </figure>
 {defects_table(S['defauts'], "cap-defauts", f"Défauts d’accessibilité relevés sur la page d’accueil mobile des {N} boutiques exploitables")}
-<p>Pour les contrastes, {d_con['sites_mesures']} boutiques ont pu être mesurées : le contrôle n’a pas abouti sur une boutique. Un contrôle compte comme défaut dès qu’il n’est pas réussi, y compris quand l’écart est partiel (par exemple quelques images sans alternative sur l’ensemble des images).</p>
+<p>Pour les contrastes, {d_con['sites_mesures']} boutiques ont pu être mesurées : le contrôle n’a pas abouti sur {N - d_con['sites_mesures']} boutiques. Un contrôle compte comme défaut dès qu’il n’est pas réussi, y compris quand l’écart est partiel (par exemple quelques images sans alternative sur l’ensemble des images).</p>
 
 <h2 id="methodologie">Méthodologie</h2>
 <h3>Les boutiques mesurées</h3>
-<p>La base réunit {NF} boutiques e-commerce françaises, issues de marques françaises qui vendent en ligne. Elles ont été mesurées les 23 et 24 décembre 2026. Chaque mesure porte sur la page d’accueil, chargée dans un navigateur mobile automatisé (format smartphone).</p>
+<p>La base réunit {NF} boutiques e-commerce françaises, issues de marques françaises qui vendent en ligne. Elles ont été mesurées {DATES}, en huit vagues. Chaque mesure porte sur la page d’accueil, chargée dans un navigateur mobile automatisé (format smartphone).</p>
 <h3>Les scores</h3>
 <p>Le score d’accessibilité est un pré-audit automatisé sur 100. Il additionne 10 contrôles : langue de la page, titre principal, hiérarchie des titres, alternatives des images, intitulés des boutons et liens, étiquettes des formulaires, lien d’évitement, zones repères, déclaration d’accessibilité et contrastes. Le score global NEXUSS combine ce score avec la performance mobile et la lisibilité pour Google et les IA. Les outils automatiques ne détectent qu’une partie des problèmes d’accessibilité, donc ces scores ne remplacent pas un audit RGAA manuel.</p>
 <h3>Les {NX} relevés écartés</h3>
-<p>Pour {NX} boutiques sur {NF}, le site a répondu par une page de vérification anti-robot (code HTTP 429, « Your connection needs to be verified ») au lieu de la page d’accueil. Le score enregistré décrit alors cette page de vérification. Ces {NX} relevés sont comptés dans les {NF} fiches, mais exclus des moyennes, médianes et décomptes de défauts, qui portent sur {N} boutiques. À titre indicatif, sur les {NF} fiches brutes, la moyenne d’accessibilité serait de {f(ALL['accessibilite']['moyenne'])}/100 et {S['declaration_absente_122_fiches']} fiches sur {NF} n’auraient pas de lien vers une déclaration d’accessibilité.</p>
+<p>Pour {NXV} boutiques sur {NF}, le site a répondu par une page de vérification anti-robot (code HTTP 429, « Verifying your connection ») au lieu de la page d’accueil. Pour une autre boutique, la page mesurée affichait seulement « JavaScript is disabled ». Dans ces deux cas, le score enregistré décrit cette page intermédiaire et non la boutique. Ces {NX} relevés sont comptés dans les {NF} fiches, mais exclus des moyennes, médianes et décomptes de défauts, qui portent sur {N} boutiques. À titre indicatif, sur les {NF} fiches brutes, la moyenne d’accessibilité serait de {f(ALL['accessibilite']['moyenne'])}/100 et {S['declaration_absente_fiches']} fiches sur {NF} n’auraient pas de lien vers une déclaration d’accessibilité.</p>
 <h3>Le regroupement en secteurs</h3>
-<p>Chaque boutique a un libellé de secteur précis dans la base (par exemple « Haute chocolaterie » ou « Luminaires design »). Ces libellés sont regroupés en 6 secteurs, et la somme des fiches fait {NF} :</p>
+<p>Chaque boutique a un libellé de secteur précis dans la base (par exemple « Haute chocolaterie » ou « Luminaires design »). Ces libellés sont regroupés en {NS} secteurs, et la somme des fiches fait {NF}. Quand un libellé de campagne mélange plusieurs activités, ou range une boutique hors de son activité, la boutique est rattachée à son activité réelle : c’est pourquoi certains libellés apparaissent dans plusieurs secteurs.</p>
 <ul>
 {chr(10).join(f'  <li><strong>{e(s["label"])}</strong> ({s["n_fiches"]} fiches, n = {s["n"]}) : {e(", ".join(x[0].lower() + x[1:] for x in s["libelles_source"]))}.</li>' for s in SECTORS)}
 </ul>
@@ -413,23 +417,55 @@ def build_main():
 SECTOR_TEXT = {
     "mode-accessoires": {
         "court": "de mode et d’accessoires",
-        "intro": "Ce secteur regroupe le prêt-à-porter, les chaussures, la maroquinerie, la bijouterie, la lunetterie et les accessoires comme les parapluies ou les bérets.",
+        "intro": "Ce secteur regroupe le prêt-à-porter, la lingerie, la maille, la lunetterie et les accessoires comme les chaussettes, les gants, les parapluies ou les bérets.",
         "metier": [
             "Les fiches produit de mode affichent beaucoup de visuels : photos portées, vues de détail, variantes de coloris. Quand ces images n’ont pas d’alternative textuelle, une personne aveugle ne sait pas quel coloris ou quel modèle est présenté.",
             "Les sélecteurs de taille et de couleur, les boutons « favoris » et l’icône du panier sont souvent des icônes seules. Sans intitulé accessible, ils restent muets pour un lecteur d’écran.",
             "Les textes gris clair sur fond blanc, fréquents dans les mises en page épurées, passent souvent sous le seuil de contraste, y compris sur le prix ou le bouton d’achat.",
         ],
         "checklist": [
-            "Décrire chaque photo produit avec un attribut alt qui nomme le modèle et le coloris, et laisser alt="" sur les images purement décoratives.",
+            "Décrire chaque photo produit avec un attribut alt qui nomme le modèle et le coloris, et laisser alt=\"\" sur les images purement décoratives.",
             "Donner un nom accessible aux sélecteurs de taille et de couleur, au bouton « favoris », à la recherche et à l’icône du panier.",
             "Vérifier le contraste du prix, du bouton « Ajouter au panier » et des libellés de variantes (au moins 4,5:1 pour le texte courant).",
             "Indiquer la taille ou la couleur sélectionnée autrement que par la couleur seule, et rendre ce choix utilisable au clavier.",
             "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
         ],
     },
+    "chaussures-maroquinerie": {
+        "court": "de chaussures, de maroquinerie et de bagagerie",
+        "intro": "Ce secteur regroupe les marques de chaussures, de sneakers, de maroquinerie et de sacs ou bagages vendus en ligne.",
+        "metier": [
+            "Les fiches de chaussures proposent souvent un choix de pointure et de coloris sous forme de boutons ou de vignettes. Sans nom accessible ni état annoncé, une personne qui utilise un lecteur d’écran ne sait pas quelle pointure est sélectionnée.",
+            "Les guides de pointure sont souvent présentés en image ou dans une fenêtre qui s’ouvre par-dessus la page, et cette fenêtre doit pouvoir se parcourir et se fermer au clavier.",
+            "Les photos de détail (coutures, cuir, doublure) portent une information sur la matière, qui doit être reprise en texte pour être lue.",
+        ],
+        "checklist": [
+            "Donner un nom accessible à chaque bouton de pointure et de coloris, et annoncer l’option sélectionnée.",
+            "Rendre le guide de pointure lisible en texte, dans un tableau avec en-têtes, et utilisable au clavier s’il s’ouvre en fenêtre.",
+            "Décrire les photos produit avec un attribut alt qui nomme le modèle, le coloris et la matière quand elle est visible.",
+            "Vérifier le contraste des prix, des pointures indisponibles et du bouton d’achat.",
+            "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
+        ],
+    },
+    "bijoux-horlogerie": {
+        "court": "de bijoux et d’horlogerie",
+        "intro": "Ce secteur regroupe les maisons de joaillerie, les marques de bijoux et les horlogers qui vendent en ligne.",
+        "metier": [
+            "Les bijoux et les montres sont présentés en gros plans très détaillés. Si la photo n’a pas d’alternative textuelle, la matière, la pierre ou le cadran ne sont pas décrits.",
+            "Les configurateurs (taille de bague, gravure, bracelet) utilisent souvent des champs et des listes sans étiquette visible.",
+            "Les mises en page haut de gamme utilisent parfois des textes fins ou dorés sur fond clair, qui passent sous le seuil de contraste.",
+        ],
+        "checklist": [
+            "Décrire chaque photo produit avec un attribut alt qui nomme le bijou ou la montre, la matière et la pierre.",
+            "Associer une étiquette visible à chaque champ de personnalisation, de gravure et de choix de taille.",
+            "Vérifier le contraste des textes fins, des prix et des boutons, y compris sur les fonds colorés.",
+            "Donner un nom accessible aux icônes de panier, de compte et de prise de rendez-vous.",
+            "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
+        ],
+    },
     "beaute-cosmetiques": {
         "court": "de beauté et de cosmétiques",
-        "intro": "Ce secteur regroupe les savonneries, les marques de cosmétiques et de soins, les parfumeries et un laboratoire de compléments alimentaires.",
+        "intro": "Ce secteur regroupe les savonneries, les marques de cosmétiques et de soins, les parfumeries et les marques de compléments alimentaires ou de nutrition.",
         "metier": [
             "Les pages beauté misent sur des visuels de textures, de teintes et de packagings. Les nuanciers présentés uniquement par la couleur posent problème aux personnes daltoniennes si le nom de la teinte n’est pas écrit.",
             "Les listes d’ingrédients, les conseils d’utilisation et les précautions sont parfois placés dans des onglets ou des accordéons qui doivent rester utilisables au clavier.",
@@ -445,7 +481,7 @@ SECTOR_TEXT = {
     },
     "maison-deco": {
         "court": "de maison et de décoration",
-        "intro": "Ce secteur regroupe le mobilier, les luminaires, le linge de maison, la literie, les papiers peints, la céramique, les arts de la table, la coutellerie et les bougies.",
+        "intro": "Ce secteur regroupe le mobilier, la décoration, les luminaires, le linge de maison, la literie, les papiers peints et les bougies.",
         "metier": [
             "Les boutiques de décoration présentent des ambiances en grandes photos et des configurateurs (dimensions, tissus, finitions). Ces options doivent être atteignables au clavier et annoncées avec leur nom.",
             "Les catalogues sont riches en vignettes produits avec des boutons d’ajout rapide au panier, souvent sous forme d’icône sans texte.",
@@ -454,30 +490,62 @@ SECTOR_TEXT = {
         "checklist": [
             "Donner un nom accessible à chaque bouton d’ajout rapide au panier, en y incluant le nom du produit.",
             "Rendre les configurateurs (dimensions, tissus, finitions) utilisables au clavier, avec l’option choisie annoncée.",
-            "Décrire les photos d’ambiance qui portent une information produit, et marquer les images décoratives avec alt="".",
+            "Décrire les photos d’ambiance qui portent une information produit, et marquer les images décoratives avec alt=\"\".",
             "Structurer les fiches techniques avec de vrais titres et des tableaux avec en-têtes.",
             "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
         ],
     },
+    "cuisine-arts-de-la-table": {
+        "court": "de cuisine et d’arts de la table",
+        "intro": "Ce secteur regroupe la coutellerie, la céramique, les ustensiles de cuisine, les appareils culinaires et les arts de la table.",
+        "metier": [
+            "Les fiches de couteaux et d’ustensiles détaillent souvent les dimensions, les matériaux et l’entretien dans des tableaux ou des listes, qui doivent garder une structure lisible par un lecteur d’écran.",
+            "Les services de table et les coffrets se vendent souvent par lot ou par composition, avec des sélecteurs de quantité et d’options qui doivent avoir une étiquette.",
+            "Les photos de dressage et de mise en scène sont nombreuses, et les boutons d’ajout rapide au panier sont souvent des icônes seules.",
+        ],
+        "checklist": [
+            "Structurer les caractéristiques techniques avec de vrais titres, et des tableaux avec en-têtes de colonnes et de lignes.",
+            "Associer une étiquette aux sélecteurs de quantité, de composition et de coffret.",
+            "Donner un nom accessible aux boutons d’ajout rapide, en y incluant le nom du produit.",
+            "Décrire les photos produit qui montrent un modèle, une couleur ou une matière.",
+            "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
+        ],
+    },
     "epicerie-boissons": {
-        "court": "d’épicerie fine et de boissons",
-        "intro": "Ce secteur regroupe les torréfacteurs, les maisons de thé, les chocolatiers, les biscuiteries, l’épicerie fine, les domaines viticoles et les distilleries.",
+        "court": "d’épicerie fine, de café et de douceurs",
+        "intro": "Ce secteur regroupe les torréfacteurs, les maisons de thé, les chocolatiers, les confiseurs, les biscuiteries et l’épicerie fine.",
+        "metier": [
+            "Les coffrets, les assortiments et les abonnements (café, thé) multiplient les listes déroulantes et les champs de quantité, qui doivent avoir une étiquette.",
+            "Les visuels d’emballages et de coffrets portent des informations (poids, composition, origine) qui doivent être reprises en texte.",
+            "Les fenêtres d’inscription à la newsletter ou d’offre de bienvenue s’ouvrent souvent par-dessus la page et doivent placer le focus à l’intérieur, puis le rendre à la page.",
+        ],
+        "checklist": [
+            "Associer une étiquette aux listes de coffrets, aux choix d’abonnement, aux champs de quantité et au champ de recherche.",
+            "Reprendre en texte les informations utiles écrites sur les photos d’emballages et de coffrets.",
+            "Vérifier que les fenêtres promotionnelles se parcourent au clavier, se ferment par Échap et rendent le focus à la page.",
+            "Ajouter un lien d’évitement « Aller au contenu » et vérifier le contraste des prix et boutons d’achat.",
+            "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
+        ],
+    },
+    "vins-spiritueux": {
+        "court": "de vins et de spiritueux",
+        "intro": "Ce secteur regroupe les domaines viticoles, les maisons de champagne, les brasseries et les distilleries de spiritueux et de liqueurs.",
         "metier": [
             "Les sites de vins et de spiritueux affichent souvent une fenêtre de vérification de l’âge à l’arrivée. Si cette fenêtre ne reçoit pas le focus et ne se ferme pas au clavier, elle bloque tout le parcours.",
-            "Les coffrets, les assortiments et les ventes par lot multiplient les listes déroulantes et les champs de quantité, qui doivent avoir une étiquette.",
-            "Les visuels d’étiquettes et de coffrets portent des informations (millésime, poids, composition) qui doivent être reprises en texte.",
+            "Les coffrets, les caisses et les ventes par lot multiplient les listes déroulantes et les champs de quantité, qui doivent avoir une étiquette.",
+            "Les visuels d’étiquettes portent des informations (millésime, cépage, degré d’alcool) qui doivent être reprises en texte.",
         ],
         "checklist": [
             "Vérifier que la fenêtre de contrôle de l’âge place le focus sur son premier bouton, se parcourt au clavier et rend le focus à la page ensuite.",
             "Associer une étiquette aux listes de coffrets, aux champs de quantité et au champ de recherche.",
-            "Reprendre en texte les informations utiles écrites sur les photos d’étiquettes et de coffrets.",
+            "Reprendre en texte les informations utiles écrites sur les photos d’étiquettes.",
             "Ajouter un lien d’évitement « Aller au contenu » et vérifier le contraste des prix et boutons d’achat.",
             "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
         ],
     },
     "sport-outdoor": {
-        "court": "de sport et d’outdoor",
-        "intro": "Ce secteur regroupe les marques de sport et de plein air, le vélo, le trail, la compression, le nautisme et la plongée.",
+        "court": "de sport, d’outdoor et de vélo",
+        "intro": "Ce secteur regroupe les marques de sport et de plein air, le trail, la compression, le nautisme, la plongée, ainsi que le vélo et la mobilité électrique.",
         "metier": [
             "Les fiches produit techniques comportent souvent des guides de taille, des tableaux de compatibilité et des comparateurs, qui doivent rester lisibles au clavier et au lecteur d’écran.",
             "Les filtres de catalogue (discipline, taille, niveau) sont souvent des panneaux qui s’ouvrent par-dessus la page et doivent gérer le focus.",
@@ -492,18 +560,50 @@ SECTOR_TEXT = {
         ],
     },
     "enfant-puericulture": {
-        "court": "pour enfants, de puériculture et d’autres univers",
-        "intro": "Ce secteur regroupe la puériculture et les jouets, ainsi que trois univers voisins rangés ici pour que la somme des secteurs fasse 122 fiches : l’animalerie et l’équitation, le jardinage et les loisirs créatifs.",
+        "court": "pour enfants et de puériculture",
+        "intro": "Ce secteur regroupe les boutiques de puériculture, de vêtements pour enfants et de jouets.",
         "metier": [
             "Les boutiques de puériculture proposent souvent des listes de naissance et des abonnements, avec des formulaires à plusieurs étapes qui doivent garder des étiquettes et des messages d’erreur clairs.",
-            "Les catalogues de jouets et d’animalerie affichent beaucoup de vignettes, de badges d’âge ou de poids, et des boutons d’ajout rapide au panier.",
-            "Les parents et les proches aidants achètent souvent sur mobile, parfois d’une seule main, donc les petits textes et les zones cliquables trop petites gênent directement l’achat.",
+            "Les catalogues de jouets et de vêtements pour enfants affichent beaucoup de vignettes, de badges d’âge ou de taille, et des boutons d’ajout rapide au panier.",
+            "Les parents achètent souvent sur mobile, parfois d’une seule main, donc les petits textes et les zones cliquables trop petites gênent directement l’achat.",
         ],
         "checklist": [
             "Associer une étiquette à chaque champ des listes de naissance, des abonnements et de la création de compte.",
             "Donner un nom accessible aux boutons d’ajout rapide, aux icônes de panier et de compte.",
             "Décrire les photos produits et écrire en texte les badges d’âge, de taille ou de poids.",
             "Garder des zones cliquables assez grandes et des textes lisibles sur mobile, sans bloquer le zoom.",
+            "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
+        ],
+    },
+    "jardin-animalerie": {
+        "court": "de jardinage, d’animalerie et d’équitation",
+        "intro": "Ce secteur regroupe les jardineries, les grainetiers et les pépinières, les marques d’alimentation et d’accessoires pour animaux, et l’équipement du cavalier.",
+        "metier": [
+            "Les catalogues de graines, de plantes et d’alimentation animale utilisent beaucoup de filtres (saison, espèce, conditionnement) qui doivent rester utilisables au clavier.",
+            "Les produits vendus en plusieurs contenances ou poids ont des sélecteurs d’option qui doivent annoncer le choix retenu.",
+            "Les conseils de culture ou d’utilisation sont parfois placés dans des onglets, et les tableaux de dosage doivent garder leurs en-têtes.",
+        ],
+        "checklist": [
+            "Rendre les filtres de catalogue utilisables au clavier, avec un état annoncé quand un filtre est actif.",
+            "Donner un nom accessible aux sélecteurs de contenance, de poids et de taille, et annoncer l’option choisie.",
+            "Structurer les tableaux de dosage ou de semis avec des en-têtes de colonnes et de lignes.",
+            "Associer une étiquette aux champs de recherche, de compte client et de formulaire de contact.",
+            "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
+        ],
+    },
+    "loisirs-culture": {
+        "court": "de loisirs créatifs, de jeux, de papeterie et d’audio",
+        "intro": "Ce secteur regroupe les marques de loisirs créatifs et de fils à tricoter, les jeux de société, la papeterie, ainsi que les fabricants d’enceintes, d’électronique audio et d’instruments.",
+        "metier": [
+            "Les fiches de laine, de papier ou de jeux proposent souvent des choix de coloris, de format ou d’édition sous forme de vignettes, qui doivent avoir un nom accessible.",
+            "Les fiches audio et musicales comportent des caractéristiques techniques détaillées et des extraits sonores, qui doivent être lisibles et pilotables au clavier.",
+            "Les tutoriels et les vidéos de démonstration doivent pouvoir être mis en pause, et leurs commandes doivent avoir un intitulé.",
+        ],
+        "checklist": [
+            "Donner un nom accessible à chaque vignette de coloris, de format ou d’édition, et annoncer l’option sélectionnée.",
+            "Structurer les caractéristiques techniques avec de vrais titres et des tableaux avec en-têtes.",
+            "Donner un nom accessible aux commandes de lecture audio et vidéo, et permettre la mise en pause.",
+            "Vérifier le contraste des prix, des mentions de stock et des boutons d’achat.",
             "Publier la déclaration d’accessibilité et placer son lien dans le pied de page de toutes les pages.",
         ],
     },
@@ -545,8 +645,8 @@ def build_sector(s):
     excl = ""
     if s["n_ecartes"]:
         plur = "s" if s["n_ecartes"] > 1 else ""
-        excl = (f" Sur les {s['n_fiches']} fiches du secteur, {s['n_ecartes']} relevé{plur} {'ont' if s['n_ecartes'] > 1 else 'a'} reçu une page de vérification anti-robot "
-                f"au lieu de la boutique, donc {'ils sont exclus' if s['n_ecartes'] > 1 else 'il est exclu'} des calculs.")
+        excl = (f" Sur les {s['n_fiches']} fiches du secteur, {s['n_ecartes']} relevé{plur} ne portai{"ent" if s['n_ecartes'] > 1 else "t"} pas sur la boutique elle-même "
+                f"(voir la méthodologie du baromètre complet), donc {"ils sont exclus" if s['n_ecartes'] > 1 else "il est exclu"} des calculs.")
     tr = s["stats"]["tranches_accessibilite"]
     sous50 = s["stats"]["accessibilite_sous_50"]
     body = f"""<main id="contenu" class="wrap guide baro" tabindex="-1">

@@ -41,13 +41,19 @@
 - [Déclaration d'accessibilité e-commerce](https://nexussaudit.fr/declaration-accessibilite-ecommerce/)
 
 ## Baromètre accessibilité e-commerce 2026
-- [Baromètre accessibilité e-commerce France 2026](https://nexussaudit.fr/barometre/) : 122 boutiques e-commerce françaises mesurées sur mobile en décembre 2026, dont 114 relevés exploitables (8 pages de vérification anti-robot écartées). Score d’accessibilité moyen 48,9/100, médiane 48/100. Résultats agrégés par secteur, aucune marque citée.
-- [Secteur Mode & Accessoires](https://nexussaudit.fr/barometre/mode-accessoires/) : n = 29, moyenne 49,9/100.
-- [Secteur Beauté & Cosmétiques](https://nexussaudit.fr/barometre/beaute-cosmetiques/) : n = 7, moyenne 56,7/100.
-- [Secteur Maison & Déco](https://nexussaudit.fr/barometre/maison-deco/) : n = 23, moyenne 47,3/100.
-- [Secteur Épicerie fine & Boissons](https://nexussaudit.fr/barometre/epicerie-boissons/) : n = 24, moyenne 48,9/100.
-- [Secteur Sport & Outdoor](https://nexussaudit.fr/barometre/sport-outdoor/) : n = 10, moyenne 48,9/100.
-- [Secteur Enfant, Puériculture & Autres](https://nexussaudit.fr/barometre/enfant-puericulture/) : n = 21, moyenne 46,9/100.
+- [Baromètre accessibilité e-commerce France 2026](https://nexussaudit.fr/barometre/) : 282 boutiques e-commerce françaises mesurées sur mobile du 23 au 25 décembre 2026, dont 251 relevés exploitables (31 relevés écartés parce que la page mesurée n’était pas la boutique). Score d’accessibilité moyen 50,6/100, médiane 51/100. Résultats agrégés en 12 secteurs, aucune marque citée.
+- [Secteur Mode & Accessoires](https://nexussaudit.fr/barometre/mode-accessoires/) : n = 46, moyenne 53,1/100.
+- [Secteur Chaussures, Maroquinerie & Bagagerie](https://nexussaudit.fr/barometre/chaussures-maroquinerie/) : n = 13, moyenne 45,1/100.
+- [Secteur Bijoux & Horlogerie](https://nexussaudit.fr/barometre/bijoux-horlogerie/) : n = 13, moyenne 52,2/100.
+- [Secteur Beauté & Cosmétiques](https://nexussaudit.fr/barometre/beaute-cosmetiques/) : n = 21, moyenne 56,7/100.
+- [Secteur Maison & Déco](https://nexussaudit.fr/barometre/maison-deco/) : n = 26, moyenne 50,4/100.
+- [Secteur Cuisine & Arts de la table](https://nexussaudit.fr/barometre/cuisine-arts-de-la-table/) : n = 13, moyenne 48,6/100.
+- [Secteur Épicerie fine, Café & Douceurs](https://nexussaudit.fr/barometre/epicerie-boissons/) : n = 25, moyenne 45,4/100.
+- [Secteur Vins & Spiritueux](https://nexussaudit.fr/barometre/vins-spiritueux/) : n = 25, moyenne 55,6/100.
+- [Secteur Sport, Outdoor & Vélo](https://nexussaudit.fr/barometre/sport-outdoor/) : n = 17, moyenne 44,2/100.
+- [Secteur Enfant & Puériculture](https://nexussaudit.fr/barometre/enfant-puericulture/) : n = 12, moyenne 43,8/100.
+- [Secteur Jardinage, Animalerie & Équitation](https://nexussaudit.fr/barometre/jardin-animalerie/) : n = 24, moyenne 50,9/100.
+- [Secteur Loisirs créatifs, Jeux, Papeterie & Audio](https://nexussaudit.fr/barometre/loisirs-culture/) : n = 16, moyenne 53/100.
 
 ## Guides pratiques
 - [Tous les guides](https://nexussaudit.fr/guides/) : liste des guides pour dirigeants et responsables e-commerce de PME, avec le Baromètre accessibilité e-commerce 2026.

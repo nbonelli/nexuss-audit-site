@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
-"""Calcule les statistiques du Baromètre Accessibilité E-commerce FR 2026.
+"""Calcule les statistiques du Baromètre Accessibilité E-commerce FR 2026 (vagues 1 à 8).
 
-Source unique : /workspace/nexuss-audit/studio/data/campaigns.json (clé active_prospects,
-122 PME françaises) et les fichiers de duel référencés par chaque fiche (détail des
-contrôles d'accessibilité de la page d'accueil, mesurés sur mobile).
+Sources (lecture seule) :
+- Vagues 1 à 4 : /workspace/nexuss-audit/studio/data/campaigns.json (clé active_prospects, 122 fiches)
+- Vagues 5 à 8 : /workspace/nexuss-audit/campaign_2026_12_24_wave{5,6,7,8}/manifest.json (40 fiches chacune),
+  recoupées avec selected_items.json de chaque vague.
+Chaque fiche renvoie à son fichier de duel (détail des contrôles de la page d'accueil, mesurés sur mobile).
+
+Règles :
+- Dédoublonnage strict par domaine (minuscules, sans « www. »).
+- Un relevé est écarté des calculs quand la page mesurée n'est pas la boutique :
+  page de vérification anti-robot (« Verifying your connection ») ou page « JavaScript is disabled ».
+- Regroupement en 12 secteurs à partir du libellé de secteur de la fiche ; quand un libellé de campagne
+  mélange plusieurs activités, ou range une boutique hors de son activité, la boutique est rattachée
+  à son activité réelle (table REAFFECTATIONS, par slug, jamais publié).
 
 Sortie : scripts/barometre_stats.json (agrégats anonymes, aucun nom de marque).
 Usage : python3 scripts/compute_barometre_stats.py [--check]
@@ -15,72 +25,111 @@ import statistics
 import sys
 from collections import Counter, OrderedDict
 from decimal import Decimal, ROUND_HALF_UP
+from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = os.path.dirname(HERE)
-CAMPAIGNS = os.environ.get("CAMPAIGNS_JSON", "/workspace/nexuss-audit/studio/data/campaigns.json")
-DATA_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(CAMPAIGNS)))  # /workspace/nexuss-audit
+DATA_ROOT = os.environ.get("NEXUSS_DATA_ROOT", "/workspace/nexuss-audit")
+CAMPAIGNS = os.path.join(DATA_ROOT, "studio/data/campaigns.json")
+WAVES = OrderedDict([
+    ("vague5", "campaign_2026_12_24_wave5"),
+    ("vague6", "campaign_2026_12_24_wave6"),
+    ("vague7", "campaign_2026_12_24_wave7"),
+    ("vague8", "campaign_2026_12_24_wave8"),
+])
 OUT = os.path.join(HERE, "barometre_stats.json")
 
-# Regroupement transparent des libellés de secteur de campaigns.json en 6 groupes.
+# Regroupement transparent des libellés de secteur en 12 groupes.
 GROUPS = OrderedDict([
     ("mode-accessoires", {
         "label": "Mode & Accessoires",
-        "file": "barometre-mode-accessoires.html",
-        "sectors": ["Mode homme", "Mode féminine", "Prêt-à-porter féminin", "Mode & chaussures",
-                    "Chaussures françaises (souliers cousus)", "Chaussures françaises", "Chaussettes françaises",
-                    "Gants en cuir", "Parapluies français", "Joaillerie française", "Sneakers & chaussures",
-                    "Chaussures femme", "Maille & mode marine bretonne", "Sous-vêtements & mode homme",
-                    "Mode marine & marinières", "Lingerie & maillots", "Mode", "Bérets & chapellerie",
-                    "Chaussettes", "Joaillerie française en ligne", "Bijoux fantaisie", "Lunettes françaises",
+        "sectors": ["Mode homme", "Mode féminine", "Prêt-à-porter féminin", "Maille & mode marine bretonne",
+                    "Sous-vêtements & mode homme", "Mode marine & marinières", "Lingerie & maillots", "Mode",
+                    "Bérets & chapellerie", "Chaussettes", "Chaussettes françaises", "Gants en cuir",
+                    "Parapluies français", "Mode & prêt-à-porter", "Lunettes françaises",
                     "Optique et lunettes françaises", "Optique & lunetterie"],
+    }),
+    ("chaussures-maroquinerie", {
+        "label": "Chaussures, Maroquinerie & Bagagerie",
+        "sectors": ["Mode & chaussures", "Chaussures françaises (souliers cousus)", "Chaussures françaises",
+                    "Sneakers & chaussures", "Chaussures femme", "Chaussures & maroquinerie", "Bagagerie & sacs"],
+    }),
+    ("bijoux-horlogerie", {
+        "label": "Bijoux & Horlogerie",
+        "sectors": ["Joaillerie française", "Joaillerie française en ligne", "Bijoux fantaisie", "Bijoux & joaillerie"],
     }),
     ("beaute-cosmetiques", {
         "label": "Beauté & Cosmétiques",
-        "file": "barometre-beaute-cosmetiques.html",
         "sectors": ["Savonnerie & cosmétiques", "Savonnerie de Marseille", "Parfumerie de Grasse", "Cosmétiques bio",
                     "Cosmétique marine", "Cosmétiques naturels et soins à l'argile", "Parfumerie française",
-                    "Argile et soins naturels", "Compléments alimentaires"],
+                    "Argile et soins naturels", "Compléments alimentaires", "Nutrition & cosmétiques bio",
+                    "Cosmétiques & parfumerie"],
     }),
     ("maison-deco", {
         "label": "Maison & Déco",
-        "file": "barometre-maison-deco.html",
         "sectors": ["Mobilier & déco", "Luminaires design", "Linge de maison",
                     "Linge de maison et tissus d'ameublement", "Literie et matelas", "Mobilier et décoration design",
-                    "Linge basque tissé en France", "Papier peint panoramique", "Papiers peints & papiers dominotés",
-                    "Linge de maison & linge de table", "Linge de lit & linge de maison",
-                    "Linge de maison haut de gamme", "Poterie & céramique culinaire", "Céramique culinaire",
-                    "Mobilier design", "Coutellerie artisanale", "Coutellerie française",
-                    "Coutellerie et couteaux de poche", "Ustensiles et articles de cuisine",
-                    "Céramique et art de la table", "Cuisine & arts de la table",
-                    "Parfumerie d'intérieur et bougies"],
+                    "Mobilier design", "Linge basque tissé en France", "Papier peint panoramique",
+                    "Papiers peints & papiers dominotés", "Linge de maison & linge de table",
+                    "Linge de lit & linge de maison", "Linge de maison haut de gamme",
+                    "Parfumerie d'intérieur et bougies", "Literie & linge de maison", "Décoration & mobilier"],
+    }),
+    ("cuisine-arts-de-la-table", {
+        "label": "Cuisine & Arts de la table",
+        "sectors": ["Poterie & céramique culinaire", "Céramique culinaire", "Coutellerie artisanale",
+                    "Coutellerie française", "Coutellerie et couteaux de poche", "Ustensiles et articles de cuisine",
+                    "Céramique et art de la table", "Cuisine & arts de la table"],
     }),
     ("epicerie-boissons", {
-        "label": "Épicerie fine & Boissons",
-        "file": "barometre-epicerie-boissons.html",
+        "label": "Épicerie fine, Café & Douceurs",
         "sectors": ["Épicerie fine & boissons", "Haute chocolaterie", "Café de spécialité", "Thé & infusions",
-                    "Épicerie fine", "Biscuiterie patrimoniale", "Confiserie artisanale", "Liqueurs et spiritueux",
-                    "Armagnac", "Calvados", "Saumon fumé et épicerie fine", "Biscuits et chocolats bretons",
-                    "Liqueurs et spiritueux français", "Liqueurs et crèmes de fruits", "Caviar", "Liqueurs et sirops"],
+                    "Épicerie fine", "Biscuiterie patrimoniale", "Confiserie artisanale",
+                    "Saumon fumé et épicerie fine", "Biscuits et chocolats bretons", "Caviar",
+                    "Café, thé, chocolat & douceurs", "Café, thé & épicerie fine"],
+    }),
+    ("vins-spiritueux", {
+        "label": "Vins & Spiritueux",
+        "sectors": ["Liqueurs et spiritueux", "Armagnac", "Calvados", "Liqueurs et spiritueux français",
+                    "Liqueurs et crèmes de fruits", "Liqueurs et sirops", "Vins, spiritueux & bières",
+                    "Vins & spiritueux"],
     }),
     ("sport-outdoor", {
-        "label": "Sport & Outdoor",
-        "file": "barometre-sport-outdoor.html",
-        "sectors": ["Sport & outdoor", "Vélo & cycle", "Vélo électrique", "Compression running et trail",
-                    "Nautisme et cirés marins", "Trail running et montagne", "Plongée et chasse sous-marine",
-                    "Accessoires et bagagerie vélo"],
+        "label": "Sport, Outdoor & Vélo",
+        "sectors": ["Sport & outdoor", "Compression running et trail", "Nautisme et cirés marins",
+                    "Trail running et montagne", "Plongée et chasse sous-marine", "Vélo & cycle", "Vélo électrique",
+                    "Accessoires et bagagerie vélo", "Vélo & mobilité"],
     }),
     ("enfant-puericulture", {
-        "label": "Enfant, Puériculture & Autres",
-        "file": "barometre-enfant-puericulture.html",
+        "label": "Enfant & Puériculture",
         "sectors": ["Puériculture & jouets", "Puériculture (repas bébé)", "Jouets en bois",
-                    "Jouets & jeux en bois pour enfants", "Animalerie & équitation",
-                    "Animalerie (alimentation naturelle)", "Animalerie (croquettes sur mesure)",
-                    "Équipement du cavalier", "Vêtements techniques d'équitation", "Jardinage",
-                    "Pépinière et jardinage en ligne", "Graines et semences de jardin",
-                    "Fils à tricoter et loisirs créatifs"],
+                    "Jouets & jeux en bois pour enfants", "Puériculture & enfant"],
+    }),
+    ("jardin-animalerie", {
+        "label": "Jardinage, Animalerie & Équitation",
+        "sectors": ["Jardinage", "Pépinière et jardinage en ligne", "Graines et semences de jardin",
+                    "Jardinage & outillage", "Animalerie & équitation", "Animalerie (alimentation naturelle)",
+                    "Animalerie (croquettes sur mesure)", "Équipement du cavalier",
+                    "Vêtements techniques d'équitation", "Animalerie"],
+    }),
+    ("loisirs-culture", {
+        "label": "Loisirs créatifs, Jeux, Papeterie & Audio",
+        "sectors": ["Fils à tricoter et loisirs créatifs", "Loisirs créatifs & jeux", "Papeterie & librairie",
+                    "Musique, audio, photo & vinyles"],
     }),
 ])
+
+# Libellés de campagne qui mélangent plusieurs activités : rattachement par boutique (slug -> groupe).
+MIXED_LABELS = {"Audio, horlogerie & bagagerie"}
+REAFFECTATIONS = {
+    # libellé mixte « Audio, horlogerie & bagagerie »
+    "atoll": "loisirs-culture", "davis-acoustics": "loisirs-culture", "focal": "loisirs-culture", "micromega": "loisirs-culture",
+    "briston": "bijoux-horlogerie", "march-lab": "bijoux-horlogerie", "yema": "bijoux-horlogerie",
+    "herbelin": "bijoux-horlogerie",
+    "l-uniform": "chaussures-maroquinerie",
+    # libellé « Épicerie fine & boissons » : une maison de champagne et une distillerie de whisky
+    "champagne-drappier": "vins-spiritueux", "rozelieures": "vins-spiritueux",
+    # libellé « Sport & outdoor » : un sellier
+    "devoucoux": "jardin-animalerie",
+}
 
 CHECKS = OrderedDict([
     ("accessibility_declaration", "Aucun lien vers une déclaration d'accessibilité détecté"),
@@ -100,6 +149,13 @@ BANDS = [("0-29", 0, 29), ("30-49", 30, 49), ("50-69", 50, 69), ("70-100", 70, 1
 
 def r1(x):
     return float(Decimal(str(x)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def domain_of(url):
+    if "://" not in url:
+        url = "https://" + url
+    host = urlparse(url).netloc.lower().split(":")[0]
+    return host[4:] if host.startswith("www.") else host
 
 
 def describe(values):
@@ -127,43 +183,104 @@ def defect(check):
     return check is not None and check.get("status") != "pass"
 
 
-def compute():
+def exclusion_reason(pr, checks):
+    """Renvoie la raison d'exclusion si la page mesurée n'est pas la boutique, sinon None."""
+    geo = {c["id"]: c for c in pr["pillars"]["geo"]["checks"]}
+    title = str(geo.get("title", {}).get("value", ""))
+    h1 = str(checks.get("h1_count", {}).get("value", ""))
+    if "Verifying your connection" in title or "verified before" in h1:
+        assert pr.get("http_status") == 429, pr.get("http_status")
+        return "verification_anti_robot"
+    if "JavaScript is disabled" in h1:
+        return "javascript_desactive"
+    assert pr.get("http_status") != 429, "429 sans page de vérification identifiée"
+    return None
+
+
+def load_fiches():
+    fiches = []
     data = json.load(open(CAMPAIGNS, encoding="utf-8"))
     prospects = data["active_prospects"]
     assert len(prospects) == 122, len(prospects)
+    for p in prospects:
+        fiches.append({"vague": p["wave"], "slug": p["slug"], "sector": p["sector"], "site": p["site"],
+                       "duel": p["duel_source"], "global": p["scores"]["prospect_global"],
+                       "acc": p["scores"]["prospect_accessibilite"]})
+    for vague, folder in WAVES.items():
+        manifest = json.load(open(os.path.join(DATA_ROOT, folder, "manifest.json"), encoding="utf-8"))["prospects"]
+        selected = json.load(open(os.path.join(DATA_ROOT, folder, "selected_items.json"), encoding="utf-8"))
+        assert len(manifest) == 40, (folder, len(manifest))
+        sel = {row[0]: row for row in selected}
+        assert set(sel) == {p["slug"] for p in manifest}, folder
+        for p in manifest:
+            row = sel[p["slug"]]
+            assert os.path.basename(p["duel"]) == row[2], (p["slug"], p["duel"], row)
+            assert domain_of(p["prospect"]["url"]) == domain_of(row[1]), p["slug"]
+            fiches.append({"vague": vague, "slug": p["slug"], "sector": p["sector"], "site": p["prospect"]["url"],
+                           "duel": p["duel"], "global": p["prospect"]["global_score"], "acc": None})
+    return fiches
+
+
+def compute():
+    fiches = load_fiches()
+    n_avant_dedoublonnage = len(fiches)
+
+    # Dédoublonnage strict par domaine : on garde la première fiche rencontrée (ordre des vagues).
+    seen = {}
+    uniques = []
+    doublons = []
+    for fch in fiches:
+        d = domain_of(fch["site"])
+        if d in seen:
+            doublons.append(d)
+            continue
+        seen[d] = fch["slug"]
+        fch["domaine"] = d
+        uniques.append(fch)
 
     sector_to_group = {}
     for gid, g in GROUPS.items():
+        g["file"] = "barometre-" + gid + ".html"
         for s in g["sectors"]:
             assert s not in sector_to_group, s
             sector_to_group[s] = gid
+    for slug, gid in REAFFECTATIONS.items():
+        assert gid in GROUPS, gid
 
     rows = []
-    for p in prospects:
-        duel_path = os.path.join(DATA_ROOT, p["duel_source"])
-        duel = json.load(open(duel_path, encoding="utf-8"))
+    used_overrides = set()
+    for fch in uniques:
+        duel = json.load(open(os.path.join(DATA_ROOT, fch["duel"]), encoding="utf-8"))
         pr = duel["prospect"]
-        assert pr["global_score"] == p["scores"]["prospect_global"], p["slug"]
-        assert pr["pillars"]["accessibility"]["score"] == p["scores"]["prospect_accessibilite"], p["slug"]
+        assert pr["global_score"] == fch["global"], fch["slug"]
+        acc = pr["pillars"]["accessibility"]["score"]
+        if fch["acc"] is not None:
+            assert acc == fch["acc"], fch["slug"]
+        assert domain_of(pr.get("domain") or pr["url"]) == fch["domaine"], (fch["slug"], pr.get("domain"), fch["site"])
         checks = {c["id"]: c for c in pr["pillars"]["accessibility"]["checks"]}
-        # Page de vérification anti-robot servie à la place de la boutique (HTTP 429).
-        interstitial = pr.get("http_status") == 429
-        if interstitial:
-            h1 = checks["h1_count"].get("value", "")
-            assert "verified before" in h1, p["slug"]
-        sector = p["sector"]
-        assert sector in sector_to_group, sector
+        reason = exclusion_reason(pr, checks)
+        sector = fch["sector"]
+        if fch["slug"] in REAFFECTATIONS:
+            group = REAFFECTATIONS[fch["slug"]]
+            used_overrides.add(fch["slug"])
+            if sector not in MIXED_LABELS:
+                assert sector in sector_to_group, sector
+        else:
+            assert sector not in MIXED_LABELS, fch["slug"]
+            assert sector in sector_to_group, sector
+            group = sector_to_group[sector]
+        paris = pr["scanned_at_paris"][:10]  # jj/mm/aaaa
         rows.append({
-            "group": sector_to_group[sector],
-            "global": p["scores"]["prospect_global"],
-            "acc": p["scores"]["prospect_accessibilite"],
-            "interstitial": interstitial,
-            "checks": checks,
-            "date": pr["scanned_at_utc"][:10],
+            "vague": fch["vague"], "group": group, "sector": sector,
+            "global": pr["global_score"], "acc": acc,
+            "exclu": reason, "checks": checks,
+            "date": paris[6:] + "-" + paris[3:5] + "-" + paris[:2],
         })
+    assert used_overrides == set(REAFFECTATIONS), set(REAFFECTATIONS) - used_overrides
 
-    usable = [r for r in rows if not r["interstitial"]]
-    excluded = [r for r in rows if r["interstitial"]]
+    usable = [r for r in rows if not r["exclu"]]
+    excluded = [r for r in rows if r["exclu"]]
+    raisons = Counter(r["exclu"] for r in excluded)
 
     def block(sel):
         return {
@@ -192,7 +309,8 @@ def compute():
     sectors = []
     for gid, g in GROUPS.items():
         all_g = [r for r in rows if r["group"] == gid]
-        use_g = [r for r in all_g if not r["interstitial"]]
+        use_g = [r for r in all_g if not r["exclu"]]
+        labels = sorted({r["sector"] for r in all_g})
         sectors.append({
             "id": gid,
             "label": g["label"],
@@ -200,28 +318,41 @@ def compute():
             "n_fiches": len(all_g),
             "n_ecartes": len(all_g) - len(use_g),
             "n": len(use_g),
-            "libelles_source": sorted(Counter(s for s in g["sectors"]).keys()),
+            "libelles_source": labels,
             "stats": block(use_g),
             "stats_fiches": block(all_g),
             "defauts": defects(use_g),
         })
-    assert sum(s["n_fiches"] for s in sectors) == 122
+    assert sum(s["n_fiches"] for s in sectors) == len(rows)
     assert sum(s["n"] for s in sectors) == len(usable)
 
-    decl_122 = sum(1 for r in rows if defect(r["checks"].get("accessibility_declaration")))
+    par_vague = OrderedDict()
+    for r in rows:
+        v = par_vague.setdefault(r["vague"], {"fiches": 0, "exploitables": 0})
+        v["fiches"] += 1
+        v["exploitables"] += 0 if r["exclu"] else 1
+
+    decl_all = sum(1 for r in rows if defect(r["checks"].get("accessibility_declaration")))
+    dates = sorted(r["date"] for r in rows)
 
     return OrderedDict([
-        ("source", "studio/data/campaigns.json, clé active_prospects, et fichiers de duel associés"),
-        ("collecte", {"debut": min(r["date"] for r in rows), "fin": max(r["date"] for r in rows), "libelle": "décembre 2026"}),
+        ("source", "studio/data/campaigns.json (active_prospects, vagues 1 à 4) et campaign_2026_12_24_wave{5,6,7,8}/manifest.json, avec les fichiers de duel associés"),
+        ("collecte", {"debut": dates[0], "fin": dates[-1], "libelle": "décembre 2026", "fuseau": "dates en heure de Paris"}),
+        ("n_fiches_avant_dedoublonnage", n_avant_dedoublonnage),
+        ("n_doublons_domaine", len(doublons)),
         ("n_fiches", len(rows)),
-        ("n_ecartes_page_verification", len(excluded)),
+        ("n_ecartes_page_verification", raisons.get("verification_anti_robot", 0)),
+        ("n_ecartes_javascript_desactive", raisons.get("javascript_desactive", 0)),
+        ("n_ecartes", len(excluded)),
         ("n_exploitables", len(usable)),
-        ("ensemble_122_fiches", block(rows)),
+        ("par_vague", par_vague),
+        ("ensemble_fiches", block(rows)),
         ("ensemble_exploitable", block(usable)),
-        ("declaration_absente_122_fiches", decl_122),
+        ("declaration_absente_fiches", decl_all),
         ("secteurs", sectors),
         ("defauts", defects(usable)),
         ("regle_defaut", "Un contrôle compte comme défaut quand son statut n'est pas « pass » (fail ou warn)."),
+        ("regle_exclusion", "Un relevé est écarté quand la page mesurée n'est pas la boutique : page de vérification anti-robot (HTTP 429, « Verifying your connection ») ou page « JavaScript is disabled »."),
     ])
 
 
@@ -238,14 +369,18 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(text)
     e = stats["ensemble_exploitable"]
-    print(f"fiches={stats['n_fiches']} écartées={stats['n_ecartes_page_verification']} exploitables={stats['n_exploitables']}")
-    print("accessibilité exploitable:", e["accessibilite"], "global:", e["global"])
+    print(f"fiches={stats['n_fiches']} doublons={stats['n_doublons_domaine']} écartées={stats['n_ecartes']} "
+          f"(vérification={stats['n_ecartes_page_verification']}, js={stats['n_ecartes_javascript_desactive']}) exploitables={stats['n_exploitables']}")
+    print("collecte", stats["collecte"])
+    print("par vague", json.dumps(stats["par_vague"]))
+    print("accessibilité exploitable:", e["accessibilite"], "global:", e["global"], "sous 50:", e["accessibilite_sous_50"])
     print("tranches accessibilité:", dict(e["tranches_accessibilite"]))
+    print("fiches brutes accessibilité:", stats["ensemble_fiches"]["accessibilite"], "déclaration absente fiches:", stats["declaration_absente_fiches"])
     for s in stats["secteurs"]:
         a = s["stats"]["accessibilite"]
-        print(f"  {s['label']}: fiches={s['n_fiches']} n={s['n']} moy={a['moyenne']} med={a['mediane']} min={a['min']} max={a['max']}")
+        print(f"  {s['label']}: fiches={s['n_fiches']} écartées={s['n_ecartes']} n={s['n']} moy={a['moyenne']} med={a['mediane']} min={a['min']} max={a['max']} sous50={s['stats']['accessibilite_sous_50']}")
     for d in stats["defauts"]:
-        print(f"  {d['sites_en_defaut']}/{d['sites_mesures']} {d['label']}")
+        print(f"  {d['sites_en_defaut']}/{d['sites_mesures']} ({d['part_pct']} %) {d['label']}")
 
 
 if __name__ == "__main__":

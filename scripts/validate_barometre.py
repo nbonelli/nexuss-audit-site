@@ -77,11 +77,11 @@ A = E["accessibilite"]
 N = S["n_exploitables"]
 main_snips = [
     f"{f(A['moyenne'])}/100", f"médiane de {f(A['mediane'])}/100", f"de {A['min']} à {A['max']}/100",
-    f"{S['n_fiches']} boutiques", f"{N} boutiques", f"{S['n_ecartes_page_verification']} boutiques sur {S['n_fiches']}",
+    f"{S['n_fiches']} boutiques", f"{N} boutiques", f"{S['n_ecartes_page_verification']} boutiques sur {S['n_fiches']}", f"{S['n_ecartes']} relevés", "du 23 au 25 décembre 2026", f"regroupées en {len(S['secteurs'])} secteurs",
     f"{E['accessibilite_sous_50']} boutiques sur {N}",
     f"{f(E['global']['moyenne'])}/100 en moyenne (médiane {f(E['global']['mediane'])}, de {E['global']['min']} à {E['global']['max']})",
-    f"{f(S['ensemble_122_fiches']['accessibilite']['moyenne'])}/100",
-    f"{S['declaration_absente_122_fiches']} fiches sur {S['n_fiches']}",
+    f"{f(S['ensemble_fiches']['accessibilite']['moyenne'])}/100",
+    f"{S['declaration_absente_fiches']} fiches sur {S['n_fiches']}",
 ]
 for s in S["secteurs"]:
     a = s["stats"]["accessibilite"]
@@ -153,27 +153,66 @@ for d in S["defauts"]:
     if f">{d['sites_en_defaut']}/{d['sites_mesures']}<" not in svg_txt:
         errors.append(f"SVG défauts : {d['id']} absent")
 
-# 3. anonymisation
+# 3. anonymisation : marques, domaines, raisons sociales et décideurs des vagues 1 à 8
+DATA_ROOT = os.environ.get("NEXUSS_DATA_ROOT", "/workspace/nexuss-audit")
 camp = json.load(open(CAMPAIGNS, encoding="utf-8"))
 names = set()
-for p in camp["active_prospects"]:
-    for v in (p.get("company"), p.get("competitor"), p.get("legal_name")):
-        if v and len(v) >= 4:
-            names.add(v)
-    site = (p.get("site") or "").lower().replace("www.", "")
+persons = set()
+
+def add_domain(site):
+    site = (site or "").lower()
+    if "://" in site:
+        site = urlparse(site).netloc
+    site = site.replace("www.", "").split("/")[0]
     if site:
         names.add(site)
         names.add(site.split(".")[0])
-    names.add(p["slug"].replace("-", " "))
 
+def add_person(n):
+    if n and isinstance(n, str):
+        persons.add(n.strip())
+
+for p in camp["active_prospects"] + camp.get("excluded_prospects", []):
+    for v in (p.get("company"), p.get("competitor"), p.get("legal_name")):
+        if v and len(v) >= 4:
+            names.add(v)
+    add_domain(p.get("site"))
+    names.add(p["slug"].replace("-", " "))
+    add_person(p.get("decision_maker_name"))
+    for dm in (p.get("enrichment") or {}).get("other_decision_makers") or []:
+        add_person(dm.get("name") if isinstance(dm, dict) else dm)
+
+for w in (5, 6, 7, 8):
+    folder = os.path.join(DATA_ROOT, f"campaign_2026_12_24_wave{w}")
+    for p in json.load(open(os.path.join(folder, "manifest.json"), encoding="utf-8"))["prospects"]:
+        for v in (p["prospect"].get("company"), p["competitor"].get("company"), p.get("legal_name")):
+            if v and len(v) >= 4:
+                names.add(v)
+        add_domain(p["prospect"].get("url"))
+        add_domain(p["competitor"].get("url"))
+        names.add(p["slug"].replace("-", " "))
+        for dm in p.get("decideurs") or []:
+            add_person(dm.get("name") if isinstance(dm, dict) else dm)
+    enr = json.load(open(os.path.join(folder, f"enrichment_wave{w}.json"), encoding="utf-8"))
+    items = enr if isinstance(enr, list) else next((v for v in enr.values() if isinstance(v, list)), [])
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        for k in ("decideurs", "decision_makers", "other_decision_makers"):
+            for dm in it.get(k) or []:
+                add_person(dm.get("name") if isinstance(dm, dict) else dm)
+        add_person(it.get("decision_maker_name"))
+        for em in it.get("emails") or []:
+            if isinstance(em, str) and "@" in em:
+                names.add(em.lower())
 
 def norm(x):
     x = unicodedata.normalize("NFKD", x.lower())
     return "".join(c for c in x if not unicodedata.combining(c))
 
-generic = {"mode", "nature", "paris", "france", "maison", "comptoir", "atelier", "laboratoire", "compagnie", "jardins"}
+generic = {"mode", "nature", "paris", "france", "maison", "comptoir", "atelier", "laboratoire", "compagnie", "jardins", "origine"}
 brand_hits = []
-for page in NEW + ["llms.txt", "index.html"]:
+for page in NEW + ["llms.txt", "index.html", "guides/index.html"]:
     t = norm(visible(text_of(page)) if page.endswith(".html") else text_of(page))
     for n in names:
         nn = norm(n)
@@ -184,15 +223,37 @@ for page in NEW + ["llms.txt", "index.html"]:
 for h in brand_hits:
     errors.append(f"marque citée : {h}")
 
+# décideurs : recherche du nom complet ; emails : toute adresse autre que le contact public NEXUSS
+person_hits = []
+all_public = NEW + ["llms.txt", "index.html", "guides/index.html"]
+for page in all_public:
+    raw = text_of(page)
+    t = norm(visible(raw) if page.endswith(".html") else raw)
+    for em in re.findall(r"[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}", t):
+        if em != "nathan.bonelli@nexussaudit.fr":
+            person_hits.append((page, em))
+    for n in persons:
+        nn = norm(n)
+        if len(nn) >= 5 and re.search(r"(?<![a-z0-9])" + re.escape(nn) + r"(?![a-z0-9])", t):
+            person_hits.append((page, n))
+for h in person_hits:
+    errors.append(f"donnée personnelle citée : {h}")
+
 # 4. motifs interdits
 forbidden = ["\u2014", "50 000", "50000", "#simulateur", "theodo", "bpifrance", "\bbpi\b", "linkedin",
              "montrant que", "permettant de", "garantissant", "offrant", "permettant", "garantit",
              "expérience", "levier", "propulser", "ce n’est pas juste", "ce n'est pas juste", "n’est pas seulement",
              "pas seulement"]
-for page in NEW + ["llms.txt", "sitemap.xml"]:
+STYLE = ["montrant que", "permettant de", "garantissant", "offrant", "permettant", "garantit",
+         "expérience", "levier", "propulser", "ce n’est pas juste", "ce n'est pas juste", "n’est pas seulement",
+         "pas seulement"]
+ALL_SITE = sorted(os.path.relpath(os.path.join(r_, fn), SITE) for r_, ds, fs in os.walk(SITE) if ".git" not in r_.split(os.sep) for fn in fs if fn.endswith((".html", ".txt", ".xml")))
+for page in ALL_SITE:
     t = text_of(page)
     low = t.lower()
     for pat in forbidden:
+        if pat in STYLE and page not in NEW + ["llms.txt", "sitemap.xml"]:
+            continue
         if re.search(pat, low):
             errors.append(f"{page}: motif interdit « {pat} »")
     if page in NEW and "2 500 € HT" not in t:
