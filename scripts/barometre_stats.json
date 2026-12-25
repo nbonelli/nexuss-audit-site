@@ -1,0 +1,2868 @@
+{
+  "source": "studio/data/campaigns.json (active_prospects, vagues 1 à 15), recoupé avec campaign_2026_12_25_wave{12,13,14,15}/waveNN_selected.json, et les fichiers de duel associés",
+  "collecte": {
+    "debut": "2026-12-23",
+    "fin": "2026-12-25",
+    "libelle": "décembre 2026",
+    "fuseau": "dates en heure de Paris"
+  },
+  "n_fiches_avant_dedoublonnage": 650,
+  "n_doublons_domaine": 0,
+  "n_doublons_slug": 0,
+  "n_fiches": 650,
+  "n_ecartes_page_verification": 31,
+  "n_ecartes_javascript_desactive": 1,
+  "n_ecartes": 32,
+  "n_exploitables": 618,
+  "par_vague": {
+    "lots_1_6": {
+      "fiches": 45,
+      "exploitables": 38
+    },
+    "vague2": {
+      "fiches": 25,
+      "exploitables": 25
+    },
+    "vague3": {
+      "fiches": 22,
+      "exploitables": 22
+    },
+    "vague4": {
+      "fiches": 30,
+      "exploitables": 29
+    },
+    "vague5": {
+      "fiches": 40,
+      "exploitables": 32
+    },
+    "vague6": {
+      "fiches": 40,
+      "exploitables": 29
+    },
+    "vague7": {
+      "fiches": 40,
+      "exploitables": 36
+    },
+    "vague8": {
+      "fiches": 40,
+      "exploitables": 40
+    },
+    "vague9": {
+      "fiches": 40,
+      "exploitables": 40
+    },
+    "vague10": {
+      "fiches": 40,
+      "exploitables": 40
+    },
+    "vague11": {
+      "fiches": 40,
+      "exploitables": 39
+    },
+    "vague12": {
+      "fiches": 37,
+      "exploitables": 37
+    },
+    "vague13": {
+      "fiches": 60,
+      "exploitables": 60
+    },
+    "vague14": {
+      "fiches": 72,
+      "exploitables": 72
+    },
+    "vague15": {
+      "fiches": 79,
+      "exploitables": 79
+    }
+  },
+  "ensemble_fiches": {
+    "n": 650,
+    "accessibilite": {
+      "n": 650,
+      "moyenne": 52.8,
+      "mediane": 53.0,
+      "min": 14,
+      "max": 86
+    },
+    "global": {
+      "n": 650,
+      "moyenne": 64.2,
+      "mediane": 64.0,
+      "min": 34,
+      "max": 85
+    },
+    "tranches_accessibilite": {
+      "0-29": 30,
+      "30-49": 236,
+      "50-69": 324,
+      "70-100": 60
+    },
+    "tranches_global": {
+      "0-29": 0,
+      "30-49": 39,
+      "50-69": 411,
+      "70-100": 200
+    },
+    "accessibilite_sous_50": 266,
+    "accessibilite_sous_70": 590,
+    "accessibilite_sous_80": 641,
+    "accessibilite_sous_90": 650
+  },
+  "ensemble_exploitable": {
+    "n": 618,
+    "accessibilite": {
+      "n": 618,
+      "moyenne": 51.9,
+      "mediane": 53.0,
+      "min": 14,
+      "max": 86
+    },
+    "global": {
+      "n": 618,
+      "moyenne": 64.5,
+      "mediane": 65.0,
+      "min": 34,
+      "max": 85
+    },
+    "tranches_accessibilite": {
+      "0-29": 30,
+      "30-49": 236,
+      "50-69": 308,
+      "70-100": 44
+    },
+    "tranches_global": {
+      "0-29": 0,
+      "30-49": 39,
+      "50-69": 379,
+      "70-100": 200
+    },
+    "accessibilite_sous_50": 266,
+    "accessibilite_sous_70": 574,
+    "accessibilite_sous_80": 613,
+    "accessibilite_sous_90": 618
+  },
+  "declaration_absente_fiches": 569,
+  "ecart_concurrent_direct": {
+    "n_duels": 598,
+    "n_ecartes_concurrent_verification": 20,
+    "ecart_accessibilite_moyen": 25.3,
+    "ecart_accessibilite_median": 24.0,
+    "ecart_accessibilite_min": -20,
+    "ecart_accessibilite_max": 69,
+    "boutiques_derriere_concurrent": 574,
+    "boutiques_devant_concurrent": 20,
+    "egalites": 4,
+    "accessibilite_moyenne_concurrents": 77.2,
+    "accessibilite_moyenne_boutiques_memes_duels": 51.9,
+    "ecart_global_moyen": 14.2,
+    "ecart_global_median": 14.0
+  },
+  "secteurs": [
+    {
+      "id": "mode-accessoires",
+      "label": "Mode & Accessoires",
+      "file": "barometre-mode-accessoires.html",
+      "n_fiches": 102,
+      "n_ecartes": 4,
+      "n": 98,
+      "libelles_source": [
+        "Bérets & accessoires",
+        "Bérets & chapellerie",
+        "Ceintures",
+        "Chaussettes",
+        "Chaussettes françaises",
+        "Chemises",
+        "Chemises & mode homme",
+        "Collants & chaussettes",
+        "Costume sur mesure",
+        "Gants en cuir",
+        "Lingerie",
+        "Lingerie & maillots",
+        "Lunetterie",
+        "Lunettes",
+        "Lunettes françaises",
+        "Maille",
+        "Maille & mode marine bretonne",
+        "Maillots de bain",
+        "Mode",
+        "Mode & prêt-à-porter",
+        "Mode femme",
+        "Mode féminine",
+        "Mode homme",
+        "Mode marine",
+        "Mode marine & marinières",
+        "Optique & lunetterie",
+        "Optique et lunettes françaises",
+        "Parapluies",
+        "Parapluies français",
+        "Prêt-à-porter féminin",
+        "Sous-vêtements & mode homme",
+        "Vêtements de travail"
+      ],
+      "stats": {
+        "n": 98,
+        "accessibilite": {
+          "n": 98,
+          "moyenne": 55.2,
+          "mediane": 56.5,
+          "min": 23,
+          "max": 86
+        },
+        "global": {
+          "n": 98,
+          "moyenne": 67.9,
+          "mediane": 69.0,
+          "min": 35,
+          "max": 83
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 32,
+          "50-69": 53,
+          "70-100": 10
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 5,
+          "50-69": 45,
+          "70-100": 48
+        },
+        "accessibilite_sous_50": 35,
+        "accessibilite_sous_70": 88,
+        "accessibilite_sous_80": 97,
+        "accessibilite_sous_90": 98
+      },
+      "stats_fiches": {
+        "n": 102,
+        "accessibilite": {
+          "n": 102,
+          "moyenne": 55.6,
+          "mediane": 58.0,
+          "min": 23,
+          "max": 86
+        },
+        "global": {
+          "n": 102,
+          "moyenne": 67.5,
+          "mediane": 69.0,
+          "min": 35,
+          "max": 83
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 32,
+          "50-69": 56,
+          "70-100": 11
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 5,
+          "50-69": 49,
+          "70-100": 48
+        },
+        "accessibilite_sous_50": 35,
+        "accessibilite_sous_70": 91,
+        "accessibilite_sous_80": 101,
+        "accessibilite_sous_90": 102
+      },
+      "defauts": [
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 92,
+          "sites_mesures": 98,
+          "statuts": {
+            "warn": 22,
+            "fail": 70,
+            "pass": 6
+          },
+          "part_pct": 93.9
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 75,
+          "sites_mesures": 98,
+          "statuts": {
+            "fail": 49,
+            "warn": 26,
+            "pass": 23
+          },
+          "part_pct": 76.5
+        },
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 74,
+          "sites_mesures": 98,
+          "statuts": {
+            "fail": 74,
+            "pass": 24
+          },
+          "part_pct": 75.5
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 74,
+          "sites_mesures": 98,
+          "statuts": {
+            "warn": 34,
+            "fail": 40,
+            "pass": 24
+          },
+          "part_pct": 75.5
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 50,
+          "sites_mesures": 98,
+          "statuts": {
+            "pass": 48,
+            "fail": 21,
+            "warn": 29
+          },
+          "part_pct": 51.0
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 48,
+          "sites_mesures": 98,
+          "statuts": {
+            "warn": 48,
+            "pass": 50
+          },
+          "part_pct": 49.0
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 41,
+          "sites_mesures": 98,
+          "statuts": {
+            "fail": 22,
+            "pass": 57,
+            "warn": 19
+          },
+          "part_pct": 41.8
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 32,
+          "sites_mesures": 98,
+          "statuts": {
+            "pass": 66,
+            "warn": 27,
+            "fail": 5
+          },
+          "part_pct": 32.7
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 26,
+          "sites_mesures": 98,
+          "statuts": {
+            "pass": 72,
+            "warn": 26
+          },
+          "part_pct": 26.5
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 0,
+          "sites_mesures": 98,
+          "statuts": {
+            "pass": 98
+          },
+          "part_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "chaussures-maroquinerie",
+      "label": "Chaussures, Maroquinerie & Bagagerie",
+      "file": "barometre-chaussures-maroquinerie.html",
+      "n_fiches": 41,
+      "n_ecartes": 5,
+      "n": 36,
+      "libelles_source": [
+        "Audio, horlogerie & bagagerie",
+        "Bagagerie & sacs",
+        "Bagagerie & valises",
+        "Chaussons",
+        "Chaussures",
+        "Chaussures & maroquinerie",
+        "Chaussures femme",
+        "Chaussures françaises",
+        "Chaussures françaises (souliers cousus)",
+        "Chaussures homme",
+        "Maroquinerie",
+        "Mode & chaussures",
+        "Sacs & accessoires",
+        "Sneakers",
+        "Sneakers & chaussures"
+      ],
+      "stats": {
+        "n": 36,
+        "accessibilite": {
+          "n": 36,
+          "moyenne": 52.4,
+          "mediane": 53.5,
+          "min": 20,
+          "max": 73
+        },
+        "global": {
+          "n": 36,
+          "moyenne": 65.7,
+          "mediane": 67.5,
+          "min": 40,
+          "max": 80
+        },
+        "tranches_accessibilite": {
+          "0-29": 2,
+          "30-49": 12,
+          "50-69": 20,
+          "70-100": 2
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 4,
+          "50-69": 17,
+          "70-100": 15
+        },
+        "accessibilite_sous_50": 14,
+        "accessibilite_sous_70": 34,
+        "accessibilite_sous_80": 36,
+        "accessibilite_sous_90": 36
+      },
+      "stats_fiches": {
+        "n": 41,
+        "accessibilite": {
+          "n": 41,
+          "moyenne": 54.6,
+          "mediane": 57.0,
+          "min": 20,
+          "max": 81
+        },
+        "global": {
+          "n": 41,
+          "moyenne": 65.1,
+          "mediane": 66.0,
+          "min": 40,
+          "max": 80
+        },
+        "tranches_accessibilite": {
+          "0-29": 2,
+          "30-49": 12,
+          "50-69": 23,
+          "70-100": 4
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 4,
+          "50-69": 22,
+          "70-100": 15
+        },
+        "accessibilite_sous_50": 14,
+        "accessibilite_sous_70": 37,
+        "accessibilite_sous_80": 40,
+        "accessibilite_sous_90": 41
+      },
+      "defauts": [
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 34,
+          "sites_mesures": 36,
+          "statuts": {
+            "fail": 29,
+            "pass": 2,
+            "warn": 5
+          },
+          "part_pct": 94.4
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 33,
+          "sites_mesures": 36,
+          "statuts": {
+            "fail": 10,
+            "warn": 23,
+            "pass": 3
+          },
+          "part_pct": 91.7
+        },
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 28,
+          "sites_mesures": 36,
+          "statuts": {
+            "pass": 8,
+            "fail": 28
+          },
+          "part_pct": 77.8
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 26,
+          "sites_mesures": 36,
+          "statuts": {
+            "fail": 15,
+            "warn": 11,
+            "pass": 10
+          },
+          "part_pct": 72.2
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 18,
+          "sites_mesures": 36,
+          "statuts": {
+            "warn": 4,
+            "fail": 14,
+            "pass": 18
+          },
+          "part_pct": 50.0
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 18,
+          "sites_mesures": 36,
+          "statuts": {
+            "pass": 18,
+            "warn": 18
+          },
+          "part_pct": 50.0
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 17,
+          "sites_mesures": 36,
+          "statuts": {
+            "warn": 8,
+            "fail": 9,
+            "pass": 19
+          },
+          "part_pct": 47.2
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 16,
+          "sites_mesures": 36,
+          "statuts": {
+            "warn": 9,
+            "fail": 7,
+            "pass": 20
+          },
+          "part_pct": 44.4
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 10,
+          "sites_mesures": 36,
+          "statuts": {
+            "pass": 26,
+            "warn": 9,
+            "fail": 1
+          },
+          "part_pct": 27.8
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 2,
+          "sites_mesures": 36,
+          "statuts": {
+            "pass": 34,
+            "fail": 2
+          },
+          "part_pct": 5.6
+        }
+      ]
+    },
+    {
+      "id": "bijoux-horlogerie",
+      "label": "Bijoux & Horlogerie",
+      "file": "barometre-bijoux-horlogerie.html",
+      "n_fiches": 28,
+      "n_ecartes": 2,
+      "n": 26,
+      "libelles_source": [
+        "Audio, horlogerie & bagagerie",
+        "Bijouterie",
+        "Bijoux",
+        "Bijoux & joaillerie",
+        "Bijoux fantaisie",
+        "Horlogerie",
+        "Joaillerie",
+        "Joaillerie & horlogerie",
+        "Joaillerie française",
+        "Joaillerie française en ligne"
+      ],
+      "stats": {
+        "n": 26,
+        "accessibilite": {
+          "n": 26,
+          "moyenne": 54.2,
+          "mediane": 57.0,
+          "min": 27,
+          "max": 82
+        },
+        "global": {
+          "n": 26,
+          "moyenne": 68.1,
+          "mediane": 66.0,
+          "min": 48,
+          "max": 83
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 7,
+          "50-69": 12,
+          "70-100": 4
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 1,
+          "50-69": 14,
+          "70-100": 11
+        },
+        "accessibilite_sous_50": 10,
+        "accessibilite_sous_70": 22,
+        "accessibilite_sous_80": 25,
+        "accessibilite_sous_90": 26
+      },
+      "stats_fiches": {
+        "n": 28,
+        "accessibilite": {
+          "n": 28,
+          "moyenne": 55.8,
+          "mediane": 58.0,
+          "min": 27,
+          "max": 82
+        },
+        "global": {
+          "n": 28,
+          "moyenne": 67.5,
+          "mediane": 66.0,
+          "min": 48,
+          "max": 83
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 7,
+          "50-69": 12,
+          "70-100": 6
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 1,
+          "50-69": 16,
+          "70-100": 11
+        },
+        "accessibilite_sous_50": 10,
+        "accessibilite_sous_70": 22,
+        "accessibilite_sous_80": 26,
+        "accessibilite_sous_90": 28
+      },
+      "defauts": [
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 23,
+          "sites_mesures": 26,
+          "statuts": {
+            "warn": 8,
+            "fail": 15,
+            "pass": 3
+          },
+          "part_pct": 88.5
+        },
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 22,
+          "sites_mesures": 26,
+          "statuts": {
+            "pass": 4,
+            "fail": 22
+          },
+          "part_pct": 84.6
+        },
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 22,
+          "sites_mesures": 26,
+          "statuts": {
+            "fail": 17,
+            "pass": 4,
+            "warn": 5
+          },
+          "part_pct": 84.6
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 18,
+          "sites_mesures": 26,
+          "statuts": {
+            "pass": 8,
+            "fail": 7,
+            "warn": 11
+          },
+          "part_pct": 69.2
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 13,
+          "sites_mesures": 26,
+          "statuts": {
+            "fail": 7,
+            "warn": 6,
+            "pass": 13
+          },
+          "part_pct": 50.0
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 13,
+          "sites_mesures": 26,
+          "statuts": {
+            "warn": 13,
+            "pass": 13
+          },
+          "part_pct": 50.0
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 10,
+          "sites_mesures": 26,
+          "statuts": {
+            "pass": 16,
+            "fail": 7,
+            "warn": 3
+          },
+          "part_pct": 38.5
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 10,
+          "sites_mesures": 26,
+          "statuts": {
+            "pass": 16,
+            "warn": 6,
+            "fail": 4
+          },
+          "part_pct": 38.5
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 8,
+          "sites_mesures": 26,
+          "statuts": {
+            "warn": 7,
+            "pass": 18,
+            "fail": 1
+          },
+          "part_pct": 30.8
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 0,
+          "sites_mesures": 26,
+          "statuts": {
+            "pass": 26
+          },
+          "part_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "beaute-cosmetiques",
+      "label": "Beauté & Cosmétiques",
+      "file": "barometre-beaute-cosmetiques.html",
+      "n_fiches": 78,
+      "n_ecartes": 7,
+      "n": 71,
+      "libelles_source": [
+        "Argile et soins naturels",
+        "Aromathérapie",
+        "Compléments alimentaires",
+        "Compléments sportifs",
+        "Cosmétique",
+        "Cosmétique bio",
+        "Cosmétique institut",
+        "Cosmétique marine",
+        "Cosmétique naturelle",
+        "Cosmétique solide",
+        "Cosmétiques",
+        "Cosmétiques & parfumerie",
+        "Cosmétiques bio",
+        "Cosmétiques naturels",
+        "Cosmétiques naturels et soins à l'argile",
+        "Dermocosmétique",
+        "Nutrition & cosmétiques bio",
+        "Parfum",
+        "Parfumerie de Grasse",
+        "Parfumerie française",
+        "Savonnerie & cosmétiques",
+        "Savonnerie de Marseille"
+      ],
+      "stats": {
+        "n": 71,
+        "accessibilite": {
+          "n": 71,
+          "moyenne": 55.1,
+          "mediane": 58.0,
+          "min": 26,
+          "max": 74
+        },
+        "global": {
+          "n": 71,
+          "moyenne": 69.5,
+          "mediane": 71.0,
+          "min": 49,
+          "max": 82
+        },
+        "tranches_accessibilite": {
+          "0-29": 2,
+          "30-49": 18,
+          "50-69": 44,
+          "70-100": 7
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 1,
+          "50-69": 31,
+          "70-100": 39
+        },
+        "accessibilite_sous_50": 20,
+        "accessibilite_sous_70": 64,
+        "accessibilite_sous_80": 71,
+        "accessibilite_sous_90": 71
+      },
+      "stats_fiches": {
+        "n": 78,
+        "accessibilite": {
+          "n": 78,
+          "moyenne": 56.6,
+          "mediane": 58.5,
+          "min": 26,
+          "max": 81
+        },
+        "global": {
+          "n": 78,
+          "moyenne": 68.4,
+          "mediane": 69.5,
+          "min": 49,
+          "max": 82
+        },
+        "tranches_accessibilite": {
+          "0-29": 2,
+          "30-49": 18,
+          "50-69": 47,
+          "70-100": 11
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 1,
+          "50-69": 38,
+          "70-100": 39
+        },
+        "accessibilite_sous_50": 20,
+        "accessibilite_sous_70": 67,
+        "accessibilite_sous_80": 76,
+        "accessibilite_sous_90": 78
+      },
+      "defauts": [
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 66,
+          "sites_mesures": 71,
+          "statuts": {
+            "fail": 55,
+            "warn": 11,
+            "pass": 5
+          },
+          "part_pct": 93.0
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 58,
+          "sites_mesures": 71,
+          "statuts": {
+            "fail": 23,
+            "pass": 13,
+            "warn": 35
+          },
+          "part_pct": 81.7
+        },
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 56,
+          "sites_mesures": 71,
+          "statuts": {
+            "fail": 56,
+            "pass": 15
+          },
+          "part_pct": 78.9
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 54,
+          "sites_mesures": 71,
+          "statuts": {
+            "warn": 27,
+            "fail": 27,
+            "pass": 17
+          },
+          "part_pct": 76.1
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 38,
+          "sites_mesures": 71,
+          "statuts": {
+            "warn": 19,
+            "pass": 33,
+            "fail": 19
+          },
+          "part_pct": 53.5
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 37,
+          "sites_mesures": 71,
+          "statuts": {
+            "warn": 37,
+            "pass": 34
+          },
+          "part_pct": 52.1
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 25,
+          "sites_mesures": 71,
+          "statuts": {
+            "pass": 46,
+            "fail": 10,
+            "warn": 15
+          },
+          "part_pct": 35.2
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 23,
+          "sites_mesures": 71,
+          "statuts": {
+            "pass": 48,
+            "warn": 11,
+            "fail": 12
+          },
+          "part_pct": 32.4
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 23,
+          "sites_mesures": 71,
+          "statuts": {
+            "warn": 21,
+            "pass": 48,
+            "fail": 2
+          },
+          "part_pct": 32.4
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 0,
+          "sites_mesures": 71,
+          "statuts": {
+            "pass": 71
+          },
+          "part_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "maison-deco",
+      "label": "Maison & Déco",
+      "file": "barometre-maison-deco.html",
+      "n_fiches": 66,
+      "n_ecartes": 5,
+      "n": 61,
+      "libelles_source": [
+        "Cadeaux & art de vivre",
+        "Cheminées",
+        "Cheminées & poêles",
+        "Décoration & mobilier",
+        "Linge basque",
+        "Linge basque tissé en France",
+        "Linge de lit & linge de maison",
+        "Linge de maison",
+        "Linge de maison & linge de table",
+        "Linge de maison en lin",
+        "Linge de maison et tissus d'ameublement",
+        "Linge de maison haut de gamme",
+        "Linge de table",
+        "Literie",
+        "Literie & linge de maison",
+        "Literie et matelas",
+        "Luminaires",
+        "Luminaires design",
+        "Mobilier",
+        "Mobilier & déco",
+        "Mobilier design",
+        "Mobilier et décoration design",
+        "Papier peint",
+        "Papier peint panoramique",
+        "Papiers peints & papiers dominotés",
+        "Parfumerie d'intérieur et bougies",
+        "Stores",
+        "Tissus & papier peint",
+        "Tissus d'ameublement",
+        "Tissus enduits & linge de table",
+        "Tissus provençaux"
+      ],
+      "stats": {
+        "n": 61,
+        "accessibilite": {
+          "n": 61,
+          "moyenne": 49.3,
+          "mediane": 48.0,
+          "min": 17,
+          "max": 83
+        },
+        "global": {
+          "n": 61,
+          "moyenne": 62.0,
+          "mediane": 64.0,
+          "min": 39,
+          "max": 85
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 32,
+          "50-69": 23,
+          "70-100": 3
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 6,
+          "50-69": 41,
+          "70-100": 14
+        },
+        "accessibilite_sous_50": 35,
+        "accessibilite_sous_70": 58,
+        "accessibilite_sous_80": 59,
+        "accessibilite_sous_90": 61
+      },
+      "stats_fiches": {
+        "n": 66,
+        "accessibilite": {
+          "n": 66,
+          "moyenne": 51.0,
+          "mediane": 49.0,
+          "min": 17,
+          "max": 83
+        },
+        "global": {
+          "n": 66,
+          "moyenne": 61.7,
+          "mediane": 62.0,
+          "min": 39,
+          "max": 85
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 32,
+          "50-69": 25,
+          "70-100": 6
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 6,
+          "50-69": 46,
+          "70-100": 14
+        },
+        "accessibilite_sous_50": 35,
+        "accessibilite_sous_70": 60,
+        "accessibilite_sous_80": 64,
+        "accessibilite_sous_90": 66
+      },
+      "defauts": [
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 56,
+          "sites_mesures": 61,
+          "statuts": {
+            "fail": 45,
+            "warn": 11,
+            "pass": 5
+          },
+          "part_pct": 91.8
+        },
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 55,
+          "sites_mesures": 61,
+          "statuts": {
+            "fail": 55,
+            "pass": 6
+          },
+          "part_pct": 90.2
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 53,
+          "sites_mesures": 61,
+          "statuts": {
+            "warn": 21,
+            "fail": 32,
+            "pass": 8
+          },
+          "part_pct": 86.9
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 44,
+          "sites_mesures": 61,
+          "statuts": {
+            "fail": 27,
+            "pass": 17,
+            "warn": 17
+          },
+          "part_pct": 72.1
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 43,
+          "sites_mesures": 61,
+          "statuts": {
+            "warn": 22,
+            "fail": 21,
+            "pass": 18
+          },
+          "part_pct": 70.5
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 42,
+          "sites_mesures": 61,
+          "statuts": {
+            "warn": 42,
+            "pass": 19
+          },
+          "part_pct": 68.9
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 25,
+          "sites_mesures": 61,
+          "statuts": {
+            "warn": 15,
+            "pass": 36,
+            "fail": 10
+          },
+          "part_pct": 41.0
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 24,
+          "sites_mesures": 61,
+          "statuts": {
+            "pass": 37,
+            "warn": 10,
+            "fail": 14
+          },
+          "part_pct": 39.3
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 18,
+          "sites_mesures": 61,
+          "statuts": {
+            "pass": 43,
+            "fail": 4,
+            "warn": 14
+          },
+          "part_pct": 29.5
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 1,
+          "sites_mesures": 61,
+          "statuts": {
+            "pass": 60,
+            "fail": 1
+          },
+          "part_pct": 1.6
+        }
+      ]
+    },
+    {
+      "id": "cuisine-arts-de-la-table",
+      "label": "Cuisine & Arts de la table",
+      "file": "barometre-cuisine-arts-de-la-table.html",
+      "n_fiches": 32,
+      "n_ecartes": 0,
+      "n": 32,
+      "libelles_source": [
+        "Arts de la table",
+        "Coutellerie",
+        "Coutellerie & couverts",
+        "Coutellerie artisanale",
+        "Coutellerie et couteaux de poche",
+        "Coutellerie française",
+        "Cuisine & arts de la table",
+        "Céramique",
+        "Céramique culinaire",
+        "Céramique et art de la table",
+        "Décoration & mobilier",
+        "Pianos de cuisson",
+        "Porcelaine",
+        "Poterie & céramique culinaire",
+        "Ustensiles de cuisine",
+        "Ustensiles et articles de cuisine",
+        "Émaux & arts de la table"
+      ],
+      "stats": {
+        "n": 32,
+        "accessibilite": {
+          "n": 32,
+          "moyenne": 51.3,
+          "mediane": 55.5,
+          "min": 27,
+          "max": 71
+        },
+        "global": {
+          "n": 32,
+          "moyenne": 60.6,
+          "mediane": 60.5,
+          "min": 44,
+          "max": 77
+        },
+        "tranches_accessibilite": {
+          "0-29": 1,
+          "30-49": 13,
+          "50-69": 16,
+          "70-100": 2
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 3,
+          "50-69": 26,
+          "70-100": 3
+        },
+        "accessibilite_sous_50": 14,
+        "accessibilite_sous_70": 30,
+        "accessibilite_sous_80": 32,
+        "accessibilite_sous_90": 32
+      },
+      "stats_fiches": {
+        "n": 32,
+        "accessibilite": {
+          "n": 32,
+          "moyenne": 51.3,
+          "mediane": 55.5,
+          "min": 27,
+          "max": 71
+        },
+        "global": {
+          "n": 32,
+          "moyenne": 60.6,
+          "mediane": 60.5,
+          "min": 44,
+          "max": 77
+        },
+        "tranches_accessibilite": {
+          "0-29": 1,
+          "30-49": 13,
+          "50-69": 16,
+          "70-100": 2
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 3,
+          "50-69": 26,
+          "70-100": 3
+        },
+        "accessibilite_sous_50": 14,
+        "accessibilite_sous_70": 30,
+        "accessibilite_sous_80": 32,
+        "accessibilite_sous_90": 32
+      },
+      "defauts": [
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 31,
+          "sites_mesures": 32,
+          "statuts": {
+            "fail": 25,
+            "warn": 6,
+            "pass": 1
+          },
+          "part_pct": 96.9
+        },
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 26,
+          "sites_mesures": 32,
+          "statuts": {
+            "fail": 26,
+            "pass": 6
+          },
+          "part_pct": 81.3
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 24,
+          "sites_mesures": 32,
+          "statuts": {
+            "warn": 24,
+            "pass": 8
+          },
+          "part_pct": 75.0
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 24,
+          "sites_mesures": 32,
+          "statuts": {
+            "warn": 12,
+            "fail": 12,
+            "pass": 8
+          },
+          "part_pct": 75.0
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 22,
+          "sites_mesures": 32,
+          "statuts": {
+            "warn": 14,
+            "fail": 8,
+            "pass": 10
+          },
+          "part_pct": 68.8
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 21,
+          "sites_mesures": 32,
+          "statuts": {
+            "warn": 14,
+            "fail": 7,
+            "pass": 11
+          },
+          "part_pct": 65.6
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 18,
+          "sites_mesures": 32,
+          "statuts": {
+            "pass": 14,
+            "fail": 11,
+            "warn": 7
+          },
+          "part_pct": 56.3
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 14,
+          "sites_mesures": 32,
+          "statuts": {
+            "pass": 18,
+            "warn": 10,
+            "fail": 4
+          },
+          "part_pct": 43.8
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 14,
+          "sites_mesures": 32,
+          "statuts": {
+            "warn": 11,
+            "pass": 18,
+            "fail": 3
+          },
+          "part_pct": 43.8
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 2,
+          "sites_mesures": 32,
+          "statuts": {
+            "pass": 30,
+            "fail": 2
+          },
+          "part_pct": 6.3
+        }
+      ]
+    },
+    {
+      "id": "epicerie-boissons",
+      "label": "Épicerie fine, Café & Douceurs",
+      "file": "barometre-epicerie-boissons.html",
+      "n_fiches": 88,
+      "n_ecartes": 1,
+      "n": 87,
+      "libelles_source": [
+        "Biscuiterie patrimoniale",
+        "Biscuits",
+        "Biscuits & cadeaux gourmands",
+        "Biscuits et chocolats bretons",
+        "Boulangerie",
+        "Boulangerie & biscuits",
+        "Café",
+        "Café de spécialité",
+        "Café, thé & épicerie fine",
+        "Café, thé, chocolat & douceurs",
+        "Caviar",
+        "Chocolat",
+        "Chocolaterie",
+        "Confiserie",
+        "Confiserie artisanale",
+        "Confitures & épicerie fine",
+        "Conserves de la mer",
+        "Foie gras",
+        "Haute chocolaterie",
+        "Huile d'olive",
+        "Huiles",
+        "Miel",
+        "Moutarde",
+        "Moutardes & vinaigres",
+        "Nougat & confiserie",
+        "Pâtisserie",
+        "Pâtisserie & thé",
+        "Saumon fumé et épicerie fine",
+        "Thé",
+        "Thé & café",
+        "Thé & infusions",
+        "Torréfacteur",
+        "Épicerie fine",
+        "Épicerie fine & boissons",
+        "Épices"
+      ],
+      "stats": {
+        "n": 87,
+        "accessibilite": {
+          "n": 87,
+          "moyenne": 49.0,
+          "mediane": 48.0,
+          "min": 22,
+          "max": 74
+        },
+        "global": {
+          "n": 87,
+          "moyenne": 62.9,
+          "mediane": 63.0,
+          "min": 34,
+          "max": 81
+        },
+        "tranches_accessibilite": {
+          "0-29": 6,
+          "30-49": 40,
+          "50-69": 38,
+          "70-100": 3
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 7,
+          "50-69": 56,
+          "70-100": 24
+        },
+        "accessibilite_sous_50": 46,
+        "accessibilite_sous_70": 84,
+        "accessibilite_sous_80": 87,
+        "accessibilite_sous_90": 87
+      },
+      "stats_fiches": {
+        "n": 88,
+        "accessibilite": {
+          "n": 88,
+          "moyenne": 49.3,
+          "mediane": 48.0,
+          "min": 22,
+          "max": 74
+        },
+        "global": {
+          "n": 88,
+          "moyenne": 62.8,
+          "mediane": 62.5,
+          "min": 34,
+          "max": 81
+        },
+        "tranches_accessibilite": {
+          "0-29": 6,
+          "30-49": 40,
+          "50-69": 38,
+          "70-100": 4
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 7,
+          "50-69": 57,
+          "70-100": 24
+        },
+        "accessibilite_sous_50": 46,
+        "accessibilite_sous_70": 84,
+        "accessibilite_sous_80": 88,
+        "accessibilite_sous_90": 88
+      },
+      "defauts": [
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 82,
+          "sites_mesures": 87,
+          "statuts": {
+            "fail": 82,
+            "pass": 5
+          },
+          "part_pct": 94.3
+        },
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 81,
+          "sites_mesures": 87,
+          "statuts": {
+            "fail": 66,
+            "warn": 15,
+            "pass": 6
+          },
+          "part_pct": 93.1
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 72,
+          "sites_mesures": 87,
+          "statuts": {
+            "warn": 33,
+            "fail": 39,
+            "pass": 15
+          },
+          "part_pct": 82.8
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 67,
+          "sites_mesures": 87,
+          "statuts": {
+            "fail": 42,
+            "pass": 20,
+            "warn": 25
+          },
+          "part_pct": 77.0
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 62,
+          "sites_mesures": 87,
+          "statuts": {
+            "warn": 62,
+            "pass": 25
+          },
+          "part_pct": 71.3
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 58,
+          "sites_mesures": 87,
+          "statuts": {
+            "fail": 24,
+            "pass": 29,
+            "warn": 34
+          },
+          "part_pct": 66.7
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 35,
+          "sites_mesures": 87,
+          "statuts": {
+            "warn": 21,
+            "pass": 52,
+            "fail": 14
+          },
+          "part_pct": 40.2
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 34,
+          "sites_mesures": 87,
+          "statuts": {
+            "fail": 25,
+            "pass": 53,
+            "warn": 9
+          },
+          "part_pct": 39.1
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 33,
+          "sites_mesures": 87,
+          "statuts": {
+            "pass": 54,
+            "warn": 30,
+            "fail": 3
+          },
+          "part_pct": 37.9
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 2,
+          "sites_mesures": 87,
+          "statuts": {
+            "pass": 85,
+            "fail": 2
+          },
+          "part_pct": 2.3
+        }
+      ]
+    },
+    {
+      "id": "vins-spiritueux",
+      "label": "Vins & Spiritueux",
+      "file": "barometre-vins-spiritueux.html",
+      "n_fiches": 85,
+      "n_ecartes": 0,
+      "n": 85,
+      "libelles_source": [
+        "Armagnac",
+        "Bière artisanale",
+        "Calvados",
+        "Champagne",
+        "Cidre",
+        "Cognac",
+        "Eaux-de-vie",
+        "Liqueurs",
+        "Liqueurs & spiritueux",
+        "Liqueurs et crèmes de fruits",
+        "Liqueurs et sirops",
+        "Liqueurs et spiritueux",
+        "Liqueurs et spiritueux français",
+        "Pastis",
+        "Rhum",
+        "Spiritueux artisanaux",
+        "Vermouth & apéritifs",
+        "Vin de Bandol",
+        "Vin de Bordeaux",
+        "Vin en ligne",
+        "Vins",
+        "Vins & spiritueux",
+        "Vins en ligne",
+        "Vins, spiritueux & bières",
+        "Épicerie fine & boissons"
+      ],
+      "stats": {
+        "n": 85,
+        "accessibilite": {
+          "n": 85,
+          "moyenne": 53.3,
+          "mediane": 55.0,
+          "min": 21,
+          "max": 77
+        },
+        "global": {
+          "n": 85,
+          "moyenne": 64.1,
+          "mediane": 65.0,
+          "min": 44,
+          "max": 83
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 26,
+          "50-69": 51,
+          "70-100": 5
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 5,
+          "50-69": 52,
+          "70-100": 28
+        },
+        "accessibilite_sous_50": 29,
+        "accessibilite_sous_70": 80,
+        "accessibilite_sous_80": 85,
+        "accessibilite_sous_90": 85
+      },
+      "stats_fiches": {
+        "n": 85,
+        "accessibilite": {
+          "n": 85,
+          "moyenne": 53.3,
+          "mediane": 55.0,
+          "min": 21,
+          "max": 77
+        },
+        "global": {
+          "n": 85,
+          "moyenne": 64.1,
+          "mediane": 65.0,
+          "min": 44,
+          "max": 83
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 26,
+          "50-69": 51,
+          "70-100": 5
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 5,
+          "50-69": 52,
+          "70-100": 28
+        },
+        "accessibilite_sous_50": 29,
+        "accessibilite_sous_70": 80,
+        "accessibilite_sous_80": 85,
+        "accessibilite_sous_90": 85
+      },
+      "defauts": [
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 84,
+          "sites_mesures": 85,
+          "statuts": {
+            "fail": 84,
+            "pass": 1
+          },
+          "part_pct": 98.8
+        },
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 71,
+          "sites_mesures": 85,
+          "statuts": {
+            "fail": 45,
+            "warn": 26,
+            "pass": 14
+          },
+          "part_pct": 83.5
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 67,
+          "sites_mesures": 83,
+          "statuts": {
+            "warn": 33,
+            "fail": 34,
+            "pass": 16
+          },
+          "part_pct": 80.7
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 59,
+          "sites_mesures": 85,
+          "statuts": {
+            "warn": 59,
+            "pass": 26
+          },
+          "part_pct": 69.4
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 56,
+          "sites_mesures": 85,
+          "statuts": {
+            "fail": 31,
+            "warn": 25,
+            "pass": 29
+          },
+          "part_pct": 65.9
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 42,
+          "sites_mesures": 85,
+          "statuts": {
+            "pass": 43,
+            "warn": 37,
+            "fail": 5
+          },
+          "part_pct": 49.4
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 38,
+          "sites_mesures": 85,
+          "statuts": {
+            "fail": 18,
+            "warn": 20,
+            "pass": 47
+          },
+          "part_pct": 44.7
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 37,
+          "sites_mesures": 85,
+          "statuts": {
+            "pass": 48,
+            "fail": 22,
+            "warn": 15
+          },
+          "part_pct": 43.5
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 28,
+          "sites_mesures": 85,
+          "statuts": {
+            "warn": 13,
+            "pass": 57,
+            "fail": 15
+          },
+          "part_pct": 32.9
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 7,
+          "sites_mesures": 85,
+          "statuts": {
+            "pass": 78,
+            "fail": 7
+          },
+          "part_pct": 8.2
+        }
+      ]
+    },
+    {
+      "id": "sport-outdoor",
+      "label": "Sport, Outdoor & Vélo",
+      "file": "barometre-sport-outdoor.html",
+      "n_fiches": 36,
+      "n_ecartes": 3,
+      "n": 33,
+      "libelles_source": [
+        "Accastillage",
+        "Accessoires et bagagerie vélo",
+        "Armes de chasse",
+        "Chasse",
+        "Chasse & pêche",
+        "Compression running et trail",
+        "Compression sportive",
+        "Matériel de pêche",
+        "Nautisme et cirés marins",
+        "Outdoor",
+        "Plongée et chasse sous-marine",
+        "Sport & outdoor",
+        "Sports nautiques",
+        "Surf & nautisme",
+        "Trail running et montagne",
+        "Trottinettes électriques",
+        "Vélo & cycle",
+        "Vélo & mobilité",
+        "Vélo en ligne",
+        "Vélo électrique",
+        "Vélos",
+        "Vélos cargo",
+        "Vélos électriques"
+      ],
+      "stats": {
+        "n": 33,
+        "accessibilite": {
+          "n": 33,
+          "moyenne": 48.0,
+          "mediane": 48.0,
+          "min": 14,
+          "max": 76
+        },
+        "global": {
+          "n": 33,
+          "moyenne": 61.5,
+          "mediane": 63.0,
+          "min": 43,
+          "max": 81
+        },
+        "tranches_accessibilite": {
+          "0-29": 2,
+          "30-49": 16,
+          "50-69": 13,
+          "70-100": 2
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 4,
+          "50-69": 24,
+          "70-100": 5
+        },
+        "accessibilite_sous_50": 18,
+        "accessibilite_sous_70": 31,
+        "accessibilite_sous_80": 33,
+        "accessibilite_sous_90": 33
+      },
+      "stats_fiches": {
+        "n": 36,
+        "accessibilite": {
+          "n": 36,
+          "moyenne": 49.6,
+          "mediane": 50.0,
+          "min": 14,
+          "max": 76
+        },
+        "global": {
+          "n": 36,
+          "moyenne": 61.2,
+          "mediane": 61.0,
+          "min": 43,
+          "max": 81
+        },
+        "tranches_accessibilite": {
+          "0-29": 2,
+          "30-49": 16,
+          "50-69": 15,
+          "70-100": 3
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 4,
+          "50-69": 27,
+          "70-100": 5
+        },
+        "accessibilite_sous_50": 18,
+        "accessibilite_sous_70": 33,
+        "accessibilite_sous_80": 36,
+        "accessibilite_sous_90": 36
+      },
+      "defauts": [
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 31,
+          "sites_mesures": 33,
+          "statuts": {
+            "warn": 8,
+            "fail": 23,
+            "pass": 2
+          },
+          "part_pct": 93.9
+        },
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 29,
+          "sites_mesures": 33,
+          "statuts": {
+            "fail": 29,
+            "pass": 4
+          },
+          "part_pct": 87.9
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 28,
+          "sites_mesures": 33,
+          "statuts": {
+            "warn": 16,
+            "fail": 12,
+            "pass": 5
+          },
+          "part_pct": 84.8
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 27,
+          "sites_mesures": 32,
+          "statuts": {
+            "warn": 9,
+            "fail": 18,
+            "pass": 5
+          },
+          "part_pct": 84.4
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 27,
+          "sites_mesures": 33,
+          "statuts": {
+            "warn": 27,
+            "pass": 6
+          },
+          "part_pct": 81.8
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 23,
+          "sites_mesures": 33,
+          "statuts": {
+            "warn": 15,
+            "fail": 8,
+            "pass": 10
+          },
+          "part_pct": 69.7
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 16,
+          "sites_mesures": 33,
+          "statuts": {
+            "pass": 17,
+            "fail": 6,
+            "warn": 10
+          },
+          "part_pct": 48.5
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 15,
+          "sites_mesures": 33,
+          "statuts": {
+            "fail": 4,
+            "pass": 18,
+            "warn": 11
+          },
+          "part_pct": 45.5
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 13,
+          "sites_mesures": 33,
+          "statuts": {
+            "pass": 20,
+            "fail": 8,
+            "warn": 5
+          },
+          "part_pct": 39.4
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 1,
+          "sites_mesures": 33,
+          "statuts": {
+            "pass": 32,
+            "fail": 1
+          },
+          "part_pct": 3.0
+        }
+      ]
+    },
+    {
+      "id": "enfant-puericulture",
+      "label": "Enfant & Puériculture",
+      "file": "barometre-enfant-puericulture.html",
+      "n_fiches": 27,
+      "n_ecartes": 1,
+      "n": 26,
+      "libelles_source": [
+        "Jouets & jeux en bois pour enfants",
+        "Jouets en bois",
+        "Mobilier bébé",
+        "Mode bébé & puériculture",
+        "Peluches",
+        "Puériculture",
+        "Puériculture & enfant",
+        "Puériculture & jouets",
+        "Puériculture (repas bébé)",
+        "Soins bébé"
+      ],
+      "stats": {
+        "n": 26,
+        "accessibilite": {
+          "n": 26,
+          "moyenne": 43.8,
+          "mediane": 39.5,
+          "min": 24,
+          "max": 78
+        },
+        "global": {
+          "n": 26,
+          "moyenne": 60.9,
+          "mediane": 59.0,
+          "min": 50,
+          "max": 78
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 15,
+          "50-69": 7,
+          "70-100": 1
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 0,
+          "50-69": 21,
+          "70-100": 5
+        },
+        "accessibilite_sous_50": 18,
+        "accessibilite_sous_70": 25,
+        "accessibilite_sous_80": 26,
+        "accessibilite_sous_90": 26
+      },
+      "stats_fiches": {
+        "n": 27,
+        "accessibilite": {
+          "n": 27,
+          "moyenne": 44.6,
+          "mediane": 40.0,
+          "min": 24,
+          "max": 78
+        },
+        "global": {
+          "n": 27,
+          "moyenne": 60.8,
+          "mediane": 58.0,
+          "min": 50,
+          "max": 78
+        },
+        "tranches_accessibilite": {
+          "0-29": 3,
+          "30-49": 15,
+          "50-69": 8,
+          "70-100": 1
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 0,
+          "50-69": 22,
+          "70-100": 5
+        },
+        "accessibilite_sous_50": 18,
+        "accessibilite_sous_70": 26,
+        "accessibilite_sous_80": 27,
+        "accessibilite_sous_90": 27
+      },
+      "defauts": [
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 26,
+          "sites_mesures": 26,
+          "statuts": {
+            "fail": 19,
+            "warn": 7
+          },
+          "part_pct": 100.0
+        },
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 24,
+          "sites_mesures": 26,
+          "statuts": {
+            "fail": 24,
+            "pass": 2
+          },
+          "part_pct": 92.3
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 23,
+          "sites_mesures": 25,
+          "statuts": {
+            "fail": 15,
+            "warn": 8,
+            "pass": 2
+          },
+          "part_pct": 92.0
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 23,
+          "sites_mesures": 26,
+          "statuts": {
+            "warn": 11,
+            "fail": 12,
+            "pass": 3
+          },
+          "part_pct": 88.5
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 21,
+          "sites_mesures": 26,
+          "statuts": {
+            "fail": 10,
+            "pass": 5,
+            "warn": 11
+          },
+          "part_pct": 80.8
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 18,
+          "sites_mesures": 26,
+          "statuts": {
+            "warn": 10,
+            "fail": 8,
+            "pass": 8
+          },
+          "part_pct": 69.2
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 17,
+          "sites_mesures": 26,
+          "statuts": {
+            "warn": 17,
+            "pass": 9
+          },
+          "part_pct": 65.4
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 9,
+          "sites_mesures": 26,
+          "statuts": {
+            "warn": 4,
+            "pass": 17,
+            "fail": 5
+          },
+          "part_pct": 34.6
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 9,
+          "sites_mesures": 26,
+          "statuts": {
+            "pass": 17,
+            "fail": 4,
+            "warn": 5
+          },
+          "part_pct": 34.6
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 0,
+          "sites_mesures": 26,
+          "statuts": {
+            "pass": 26
+          },
+          "part_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "jardin-animalerie",
+      "label": "Jardinage, Animalerie & Équitation",
+      "file": "barometre-jardin-animalerie.html",
+      "n_fiches": 36,
+      "n_ecartes": 1,
+      "n": 35,
+      "libelles_source": [
+        "Accessoires pour animaux",
+        "Alimentation animale",
+        "Animalerie",
+        "Animalerie & équitation",
+        "Animalerie (alimentation naturelle)",
+        "Animalerie (croquettes sur mesure)",
+        "Fleurs",
+        "Graines et semences de jardin",
+        "Jardinage",
+        "Jardinage & outillage",
+        "Matériel piscine",
+        "Pépinière et jardinage en ligne",
+        "Rosiers & jardin",
+        "Sellerie équitation",
+        "Sport & outdoor",
+        "Vêtements techniques d'équitation",
+        "Équipement du cavalier",
+        "Équitation"
+      ],
+      "stats": {
+        "n": 35,
+        "accessibilite": {
+          "n": 35,
+          "moyenne": 50.4,
+          "mediane": 52.0,
+          "min": 28,
+          "max": 74
+        },
+        "global": {
+          "n": 35,
+          "moyenne": 61.1,
+          "mediane": 62.0,
+          "min": 50,
+          "max": 73
+        },
+        "tranches_accessibilite": {
+          "0-29": 1,
+          "30-49": 15,
+          "50-69": 17,
+          "70-100": 2
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 0,
+          "50-69": 32,
+          "70-100": 3
+        },
+        "accessibilite_sous_50": 16,
+        "accessibilite_sous_70": 33,
+        "accessibilite_sous_80": 35,
+        "accessibilite_sous_90": 35
+      },
+      "stats_fiches": {
+        "n": 36,
+        "accessibilite": {
+          "n": 36,
+          "moyenne": 50.8,
+          "mediane": 52.0,
+          "min": 28,
+          "max": 74
+        },
+        "global": {
+          "n": 36,
+          "moyenne": 61.2,
+          "mediane": 62.5,
+          "min": 50,
+          "max": 73
+        },
+        "tranches_accessibilite": {
+          "0-29": 1,
+          "30-49": 15,
+          "50-69": 18,
+          "70-100": 2
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 0,
+          "50-69": 33,
+          "70-100": 3
+        },
+        "accessibilite_sous_50": 16,
+        "accessibilite_sous_70": 34,
+        "accessibilite_sous_80": 36,
+        "accessibilite_sous_90": 36
+      },
+      "defauts": [
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 33,
+          "sites_mesures": 35,
+          "statuts": {
+            "pass": 2,
+            "fail": 33
+          },
+          "part_pct": 94.3
+        },
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 32,
+          "sites_mesures": 35,
+          "statuts": {
+            "fail": 25,
+            "warn": 7,
+            "pass": 3
+          },
+          "part_pct": 91.4
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 28,
+          "sites_mesures": 35,
+          "statuts": {
+            "warn": 28,
+            "pass": 7
+          },
+          "part_pct": 80.0
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 27,
+          "sites_mesures": 35,
+          "statuts": {
+            "warn": 13,
+            "fail": 14,
+            "pass": 8
+          },
+          "part_pct": 77.1
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 26,
+          "sites_mesures": 35,
+          "statuts": {
+            "fail": 19,
+            "pass": 9,
+            "warn": 7
+          },
+          "part_pct": 74.3
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 22,
+          "sites_mesures": 35,
+          "statuts": {
+            "warn": 12,
+            "pass": 13,
+            "fail": 10
+          },
+          "part_pct": 62.9
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 16,
+          "sites_mesures": 35,
+          "statuts": {
+            "warn": 13,
+            "pass": 19,
+            "fail": 3
+          },
+          "part_pct": 45.7
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 14,
+          "sites_mesures": 35,
+          "statuts": {
+            "pass": 21,
+            "warn": 6,
+            "fail": 8
+          },
+          "part_pct": 40.0
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 10,
+          "sites_mesures": 35,
+          "statuts": {
+            "warn": 7,
+            "fail": 3,
+            "pass": 25
+          },
+          "part_pct": 28.6
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 0,
+          "sites_mesures": 35,
+          "statuts": {
+            "pass": 35
+          },
+          "part_pct": 0.0
+        }
+      ]
+    },
+    {
+      "id": "loisirs-culture",
+      "label": "Loisirs créatifs, Jeux, Papeterie & Audio",
+      "file": "barometre-loisirs-culture.html",
+      "n_fiches": 31,
+      "n_ecartes": 3,
+      "n": 28,
+      "libelles_source": [
+        "Audio",
+        "Audio hi-fi",
+        "Audio, horlogerie & bagagerie",
+        "Fils à tricoter et loisirs créatifs",
+        "Filtres photo",
+        "Guitares",
+        "Instruments à vent",
+        "Jeux de société",
+        "Loisirs créatifs & jeux",
+        "Musique",
+        "Musique, audio, photo & vinyles",
+        "Papeterie",
+        "Papeterie & librairie",
+        "loisirs",
+        "papeterie"
+      ],
+      "stats": {
+        "n": 28,
+        "accessibilite": {
+          "n": 28,
+          "moyenne": 53.5,
+          "mediane": 52.0,
+          "min": 24,
+          "max": 83
+        },
+        "global": {
+          "n": 28,
+          "moyenne": 62.0,
+          "mediane": 61.0,
+          "min": 46,
+          "max": 85
+        },
+        "tranches_accessibilite": {
+          "0-29": 1,
+          "30-49": 10,
+          "50-69": 14,
+          "70-100": 3
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 3,
+          "50-69": 20,
+          "70-100": 5
+        },
+        "accessibilite_sous_50": 11,
+        "accessibilite_sous_70": 25,
+        "accessibilite_sous_80": 27,
+        "accessibilite_sous_90": 28
+      },
+      "stats_fiches": {
+        "n": 31,
+        "accessibilite": {
+          "n": 31,
+          "moyenne": 55.2,
+          "mediane": 55.0,
+          "min": 24,
+          "max": 83
+        },
+        "global": {
+          "n": 31,
+          "moyenne": 61.8,
+          "mediane": 61.0,
+          "min": 46,
+          "max": 85
+        },
+        "tranches_accessibilite": {
+          "0-29": 1,
+          "30-49": 10,
+          "50-69": 15,
+          "70-100": 5
+        },
+        "tranches_global": {
+          "0-29": 0,
+          "30-49": 3,
+          "50-69": 23,
+          "70-100": 5
+        },
+        "accessibilite_sous_50": 11,
+        "accessibilite_sous_70": 26,
+        "accessibilite_sous_80": 30,
+        "accessibilite_sous_90": 31
+      },
+      "defauts": [
+        {
+          "id": "accessibility_declaration",
+          "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+          "sites_en_defaut": 27,
+          "sites_mesures": 28,
+          "statuts": {
+            "fail": 27,
+            "pass": 1
+          },
+          "part_pct": 96.4
+        },
+        {
+          "id": "img_alt",
+          "label": "Au moins une image sans alternative textuelle",
+          "sites_en_defaut": 22,
+          "sites_mesures": 28,
+          "statuts": {
+            "warn": 10,
+            "fail": 12,
+            "pass": 6
+          },
+          "part_pct": 78.6
+        },
+        {
+          "id": "interactive_names",
+          "label": "Au moins un bouton ou un lien sans intitulé accessible",
+          "sites_en_defaut": 22,
+          "sites_mesures": 28,
+          "statuts": {
+            "fail": 16,
+            "pass": 6,
+            "warn": 6
+          },
+          "part_pct": 78.6
+        },
+        {
+          "id": "skip_link",
+          "label": "Aucun lien d'évitement (« Aller au contenu »)",
+          "sites_en_defaut": 22,
+          "sites_mesures": 28,
+          "statuts": {
+            "warn": 22,
+            "pass": 6
+          },
+          "part_pct": 78.6
+        },
+        {
+          "id": "wcag_contrast",
+          "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+          "sites_en_defaut": 21,
+          "sites_mesures": 28,
+          "statuts": {
+            "fail": 8,
+            "pass": 7,
+            "warn": 13
+          },
+          "part_pct": 75.0
+        },
+        {
+          "id": "form_labels",
+          "label": "Au moins un champ de formulaire sans étiquette",
+          "sites_en_defaut": 14,
+          "sites_mesures": 28,
+          "statuts": {
+            "warn": 8,
+            "pass": 14,
+            "fail": 6
+          },
+          "part_pct": 50.0
+        },
+        {
+          "id": "h1_count",
+          "label": "Aucun titre principal h1, ou plusieurs h1",
+          "sites_en_defaut": 13,
+          "sites_mesures": 28,
+          "statuts": {
+            "pass": 15,
+            "fail": 6,
+            "warn": 7
+          },
+          "part_pct": 46.4
+        },
+        {
+          "id": "heading_hierarchy",
+          "label": "Au moins un saut dans la hiérarchie des titres",
+          "sites_en_defaut": 12,
+          "sites_mesures": 28,
+          "statuts": {
+            "pass": 16,
+            "warn": 6,
+            "fail": 6
+          },
+          "part_pct": 42.9
+        },
+        {
+          "id": "landmarks",
+          "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+          "sites_en_defaut": 7,
+          "sites_mesures": 28,
+          "statuts": {
+            "pass": 21,
+            "warn": 7
+          },
+          "part_pct": 25.0
+        },
+        {
+          "id": "html_lang",
+          "label": "Langue de la page non déclarée (attribut lang)",
+          "sites_en_defaut": 0,
+          "sites_mesures": 28,
+          "statuts": {
+            "pass": 28
+          },
+          "part_pct": 0.0
+        }
+      ]
+    }
+  ],
+  "defauts": [
+    {
+      "id": "interactive_names",
+      "label": "Au moins un bouton ou un lien sans intitulé accessible",
+      "sites_en_defaut": 564,
+      "sites_mesures": 618,
+      "statuts": {
+        "fail": 435,
+        "warn": 129,
+        "pass": 54
+      },
+      "part_pct": 91.3
+    },
+    {
+      "id": "accessibility_declaration",
+      "label": "Aucun lien vers une déclaration d'accessibilité détecté",
+      "sites_en_defaut": 540,
+      "sites_mesures": 618,
+      "statuts": {
+        "fail": 540,
+        "pass": 78
+      },
+      "part_pct": 87.4
+    },
+    {
+      "id": "img_alt",
+      "label": "Au moins une image sans alternative textuelle",
+      "sites_en_defaut": 486,
+      "sites_mesures": 618,
+      "statuts": {
+        "warn": 246,
+        "fail": 240,
+        "pass": 132
+      },
+      "part_pct": 78.6
+    },
+    {
+      "id": "wcag_contrast",
+      "label": "Au moins un texte ou bouton sous le seuil de contraste WCAG AA",
+      "sites_en_defaut": 477,
+      "sites_mesures": 614,
+      "statuts": {
+        "fail": 281,
+        "warn": 196,
+        "pass": 137
+      },
+      "part_pct": 77.7
+    },
+    {
+      "id": "skip_link",
+      "label": "Aucun lien d'évitement (« Aller au contenu »)",
+      "sites_en_defaut": 397,
+      "sites_mesures": 618,
+      "statuts": {
+        "warn": 397,
+        "pass": 221
+      },
+      "part_pct": 64.2
+    },
+    {
+      "id": "form_labels",
+      "label": "Au moins un champ de formulaire sans étiquette",
+      "sites_en_defaut": 359,
+      "sites_mesures": 618,
+      "statuts": {
+        "fail": 165,
+        "warn": 194,
+        "pass": 259
+      },
+      "part_pct": 58.1
+    },
+    {
+      "id": "h1_count",
+      "label": "Aucun titre principal h1, ou plusieurs h1",
+      "sites_en_defaut": 262,
+      "sites_mesures": 618,
+      "statuts": {
+        "fail": 152,
+        "pass": 356,
+        "warn": 110
+      },
+      "part_pct": 42.4
+    },
+    {
+      "id": "heading_hierarchy",
+      "label": "Au moins un saut dans la hiérarchie des titres",
+      "sites_en_defaut": 232,
+      "sites_mesures": 618,
+      "statuts": {
+        "warn": 143,
+        "pass": 386,
+        "fail": 89
+      },
+      "part_pct": 37.5
+    },
+    {
+      "id": "landmarks",
+      "label": "Au moins une zone repère manquante (main, nav, header, footer)",
+      "sites_en_defaut": 221,
+      "sites_mesures": 618,
+      "statuts": {
+        "pass": 397,
+        "fail": 30,
+        "warn": 191
+      },
+      "part_pct": 35.8
+    },
+    {
+      "id": "html_lang",
+      "label": "Langue de la page non déclarée (attribut lang)",
+      "sites_en_defaut": 15,
+      "sites_mesures": 618,
+      "statuts": {
+        "pass": 603,
+        "fail": 15
+      },
+      "part_pct": 2.4
+    }
+  ],
+  "regle_defaut": "Un contrôle compte comme défaut quand son statut n'est pas « pass » (fail ou warn).",
+  "regle_exclusion": "Un relevé est écarté quand la page mesurée n'est pas la boutique : page de vérification anti-robot (HTTP 429, « Verifying your connection ») ou page « JavaScript is disabled »."
+}
