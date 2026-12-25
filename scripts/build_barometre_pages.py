@@ -299,6 +299,10 @@ def build_main():
     d_skip = defect(S["defauts"], "skip_link")
     d_form = defect(S["defauts"], "form_labels")
     sous50 = E["accessibilite_sous_50"]
+    sous70 = E["accessibilite_sous_70"]
+    sous80 = E["accessibilite_sous_80"]
+    sous90 = E["accessibilite_sous_90"]
+    EC = S["ecart_concurrent_direct"]
     title = "Baromètre accessibilité e-commerce France 2026 | NEXUSS"
     desc = (f"{NF} boutiques e-commerce françaises mesurées en décembre 2026 : score d’accessibilité moyen de "
             f"{f(a['moyenne'])}/100 sur les {N} relevés exploitables, résultats par secteur et défauts les plus fréquents.")
@@ -318,7 +322,7 @@ def build_main():
     ]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#page", "url": url, "headline": "Baromètre accessibilité e-commerce France 2026",
-         "description": desc, "inLanguage": "fr-FR", "datePublished": "2026-12-24", "dateModified": "2026-12-24",
+         "description": desc, "inLanguage": "fr-FR", "datePublished": "2026-12-24", "dateModified": "2026-12-25",
          "author": {"@type": "Person", "name": "Nathan Bonelli"}, "publisher": {"@id": "https://nexussaudit.fr/#nexuss"},
          "image": "https://nexussaudit.fr/assets/og-preview.png", "isPartOf": {"@id": "https://nexussaudit.fr/#site"},
          "breadcrumb": {"@id": url + "#fil"}, "mainEntityOfPage": url, "about": {"@id": url + "#donnees"}},
@@ -372,6 +376,12 @@ def build_main():
 {bands_table(E['tranches_accessibilite'], N, "cap-tranches", f"Répartition des {N} boutiques exploitables par tranche de score d’accessibilité")}
 <p>Le score global NEXUSS, qui ajoute la performance mobile et la lisibilité pour Google et les IA, est plus élevé : {f(g['moyenne'])}/100 en moyenne (médiane {f(g['mediane'])}, de {g['min']} à {g['max']}).</p>
 
+<h2 id="seuils">Combien de boutiques restent sous les seuils courants</h2>
+<p>{sous70} boutiques sur {N} obtiennent moins de 70/100 en accessibilité, soit {pct(sous70, N)} %. {sous80} boutiques sur {N} restent sous 80/100 ({pct(sous80, N)} %), et {sous90} boutiques sur {N} sous 90/100 ({pct(sous90, N)} %). La meilleure note relevée est de {a['max']}/100.</p>
+
+<h2 id="concurrent">L’écart avec le concurrent direct</h2>
+<p>Chaque boutique a été mesurée face à un concurrent direct, sur la même page d’accueil mobile. Sur les {EC['n_duels']} duels où les deux pages ont bien été mesurées ({EC['n_ecartes_concurrent_verification']} duels écartés parce que le concurrent a renvoyé une page de vérification anti-robot), la boutique obtient en moyenne {f(EC['ecart_accessibilite_moyen'])} points de moins que son concurrent en accessibilité (médiane {f(EC['ecart_accessibilite_median'])} points). Les concurrents atteignent {f(EC['accessibilite_moyenne_concurrents'])}/100 en moyenne, contre {f(EC['accessibilite_moyenne_boutiques_memes_duels'])}/100 pour les boutiques de ces mêmes duels. {EC['boutiques_derriere_concurrent']} boutiques sur {EC['n_duels']} sont derrière leur concurrent, {EC['boutiques_devant_concurrent']} sont devant et {EC['egalites']} sont à égalité.</p>
+
 <h2 id="defauts">Les défauts les plus fréquents</h2>
 <p>Le défaut le plus répandu touche les boutons et les liens sans intitulé accessible, comme une icône de panier ou de recherche qu’un lecteur d’écran annonce seulement comme « lien ». Viennent ensuite la déclaration d’accessibilité absente et les images sans alternative textuelle.</p>
 <figure class="baro-figure">
@@ -383,7 +393,7 @@ def build_main():
 
 <h2 id="methodologie">Méthodologie</h2>
 <h3>Les boutiques mesurées</h3>
-<p>La base réunit {NF} boutiques e-commerce françaises, issues de marques françaises qui vendent en ligne. Elles ont été mesurées {DATES}, en huit vagues. Chaque mesure porte sur la page d’accueil, chargée dans un navigateur mobile automatisé (format smartphone).</p>
+<p>La base réunit {NF} boutiques e-commerce françaises, issues de marques françaises qui vendent en ligne. Elles ont été mesurées {DATES}, en quinze vagues. Chaque mesure porte sur la page d’accueil, chargée dans un navigateur mobile automatisé (format smartphone).</p>
 <h3>Les scores</h3>
 <p>Le score d’accessibilité est un pré-audit automatisé sur 100. Il additionne 10 contrôles : langue de la page, titre principal, hiérarchie des titres, alternatives des images, intitulés des boutons et liens, étiquettes des formulaires, lien d’évitement, zones repères, déclaration d’accessibilité et contrastes. Le score global NEXUSS combine ce score avec la performance mobile et la lisibilité pour Google et les IA. Les outils automatiques ne détectent qu’une partie des problèmes d’accessibilité, donc ces scores ne remplacent pas un audit RGAA manuel.</p>
 <h3>Les {NX} relevés écartés</h3>
@@ -631,7 +641,7 @@ def build_sector(s):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#page", "url": url,
          "headline": f"Accessibilité e-commerce, secteur {s['label']} : baromètre 2026",
-         "description": desc, "inLanguage": "fr-FR", "datePublished": "2026-12-24", "dateModified": "2026-12-24",
+         "description": desc, "inLanguage": "fr-FR", "datePublished": "2026-12-24", "dateModified": "2026-12-25",
          "author": {"@type": "Person", "name": "Nathan Bonelli"}, "publisher": {"@id": "https://nexussaudit.fr/#nexuss"},
          "image": "https://nexussaudit.fr/assets/og-preview.png", "isPartOf": {"@id": BASE + MAIN + "#donnees"},
          "breadcrumb": {"@id": url + "#fil"}, "mainEntityOfPage": url},

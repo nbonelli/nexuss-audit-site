@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Calcule les statistiques du Baromètre Accessibilité E-commerce FR 2026 (vagues 1 à 8).
+"""Calcule les statistiques du Baromètre Accessibilité E-commerce FR 2026 (vagues 1 à 15).
 
 Sources (lecture seule) :
-- Vagues 1 à 4 : /workspace/nexuss-audit/studio/data/campaigns.json (clé active_prospects, 122 fiches)
-- Vagues 5 à 8 : /workspace/nexuss-audit/campaign_2026_12_24_wave{5,6,7,8}/manifest.json (40 fiches chacune),
-  recoupées avec selected_items.json de chaque vague.
+- Vagues 1 à 15 : /workspace/nexuss-audit/studio/data/campaigns.json (clé active_prospects, 650 fiches)
+- Vagues 12 à 15 : recoupées avec /workspace/nexuss-audit/campaign_2026_12_25_wave{12,13,14,15}/waveNN_selected.json
+  (37, 60, 72 et 79 fiches).
 Chaque fiche renvoie à son fichier de duel (détail des contrôles de la page d'accueil, mesurés sur mobile).
 
 Règles :
@@ -46,23 +46,23 @@ GROUPS = OrderedDict([
                     "Sous-vêtements & mode homme", "Mode marine & marinières", "Lingerie & maillots", "Mode",
                     "Bérets & chapellerie", "Chaussettes", "Chaussettes françaises", "Gants en cuir",
                     "Parapluies français", "Mode & prêt-à-porter", "Lunettes françaises",
-                    "Optique et lunettes françaises", "Optique & lunetterie"],
+                    "Optique et lunettes françaises", "Optique & lunetterie", "Bérets & accessoires", "Ceintures", "Chemises", "Chemises & mode homme", "Collants & chaussettes", "Costume sur mesure", "Lingerie", "Lunetterie", "Lunettes", "Maille", "Maillots de bain", "Mode femme", "Mode marine", "Parapluies", "Vêtements de travail"],
     }),
     ("chaussures-maroquinerie", {
         "label": "Chaussures, Maroquinerie & Bagagerie",
         "sectors": ["Mode & chaussures", "Chaussures françaises (souliers cousus)", "Chaussures françaises",
-                    "Sneakers & chaussures", "Chaussures femme", "Chaussures & maroquinerie", "Bagagerie & sacs"],
+                    "Sneakers & chaussures", "Chaussures femme", "Chaussures & maroquinerie", "Bagagerie & sacs", "Bagagerie & valises", "Chaussons", "Chaussures", "Chaussures homme", "Maroquinerie", "Sacs & accessoires", "Sneakers"],
     }),
     ("bijoux-horlogerie", {
         "label": "Bijoux & Horlogerie",
-        "sectors": ["Joaillerie française", "Joaillerie française en ligne", "Bijoux fantaisie", "Bijoux & joaillerie"],
+        "sectors": ["Joaillerie française", "Joaillerie française en ligne", "Bijoux fantaisie", "Bijoux & joaillerie", "Bijouterie", "Bijoux", "Horlogerie", "Joaillerie", "Joaillerie & horlogerie"],
     }),
     ("beaute-cosmetiques", {
         "label": "Beauté & Cosmétiques",
         "sectors": ["Savonnerie & cosmétiques", "Savonnerie de Marseille", "Parfumerie de Grasse", "Cosmétiques bio",
                     "Cosmétique marine", "Cosmétiques naturels et soins à l'argile", "Parfumerie française",
                     "Argile et soins naturels", "Compléments alimentaires", "Nutrition & cosmétiques bio",
-                    "Cosmétiques & parfumerie"],
+                    "Cosmétiques & parfumerie", "Aromathérapie", "Compléments sportifs", "Cosmétique", "Cosmétique bio", "Cosmétique institut", "Cosmétique naturelle", "Cosmétique solide", "Cosmétiques", "Cosmétiques naturels", "Dermocosmétique", "Parfum"],
     }),
     ("maison-deco", {
         "label": "Maison & Déco",
@@ -71,49 +71,49 @@ GROUPS = OrderedDict([
                     "Mobilier design", "Linge basque tissé en France", "Papier peint panoramique",
                     "Papiers peints & papiers dominotés", "Linge de maison & linge de table",
                     "Linge de lit & linge de maison", "Linge de maison haut de gamme",
-                    "Parfumerie d'intérieur et bougies", "Literie & linge de maison", "Décoration & mobilier"],
+                    "Parfumerie d'intérieur et bougies", "Literie & linge de maison", "Décoration & mobilier", "Cadeaux & art de vivre", "Cheminées", "Cheminées & poêles", "Linge basque", "Linge de maison en lin", "Linge de table", "Literie", "Luminaires", "Mobilier", "Papier peint", "Stores", "Tissus & papier peint", "Tissus d'ameublement", "Tissus enduits & linge de table", "Tissus provençaux"],
     }),
     ("cuisine-arts-de-la-table", {
         "label": "Cuisine & Arts de la table",
         "sectors": ["Poterie & céramique culinaire", "Céramique culinaire", "Coutellerie artisanale",
                     "Coutellerie française", "Coutellerie et couteaux de poche", "Ustensiles et articles de cuisine",
-                    "Céramique et art de la table", "Cuisine & arts de la table"],
+                    "Céramique et art de la table", "Cuisine & arts de la table", "Arts de la table", "Céramique", "Coutellerie", "Coutellerie & couverts", "Pianos de cuisson", "Porcelaine", "Ustensiles de cuisine", "Émaux & arts de la table"],
     }),
     ("epicerie-boissons", {
         "label": "Épicerie fine, Café & Douceurs",
         "sectors": ["Épicerie fine & boissons", "Haute chocolaterie", "Café de spécialité", "Thé & infusions",
                     "Épicerie fine", "Biscuiterie patrimoniale", "Confiserie artisanale",
                     "Saumon fumé et épicerie fine", "Biscuits et chocolats bretons", "Caviar",
-                    "Café, thé, chocolat & douceurs", "Café, thé & épicerie fine"],
+                    "Café, thé, chocolat & douceurs", "Café, thé & épicerie fine", "Biscuits", "Biscuits & cadeaux gourmands", "Boulangerie", "Boulangerie & biscuits", "Café", "Chocolat", "Chocolaterie", "Confiserie", "Confitures & épicerie fine", "Conserves de la mer", "Foie gras", "Huile d'olive", "Huiles", "Miel", "Moutarde", "Moutardes & vinaigres", "Nougat & confiserie", "Pâtisserie", "Pâtisserie & thé", "Thé", "Thé & café", "Torréfacteur", "Épices"],
     }),
     ("vins-spiritueux", {
         "label": "Vins & Spiritueux",
         "sectors": ["Liqueurs et spiritueux", "Armagnac", "Calvados", "Liqueurs et spiritueux français",
                     "Liqueurs et crèmes de fruits", "Liqueurs et sirops", "Vins, spiritueux & bières",
-                    "Vins & spiritueux"],
+                    "Vins & spiritueux", "Bière artisanale", "Champagne", "Cidre", "Cognac", "Eaux-de-vie", "Liqueurs", "Liqueurs & spiritueux", "Pastis", "Rhum", "Spiritueux artisanaux", "Vermouth & apéritifs", "Vin de Bandol", "Vin de Bordeaux", "Vin en ligne", "Vins", "Vins en ligne"],
     }),
     ("sport-outdoor", {
         "label": "Sport, Outdoor & Vélo",
         "sectors": ["Sport & outdoor", "Compression running et trail", "Nautisme et cirés marins",
                     "Trail running et montagne", "Plongée et chasse sous-marine", "Vélo & cycle", "Vélo électrique",
-                    "Accessoires et bagagerie vélo", "Vélo & mobilité"],
+                    "Accessoires et bagagerie vélo", "Vélo & mobilité", "Accastillage", "Armes de chasse", "Chasse", "Chasse & pêche", "Compression sportive", "Matériel de pêche", "Outdoor", "Sports nautiques", "Surf & nautisme", "Trottinettes électriques", "Vélo en ligne", "Vélos", "Vélos cargo", "Vélos électriques"],
     }),
     ("enfant-puericulture", {
         "label": "Enfant & Puériculture",
         "sectors": ["Puériculture & jouets", "Puériculture (repas bébé)", "Jouets en bois",
-                    "Jouets & jeux en bois pour enfants", "Puériculture & enfant"],
+                    "Jouets & jeux en bois pour enfants", "Puériculture & enfant", "Mobilier bébé", "Mode bébé & puériculture", "Peluches", "Puériculture", "Soins bébé"],
     }),
     ("jardin-animalerie", {
         "label": "Jardinage, Animalerie & Équitation",
         "sectors": ["Jardinage", "Pépinière et jardinage en ligne", "Graines et semences de jardin",
                     "Jardinage & outillage", "Animalerie & équitation", "Animalerie (alimentation naturelle)",
                     "Animalerie (croquettes sur mesure)", "Équipement du cavalier",
-                    "Vêtements techniques d'équitation", "Animalerie"],
+                    "Vêtements techniques d'équitation", "Animalerie", "Accessoires pour animaux", "Alimentation animale", "Fleurs", "Matériel piscine", "Rosiers & jardin", "Sellerie équitation", "Équitation"],
     }),
     ("loisirs-culture", {
         "label": "Loisirs créatifs, Jeux, Papeterie & Audio",
         "sectors": ["Fils à tricoter et loisirs créatifs", "Loisirs créatifs & jeux", "Papeterie & librairie",
-                    "Musique, audio, photo & vinyles"],
+                    "Musique, audio, photo & vinyles", "Audio", "Audio hi-fi", "Filtres photo", "Guitares", "Instruments à vent", "Jeux de société", "Musique", "Papeterie", "loisirs", "papeterie"],
     }),
 ])
 
@@ -124,11 +124,15 @@ REAFFECTATIONS = {
     "atoll": "loisirs-culture", "davis-acoustics": "loisirs-culture", "focal": "loisirs-culture", "micromega": "loisirs-culture",
     "briston": "bijoux-horlogerie", "march-lab": "bijoux-horlogerie", "yema": "bijoux-horlogerie",
     "herbelin": "bijoux-horlogerie",
-    "l-uniform": "chaussures-maroquinerie",
+    "l-uniform": "chaussures-maroquinerie", "le-tanneur": "chaussures-maroquinerie", "mila-louise": "chaussures-maroquinerie",
     # libellé « Épicerie fine & boissons » : une maison de champagne et une distillerie de whisky
     "champagne-drappier": "vins-spiritueux", "rozelieures": "vins-spiritueux",
     # libellé « Sport & outdoor » : un sellier
     "devoucoux": "jardin-animalerie",
+    # libellé « Décoration & mobilier » : des marques d'ustensiles et d'appareils de cuisine
+    "baumalu": "cuisine-arts-de-la-table", "peugeot-saveurs": "cuisine-arts-de-la-table",
+    "moulinex": "cuisine-arts-de-la-table", "thiers-issard": "cuisine-arts-de-la-table",
+    "culinarion": "cuisine-arts-de-la-table",
 }
 
 CHECKS = OrderedDict([
@@ -149,6 +153,11 @@ BANDS = [("0-29", 0, 29), ("30-49", 30, 49), ("50-69", 50, 69), ("70-100", 70, 1
 
 def r1(x):
     return float(Decimal(str(x)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def base_domain(host):
+    """Domaine sans sous-domaine (eu.butet.fr -> butet.fr)."""
+    return ".".join(host.split(".")[-2:])
 
 
 def domain_of(url):
@@ -197,27 +206,38 @@ def exclusion_reason(pr, checks):
     return None
 
 
+LATE_WAVES = OrderedDict([
+    ("vague12", ("campaign_2026_12_25_wave12", 37)),
+    ("vague13", ("campaign_2026_12_25_wave13", 60)),
+    ("vague14", ("campaign_2026_12_25_wave14", 72)),
+    ("vague15", ("campaign_2026_12_25_wave15", 79)),
+])
+
+
 def load_fiches():
+    """Les 650 fiches des vagues 1 à 15, lues dans campaigns.json (active_prospects), recoupées avec
+    les fichiers waveNN_selected.json des vagues 12 à 15."""
     fiches = []
     data = json.load(open(CAMPAIGNS, encoding="utf-8"))
     prospects = data["active_prospects"]
-    assert len(prospects) == 122, len(prospects)
+    assert len(prospects) == 650, len(prospects)
     for p in prospects:
         fiches.append({"vague": p["wave"], "slug": p["slug"], "sector": p["sector"], "site": p["site"],
                        "duel": p["duel_source"], "global": p["scores"]["prospect_global"],
-                       "acc": p["scores"]["prospect_accessibilite"]})
-    for vague, folder in WAVES.items():
-        manifest = json.load(open(os.path.join(DATA_ROOT, folder, "manifest.json"), encoding="utf-8"))["prospects"]
-        selected = json.load(open(os.path.join(DATA_ROOT, folder, "selected_items.json"), encoding="utf-8"))
-        assert len(manifest) == 40, (folder, len(manifest))
-        sel = {row[0]: row for row in selected}
-        assert set(sel) == {p["slug"] for p in manifest}, folder
-        for p in manifest:
-            row = sel[p["slug"]]
-            assert os.path.basename(p["duel"]) == row[2], (p["slug"], p["duel"], row)
-            assert domain_of(p["prospect"]["url"]) == domain_of(row[1]), p["slug"]
-            fiches.append({"vague": vague, "slug": p["slug"], "sector": p["sector"], "site": p["prospect"]["url"],
-                           "duel": p["duel"], "global": p["prospect"]["global_score"], "acc": None})
+                       "acc": p["scores"].get("prospect_accessibilite")})
+    by_slug = {f["slug"]: f for f in fiches}
+    assert len(by_slug) == len(fiches), "slug en double dans campaigns.json"
+    for vague, (folder, expected) in LATE_WAVES.items():
+        selected = json.load(open(os.path.join(DATA_ROOT, folder, f"wave{vague[5:]}_selected.json"), encoding="utf-8"))
+        assert len(selected) == expected, (folder, len(selected))
+        in_campaign = {f["slug"] for f in fiches if f["vague"] == vague}
+        assert in_campaign == {x["slug"] for x in selected}, vague
+        for x in selected:
+            f = by_slug[x["slug"]]
+            assert os.path.basename(f["duel"]) == x["duel_file"], (x["slug"], f["duel"], x["duel_file"])
+            assert domain_of(f["site"]) == domain_of(x["url"]), x["slug"]
+            assert f["sector"] == x["sector"], x["slug"]
+            assert f["global"] == x["global_prospect"], x["slug"]
     return fiches
 
 
@@ -256,9 +276,19 @@ def compute():
         acc = pr["pillars"]["accessibility"]["score"]
         if fch["acc"] is not None:
             assert acc == fch["acc"], fch["slug"]
-        assert domain_of(pr.get("domain") or pr["url"]) == fch["domaine"], (fch["slug"], pr.get("domain"), fch["site"])
+        # Le domaine relevé peut être celui de la redirection (ex. treca.com -> treca-paris.com) :
+        # on compare l'adresse demandée, qui correspond au site de la fiche.
+        cands = {domain_of(pr.get("domain") or pr["url"]), domain_of(pr["url"])}
+        assert any(base_domain(c) == base_domain(fch["domaine"]) for c in cands), \
+            (fch["slug"], pr.get("domain"), pr["url"], fch["site"])
         checks = {c["id"]: c for c in pr["pillars"]["accessibility"]["checks"]}
         reason = exclusion_reason(pr, checks)
+        cp = duel["competitor"]
+        c_checks = {c["id"]: c for c in cp["pillars"]["accessibility"]["checks"]}
+        c_geo = {c["id"]: c for c in cp["pillars"]["geo"]["checks"]}
+        c_title = str(c_geo.get("title", {}).get("value", ""))
+        c_h1 = str(c_checks.get("h1_count", {}).get("value", ""))
+        comp_blocked = "Verifying your connection" in c_title or "verified before" in c_h1
         sector = fch["sector"]
         if fch["slug"] in REAFFECTATIONS:
             group = REAFFECTATIONS[fch["slug"]]
@@ -275,6 +305,8 @@ def compute():
             "global": pr["global_score"], "acc": acc,
             "exclu": reason, "checks": checks,
             "date": paris[6:] + "-" + paris[3:5] + "-" + paris[:2],
+            "comp_acc": cp["pillars"]["accessibility"]["score"], "comp_global": cp["global_score"],
+            "comp_blocked": comp_blocked,
         })
     assert used_overrides == set(REAFFECTATIONS), set(REAFFECTATIONS) - used_overrides
 
@@ -290,6 +322,9 @@ def compute():
             "tranches_accessibilite": bands([r["acc"] for r in sel]),
             "tranches_global": bands([r["global"] for r in sel]),
             "accessibilite_sous_50": sum(1 for r in sel if r["acc"] < 50),
+            "accessibilite_sous_70": sum(1 for r in sel if r["acc"] < 70),
+            "accessibilite_sous_80": sum(1 for r in sel if r["acc"] < 80),
+            "accessibilite_sous_90": sum(1 for r in sel if r["acc"] < 90),
         }
 
     def defects(sel):
@@ -333,13 +368,35 @@ def compute():
         v["exploitables"] += 0 if r["exclu"] else 1
 
     decl_all = sum(1 for r in rows if defect(r["checks"].get("accessibility_declaration")))
+
+    # Écart avec le concurrent direct : duels où la boutique ET le concurrent ont été mesurés sur leur vraie page.
+    comparable = [r for r in usable if not r["comp_blocked"]]
+    gaps = [r["comp_acc"] - r["acc"] for r in comparable]
+    ggaps = [r["comp_global"] - r["global"] for r in comparable]
+    ecart = OrderedDict([
+        ("n_duels", len(comparable)),
+        ("n_ecartes_concurrent_verification", len(usable) - len(comparable)),
+        ("ecart_accessibilite_moyen", r1(statistics.mean(gaps))),
+        ("ecart_accessibilite_median", r1(statistics.median(gaps))),
+        ("ecart_accessibilite_min", min(gaps)),
+        ("ecart_accessibilite_max", max(gaps)),
+        ("boutiques_derriere_concurrent", sum(1 for g in gaps if g > 0)),
+        ("boutiques_devant_concurrent", sum(1 for g in gaps if g < 0)),
+        ("egalites", sum(1 for g in gaps if g == 0)),
+        ("accessibilite_moyenne_concurrents", r1(statistics.mean(r["comp_acc"] for r in comparable))),
+        ("accessibilite_moyenne_boutiques_memes_duels", r1(statistics.mean(r["acc"] for r in comparable))),
+        ("ecart_global_moyen", r1(statistics.mean(ggaps))),
+        ("ecart_global_median", r1(statistics.median(ggaps))),
+    ])
+    n_doublons_slug = len(fiches) - len({f["slug"] for f in fiches})
     dates = sorted(r["date"] for r in rows)
 
     return OrderedDict([
-        ("source", "studio/data/campaigns.json (active_prospects, vagues 1 à 4) et campaign_2026_12_24_wave{5,6,7,8}/manifest.json, avec les fichiers de duel associés"),
+        ("source", "studio/data/campaigns.json (active_prospects, vagues 1 à 15), recoupé avec campaign_2026_12_25_wave{12,13,14,15}/waveNN_selected.json, et les fichiers de duel associés"),
         ("collecte", {"debut": dates[0], "fin": dates[-1], "libelle": "décembre 2026", "fuseau": "dates en heure de Paris"}),
         ("n_fiches_avant_dedoublonnage", n_avant_dedoublonnage),
         ("n_doublons_domaine", len(doublons)),
+        ("n_doublons_slug", n_doublons_slug),
         ("n_fiches", len(rows)),
         ("n_ecartes_page_verification", raisons.get("verification_anti_robot", 0)),
         ("n_ecartes_javascript_desactive", raisons.get("javascript_desactive", 0)),
@@ -349,6 +406,7 @@ def compute():
         ("ensemble_fiches", block(rows)),
         ("ensemble_exploitable", block(usable)),
         ("declaration_absente_fiches", decl_all),
+        ("ecart_concurrent_direct", ecart),
         ("secteurs", sectors),
         ("defauts", defects(usable)),
         ("regle_defaut", "Un contrôle compte comme défaut quand son statut n'est pas « pass » (fail ou warn)."),

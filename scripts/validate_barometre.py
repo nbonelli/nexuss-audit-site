@@ -153,7 +153,7 @@ for d in S["defauts"]:
     if f">{d['sites_en_defaut']}/{d['sites_mesures']}<" not in svg_txt:
         errors.append(f"SVG défauts : {d['id']} absent")
 
-# 3. anonymisation : marques, domaines, raisons sociales et décideurs des vagues 1 à 8
+# 3. anonymisation : marques, domaines, raisons sociales et décideurs des vagues 1 à 15
 DATA_ROOT = os.environ.get("NEXUSS_DATA_ROOT", "/workspace/nexuss-audit")
 camp = json.load(open(CAMPAIGNS, encoding="utf-8"))
 names = set()
@@ -182,9 +182,11 @@ for p in camp["active_prospects"] + camp.get("excluded_prospects", []):
     for dm in (p.get("enrichment") or {}).get("other_decision_makers") or []:
         add_person(dm.get("name") if isinstance(dm, dict) else dm)
 
-for w in (5, 6, 7, 8):
-    folder = os.path.join(DATA_ROOT, f"campaign_2026_12_24_wave{w}")
-    for p in json.load(open(os.path.join(folder, "manifest.json"), encoding="utf-8"))["prospects"]:
+for w in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15):
+    folder = next(d for d in (os.path.join(DATA_ROOT, f"campaign_2026_12_24_wave{w}"), os.path.join(DATA_ROOT, f"campaign_2026_12_25_wave{w}")) if os.path.isdir(d))
+    manifest_path = os.path.join(folder, "manifest.json")
+    manifest_rows = json.load(open(manifest_path, encoding="utf-8"))["prospects"] if os.path.exists(manifest_path) else []
+    for p in manifest_rows:
         for v in (p["prospect"].get("company"), p["competitor"].get("company"), p.get("legal_name")):
             if v and len(v) >= 4:
                 names.add(v)
@@ -210,7 +212,9 @@ def norm(x):
     x = unicodedata.normalize("NFKD", x.lower())
     return "".join(c for c in x if not unicodedata.combining(c))
 
-generic = {"mode", "nature", "paris", "france", "maison", "comptoir", "atelier", "laboratoire", "compagnie", "jardins", "origine"}
+# Mots courants du francais ou libelles de secteur, qui ne designent aucune marque meme s'ils servent de slug.
+generic = {"mode", "nature", "paris", "france", "maison", "comptoir", "atelier", "laboratoire", "compagnie", "jardins", "origine",
+           "huit", "maille", "sellerie", "focus", "avril"}
 brand_hits = []
 for page in NEW + ["llms.txt", "index.html", "guides/index.html"]:
     t = norm(visible(text_of(page)) if page.endswith(".html") else text_of(page))

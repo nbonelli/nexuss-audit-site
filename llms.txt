@@ -41,7 +41,7 @@
 - [Déclaration d'accessibilité e-commerce](https://nexussaudit.fr/declaration-accessibilite-ecommerce/)
 
 ## Baromètre accessibilité e-commerce 2026
-- [Baromètre accessibilité e-commerce France 2026](https://nexussaudit.fr/barometre/) : 282 boutiques e-commerce françaises mesurées sur mobile du 23 au 25 décembre 2026, dont 251 relevés exploitables (31 relevés écartés parce que la page mesurée n’était pas la boutique). Score d’accessibilité moyen 50,6/100, médiane 51/100. Résultats agrégés en 12 secteurs, aucune marque citée.
+- [Baromètre accessibilité e-commerce France 2026](https://nexussaudit.fr/barometre/) : 650 boutiques e-commerce françaises mesurées sur mobile du 23 au 25 décembre 2026, dont 618 relevés exploitables (32 relevés écartés parce que la page mesurée n’était pas la boutique). Score d’accessibilité moyen 51,9/100, médiane 53/100. Résultats agrégés en 12 secteurs, aucune marque citée.
 - [Secteur Mode & Accessoires](https://nexussaudit.fr/barometre/mode-accessoires/) : n = 46, moyenne 53,1/100.
 - [Secteur Chaussures, Maroquinerie & Bagagerie](https://nexussaudit.fr/barometre/chaussures-maroquinerie/) : n = 13, moyenne 45,1/100.
 - [Secteur Bijoux & Horlogerie](https://nexussaudit.fr/barometre/bijoux-horlogerie/) : n = 13, moyenne 52,2/100.
