@@ -494,6 +494,10 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
 .breadcrumb li+li::before{content:"/";margin-right:.5rem;color:var(--slate-500)}
 .guide{padding-block:2.4rem 4rem}
 .guide .doc{padding-block:0;max-width:48rem}
+/* Colonne de lecture centree sur les pages guides, diagnostic et barometre : plus de grand vide a droite (26 decembre 2026). */
+.guide:not(.baro){max-width:48rem}
+.guide.baro{max-width:52rem}
+.guide .doc{margin-inline:auto}
 .guide h1{font-size:clamp(1.9rem,1.5rem + 1.6vw,2.7rem);margin-bottom:.7rem}
 .guide .chapo{font-size:1.2rem;color:var(--navy);line-height:1.5}
 .guide .maj{font-size:.875rem;color:var(--muted)}
