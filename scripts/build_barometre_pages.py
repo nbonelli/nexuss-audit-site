@@ -8,6 +8,7 @@ import html
 import json
 import os
 import re
+from html.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
@@ -307,12 +308,12 @@ def head(title, desc, url, ld, og_type="article"):
 <a class="skip" href="#contenu">Aller au contenu principal</a>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="./" aria-label="NEXUSS, retour à l’accueil"><img src="assets/nexuss-logo-dark.svg" alt="NEXUSS, audit et performance web" width="320" height="72"></a>
-  <nav class="nav" aria-label="Navigation principale"><a class="nav-keep" href="{MAIN}">Baromètre 2026</a><a class="btn btn-primary btn-sm" href="./#contact">Comparatif gratuit</a></nav>
+  <nav class="nav" aria-label="Navigation principale"><a class="nav-keep" href="{MAIN}" aria-current="page">Baromètre</a><a class="nav-keep" href="./guides/">Guides</a><a class="nav-keep" href="./diagnostic-eaa/">Diagnostic en 60&nbsp;s</a><a class="btn btn-primary btn-sm" href="./#contact">Comparatif gratuit</a></nav>
 </div></header>
 """
 
 
-FOOT = """<footer><div class="wrap"><img src="assets/nexuss-logo-light.svg" alt="NEXUSS, audit et performance web" width="320" height="72"><span>NEXUSS, auto-entreprise de Nathan Bonelli</span><nav class="footer-links" aria-label="Informations légales"><a href="./">Accueil</a><a href="barometre-accessibilite-ecommerce-2026.html">Baromètre 2026</a><a href="diagnostic-eaa/">Diagnostic accessibilité</a><a href="sanctions-accessibilite-dgccrf-ecommerce/">Guides dirigeants</a><a href="guides/">Guides</a><a href="accessibilite.html">Accessibilité</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU &amp; Confidentialité</a><a href="cgv.html">CGV</a></nav></div></footer>
+FOOT = """<footer><div class="wrap"><img src="assets/nexuss-logo-light.svg" alt="NEXUSS, audit et performance web" width="320" height="72"><span>NEXUSS, auto-entreprise de Nathan Bonelli</span><nav class="footer-links" aria-label="Informations légales"><a href="./">Accueil</a><a href="barometre-accessibilite-ecommerce-2026.html">Baromètre</a><a href="guides/">Guides</a><a href="diagnostic-eaa/">Diagnostic accessibilité</a><a href="accessibilite.html">Accessibilité</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU &amp; Confidentialité</a><a href="cgv.html">CGV</a></nav></div></footer>
 <script>
   document.querySelector(".skip").addEventListener("click", function () {
     window.setTimeout(function () { document.getElementById("contenu").focus({ preventScroll: true }); }, 0);
@@ -334,7 +335,7 @@ def faq_ld(url, faq):
 
 
 def faq_html(faq):
-    items = "\n".join(f"  <h3>{e(q)}</h3>\n  <p>{e(a)}</p>" for q, a in faq)
+    items = "\n".join(f"  <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
     return f'<section class="faq" aria-labelledby="t-faq">\n  <h2 id="t-faq">Questions fréquentes</h2>\n{items}\n</section>'
 
 
@@ -420,7 +421,7 @@ def build_main():
             f"{f(a['moyenne'])}/100 sur les {N} relevés exploitables, résultats par secteur et défauts les plus fréquents.")
     faq = [
         ("Combien de boutiques ont été analysées ?",
-         f"La base compte {NF} boutiques e-commerce françaises, remesurées {DATES} avec la méthode Option A. {NXU} boutique n’a pas pu être remesurée, parce que son site a interrompu la connexion sécurisée. Parmi les remesures, {NXV} sites ont renvoyé une page de vérification anti-robot, et {NXJ} site une page « JavaScript is disabled ». Les statistiques publiées portent donc sur les {N} relevés exploitables."),
+         f"La base compte {NF} boutiques e-commerce françaises, remesurées {DATES} avec le protocole d’audit NEXUSS. {NXU} boutique n’a pas pu être remesurée, parce que son site a interrompu la connexion sécurisée. Parmi les remesures, {NXV} sites ont renvoyé une page de vérification anti-robot, et {NXJ} site une page « JavaScript is disabled ». Les statistiques publiées portent donc sur les {N} relevés exploitables."),
         ("Quel est le score moyen d’accessibilité ?",
          f"Sur les {N} boutiques exploitables, le score d’accessibilité moyen est de {f(a['moyenne'])}/100 et la médiane de {f(a['mediane'])}/100. {sous50} boutiques sur {N} sont sous 50/100."),
         ("Quel défaut revient le plus souvent ?",
@@ -505,7 +506,7 @@ def build_main():
 
 <h2 id="methodologie">Méthodologie</h2>
 <h3>Les boutiques mesurées</h3>
-<p>La base réunit {NF} boutiques e-commerce françaises, issues de marques françaises qui vendent en ligne. Elles ont été remesurées {DATES} avec la méthode Option A (NEXUSS, Google Lighthouse mobile et axe-core). Quand aucun lien vers la déclaration d’accessibilité n’est visible depuis la page d’accueil, le score d’accessibilité Option A est plafonné à 69/100 avant le calcul du score global. Chaque mesure porte sur la page d’accueil, chargée dans un navigateur mobile automatisé (format smartphone).</p>
+<p>La base réunit {NF} boutiques e-commerce françaises, issues de marques françaises qui vendent en ligne. Elles ont été remesurées {DATES} avec le protocole d’audit NEXUSS (Google Lighthouse mobile et axe-core). Quand aucun lien vers la déclaration d’accessibilité n’est visible depuis la page d’accueil, le score d’accessibilité est plafonné à 69/100 avant le calcul du score global. Chaque mesure porte sur la page d’accueil, chargée dans un navigateur mobile automatisé (format smartphone).</p>
 <h3>Les scores</h3>
 <p>Le score d’accessibilité est un pré-audit automatisé sur 100. Il additionne 10 contrôles : langue de la page, titre principal, hiérarchie des titres, alternatives des images, intitulés des boutons et liens, étiquettes des formulaires, lien d’évitement, zones repères, déclaration d’accessibilité et contrastes. Le score global NEXUSS combine ce score avec la performance mobile et la lisibilité pour Google et les IA. Les outils automatiques ne détectent qu’une partie des problèmes d’accessibilité, donc ces scores ne remplacent pas un audit RGAA manuel.</p>
 <h3>Les {NX} relevés écartés</h3>
@@ -834,6 +835,67 @@ def slug_of(fname):
     return fname[len("barometre-"):-len(".html")]
 
 
+
+NBSP_TAGS = {"h1", "h2", "h3", "p", "li", "summary"}
+NBSP_SKIP = {"script", "style", "code", "pre", "textarea", "title", "svg"}
+NBSP_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class _NbspParser(HTMLParser):
+    """Insère &nbsp; avant : ? ! ; dans le texte des balises NBSP_TAGS, sans toucher aux attributs ni aux scripts."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.stack = []
+        self.out = []
+
+    def _fix(self, data):
+        if any(t in NBSP_SKIP for t in self.stack):
+            return data
+        if not any(t in NBSP_TAGS for t in self.stack):
+            return data
+        data = re.sub(r"(?: | )([:;?!])", r"&nbsp;\1", data)
+        return data
+
+    def handle_starttag(self, tag, attrs):
+        self.out.append(self.get_starttag_text())
+        if tag not in NBSP_VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        self.out.append(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        self.out.append(f"</{tag}>")
+        if tag in self.stack:
+            while self.stack and self.stack.pop() != tag:
+                pass
+
+    def handle_data(self, data):
+        self.out.append(self._fix(data))
+
+    def handle_entityref(self, name):
+        self.out.append(f"&{name};")
+
+    def handle_charref(self, name):
+        self.out.append(f"&#{name};")
+
+    def handle_comment(self, data):
+        self.out.append(f"<!--{data}-->")
+
+    def handle_decl(self, decl):
+        self.out.append(f"<!{decl}>")
+
+    def handle_pi(self, data):
+        self.out.append(f"<?{data}>")
+
+
+def apply_nbsp(html):
+    p = _NbspParser()
+    p.feed(html)
+    p.close()
+    return "".join(p.out)
+
 def target_dir(fname):
     if fname == MAIN:
         return MAIN_DIR
@@ -890,7 +952,7 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
         out = os.path.join(out_dir, "index.html")
         with open(out, "w", encoding="utf-8") as fh:
-            fh.write(relocate(name, content))
+            fh.write(apply_nbsp(relocate(name, content)))
         print("écrit", os.path.relpath(out, SITE))
 
 
