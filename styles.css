@@ -587,3 +587,8 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
   .doc table.cmp tbody th{width:100%}
   .doc table.cmp td::before{margin-bottom:.1rem}
 }
+
+
+.strip .dot.bar-col{top:auto;bottom:0;width:7px;height:var(--h);margin:0 0 0 -3.5px;border-radius:2px 2px 0 0;border:0;box-shadow:none}
+.strip:has(.bar-col){height:190px;padding-top:18px;padding-bottom:0}
+.strip:has(.bar-col) .strip-line{position:absolute;left:0;right:0;bottom:0}
