@@ -1,5 +1,5 @@
 {
-  "source": "studio/data/campaigns.json (active_prospects, vagues 1 à 15), duels Option A dans option_a_reaudit/all/duels/, recoupé avec campaign_2026_12_25_wave{12,13,14,15}/waveNN_selected.json pour l'identité des fiches",
+  "source": "studio/data/campaigns.json (active_prospects, vagues 1 à 15), duels du protocole d’audit NEXUSS dans option_a_reaudit/all/duels/, recoupé avec campaign_2026_12_25_wave{12,13,14,15}/waveNN_selected.json pour l'identité des fiches",
   "collecte": {
     "debut": "2026-12-26",
     "fin": "2026-12-26",

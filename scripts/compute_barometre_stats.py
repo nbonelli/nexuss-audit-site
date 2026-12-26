@@ -276,7 +276,7 @@ def compute():
     used_overrides = set()
     for fch in uniques:
         if not fch["option_a"]:
-            # Mesure Option A impossible (site injoignable). On garde la fiche dans la base,
+            # Mesure du protocole d’audit NEXUSS impossible (site injoignable). On garde la fiche dans la base,
             # sans reprendre l'ancien relevé, pour ne pas mélanger deux méthodes.
             sector = fch["sector"]
             if fch["slug"] in REAFFECTATIONS:
@@ -418,7 +418,7 @@ def compute():
     dates = sorted(r["date"] for r in rows if r["date"])
 
     return OrderedDict([
-        ("source", "studio/data/campaigns.json (active_prospects, vagues 1 à 15), duels Option A dans option_a_reaudit/all/duels/, recoupé avec campaign_2026_12_25_wave{12,13,14,15}/waveNN_selected.json pour l'identité des fiches"),
+        ("source", "studio/data/campaigns.json (active_prospects, vagues 1 à 15), duels du protocole d’audit NEXUSS dans option_a_reaudit/all/duels/, recoupé avec campaign_2026_12_25_wave{12,13,14,15}/waveNN_selected.json pour l'identité des fiches"),
         ("collecte", {"debut": dates[0], "fin": dates[-1], "libelle": "décembre 2026", "fuseau": "dates en heure de Paris"}),
         ("n_fiches_avant_dedoublonnage", n_avant_dedoublonnage),
         ("n_doublons_domaine", len(doublons)),

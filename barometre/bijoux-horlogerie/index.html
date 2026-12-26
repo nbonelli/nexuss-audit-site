@@ -136,7 +136,7 @@
 <a class="skip" href="#contenu">Aller au contenu principal</a>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="../../" aria-label="NEXUSS, retour à l’accueil"><img src="../../assets/nexuss-logo-dark.svg" alt="NEXUSS, audit et performance web" width="320" height="72"></a>
-  <nav class="nav" aria-label="Navigation principale"><a class="nav-keep" href="../">Baromètre 2026</a><a class="btn btn-primary btn-sm" href="../../#contact">Comparatif gratuit</a></nav>
+  <nav class="nav" aria-label="Navigation principale"><a class="nav-keep" href="../" aria-current="page">Baromètre</a><a class="nav-keep" href="../../guides/">Guides</a><a class="nav-keep" href="../../diagnostic-eaa/">Diagnostic en 60&nbsp;s</a><a class="btn btn-primary btn-sm" href="../../#contact">Comparatif gratuit</a></nav>
 </div></header>
 <main id="contenu" class="wrap guide baro" tabindex="-1">
 <nav class="breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="../../">Accueil</a></li><li><a href="../">Baromètre 2026</a></li><li aria-current="page">Bijoux &amp; Horlogerie</li></ol></nav>
@@ -244,12 +244,9 @@
 
 <section class="faq" aria-labelledby="t-faq">
   <h2 id="t-faq">Questions fréquentes</h2>
-  <h3>Quel est le score moyen d’accessibilité dans le secteur Bijoux &amp; Horlogerie&nbsp;?</h3>
-  <p>Sur les 28 boutiques exploitables du secteur, le score d’accessibilité moyen est de 67,4/100 et la médiane de 69/100, de 48 à 84/100.</p>
-  <h3>Quel défaut revient le plus dans le secteur Bijoux &amp; Horlogerie&nbsp;?</h3>
-  <p>Au moins un texte ou bouton sous le seuil de contraste WCAG AA&nbsp;: 25 boutiques sur 28.</p>
-  <h3>Pourquoi aucune marque n’est-elle citée&nbsp;?</h3>
-  <p>Les résultats sont regroupés par secteur pour décrire l’état du marché, sans désigner une boutique en particulier.</p>
+  <details><summary>Quel est le score moyen d’accessibilité dans le secteur Bijoux &amp; Horlogerie&nbsp;?</summary><p>Sur les 28 boutiques exploitables du secteur, le score d’accessibilité moyen est de 67,4/100 et la médiane de 69/100, de 48 à 84/100.</p></details>
+  <details><summary>Quel défaut revient le plus dans le secteur Bijoux &amp; Horlogerie&nbsp;?</summary><p>Au moins un texte ou bouton sous le seuil de contraste WCAG AA&nbsp;: 25 boutiques sur 28.</p></details>
+  <details><summary>Pourquoi aucune marque n’est-elle citée&nbsp;?</summary><p>Les résultats sont regroupés par secteur pour décrire l’état du marché, sans désigner une boutique en particulier.</p></details>
 </section>
 
 <nav class="related" aria-labelledby="t-rel"><h2 id="t-rel">Les autres secteurs du baromètre</h2>
@@ -270,7 +267,7 @@
 </nav>
 </article>
 </main>
-<footer><div class="wrap"><img src="../../assets/nexuss-logo-light.svg" alt="NEXUSS, audit et performance web" width="320" height="72"><span>NEXUSS, auto-entreprise de Nathan Bonelli</span><nav class="footer-links" aria-label="Informations légales"><a href="../../">Accueil</a><a href="../">Baromètre 2026</a><a href="../../diagnostic-eaa/">Diagnostic accessibilité</a><a href="../../sanctions-accessibilite-dgccrf-ecommerce/">Guides dirigeants</a><a href="../../guides/">Guides</a><a href="../../accessibilite.html">Accessibilité</a><a href="../../mentions-legales.html">Mentions légales</a><a href="../../cgu.html">CGU &amp; Confidentialité</a><a href="../../cgv.html">CGV</a></nav></div></footer>
+<footer><div class="wrap"><img src="../../assets/nexuss-logo-light.svg" alt="NEXUSS, audit et performance web" width="320" height="72"><span>NEXUSS, auto-entreprise de Nathan Bonelli</span><nav class="footer-links" aria-label="Informations légales"><a href="../../">Accueil</a><a href="../">Baromètre</a><a href="../../guides/">Guides</a><a href="../../diagnostic-eaa/">Diagnostic accessibilité</a><a href="../../accessibilite.html">Accessibilité</a><a href="../../mentions-legales.html">Mentions légales</a><a href="../../cgu.html">CGU &amp; Confidentialité</a><a href="../../cgv.html">CGV</a></nav></div></footer>
 <script>
   document.querySelector(".skip").addEventListener("click", function () {
     window.setTimeout(function () { document.getElementById("contenu").focus({ preventScroll: true }); }, 0);
