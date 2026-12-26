@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 
-SCORES = [44, 44, 45, 48, 48, 51, 51, 52, 52, 53, 53, 53, 56, 56, 57, 57, 58, 59, 61, 61, 67, 69, 71, 72, 78]
+SCORES = [50, 51, 52, 52, 52, 52, 54, 55, 55, 55, 56, 56, 56, 56, 57, 57, 57, 57, 57, 57, 57, 58, 58, 58, 58, 58, 59, 59, 59, 59, 59, 59, 59, 59, 59, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 67, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 69, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 72, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 73, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 76, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 78, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 81, 81, 81, 81, 81, 82, 82, 82, 82, 82, 82, 83, 83, 84, 84, 85, 86]
 
 
 def open_home(page, base_url):
@@ -78,25 +78,35 @@ def test_releve_valeurs_coherentes_avec_les_barres(page, base_url):
     })""")
     for r in rows:
         assert 0 <= float(r["avant"]) <= 100 and 0 <= float(r["apres"]) <= 100, r
+        if r["from"] == "79 / 646":
+            assert r["avant"] == "12.2", r
+            assert abs(79 / 646 * 100 - 12.2) < 0.05
+            continue
         assert r["from"].replace(",", ".").startswith(str(float(r["avant"])).replace(".0", "").rstrip("0").rstrip(".") if "." in str(float(r["avant"])) else str(int(float(r["avant"])))), r
 
 
 def test_benchmark_25_boutiques(page, base_url):
     open_home(page, base_url)
-    assert page.locator("#strip .dot").count() == 25
-    classes = page.eval_on_selector_all("#strip .dot", "els => els.map(e => e.className)")
-    for s, c in zip(SCORES, classes):
-        expected = "low" if s < 60 else "mid" if s < 85 else "ok"
-        assert expected in c.split(), f"score {s} : classe {c}"
-    xs = page.eval_on_selector_all("#strip .dot", "els => els.map(e => parseFloat(e.style.getPropertyValue('--x')))")
-    for s, x in zip(SCORES, xs):
-        assert abs(x - (s - 40) / 60 * 100) < 0.01, f"score {s} place a {x}%"
+    bars = page.locator(".strip .bar-col")
+    counts = {}
+    for score in SCORES:
+        counts[score] = counts.get(score, 0) + 1
+    keys = sorted(counts)
+    assert bars.count() == len(keys)
+    assert sum(counts.values()) == 646
+    classes = page.eval_on_selector_all(".strip .bar-col", "els => els.map(e => e.className)")
+    for score, cls in zip(keys, classes):
+        expected = "low" if score < 60 else "mid" if score < 85 else "ok"
+        assert expected in cls.split(), f"score {score} : classe {cls}"
+    xs = page.eval_on_selector_all(".strip .bar-col", "els => els.map(e => parseFloat(e.style.getPropertyValue('--x')))")
+    for score, x in zip(keys, xs):
+        assert abs(x - (score - 40) / 60 * 100) < 0.01, f"score {score} place a {x}%"
     d = page.locator("details.bench-data")
     assert not d.evaluate("e => e.open")
     d.locator("summary").click()
     assert d.evaluate("e => e.open")
     rows = page.eval_on_selector_all("#bench-tbody tr", "els => els.map(tr => [tr.children[0].textContent, tr.children[1].textContent])")
-    assert rows == [[str(i + 1), str(s)] for i, s in enumerate(SCORES)]
+    assert rows == [[str(score), str(counts[score])] for score in keys]
     d.locator("summary").click()
     assert not d.evaluate("e => e.open")
     page.errors.assert_clean("/")

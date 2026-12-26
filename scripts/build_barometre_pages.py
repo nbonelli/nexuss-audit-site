@@ -21,7 +21,8 @@ NF = S["n_fiches"]
 NX = S["n_ecartes"]
 NXV = S["n_ecartes_page_verification"]
 NXJ = S["n_ecartes_javascript_desactive"]
-DATES = "du 23 au 25 décembre 2026"
+NXU = NX - NXV - NXJ
+DATES = "le 26 décembre 2026"
 SECTORS = S["secteurs"]
 NS = len(SECTORS)
 
@@ -308,7 +309,7 @@ def build_main():
             f"{f(a['moyenne'])}/100 sur les {N} relevés exploitables, résultats par secteur et défauts les plus fréquents.")
     faq = [
         ("Combien de boutiques ont été analysées ?",
-         f"La base compte {NF} boutiques e-commerce françaises, mesurées {DATES}. Pour {NX} d’entre elles, la page mesurée n’était pas la boutique : {NXV} sites ont renvoyé une page de vérification anti-robot, et {NXJ} site une page « JavaScript is disabled ». Les statistiques publiées portent donc sur les {N} relevés exploitables."),
+         f"La base compte {NF} boutiques e-commerce françaises, remesurées {DATES} avec la méthode Option A. {NXU} boutique n’a pas pu être remesurée, parce que son site a interrompu la connexion sécurisée. Parmi les remesures, {NXV} sites ont renvoyé une page de vérification anti-robot, et {NXJ} site une page « JavaScript is disabled ». Les statistiques publiées portent donc sur les {N} relevés exploitables."),
         ("Quel est le score moyen d’accessibilité ?",
          f"Sur les {N} boutiques exploitables, le score d’accessibilité moyen est de {f(a['moyenne'])}/100 et la médiane de {f(a['mediane'])}/100. {sous50} boutiques sur {N} sont sous 50/100."),
         ("Quel défaut revient le plus souvent ?",
@@ -322,16 +323,16 @@ def build_main():
     ]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#page", "url": url, "headline": "Baromètre accessibilité e-commerce France 2026",
-         "description": desc, "inLanguage": "fr-FR", "datePublished": "2026-12-24", "dateModified": "2026-12-25",
+         "description": desc, "inLanguage": "fr-FR", "datePublished": "2026-12-24", "dateModified": "2026-12-26",
          "author": {"@type": "Person", "name": "Nathan Bonelli"}, "publisher": {"@id": "https://nexussaudit.fr/#nexuss"},
          "image": "https://nexussaudit.fr/assets/og-preview.png", "isPartOf": {"@id": "https://nexussaudit.fr/#site"},
          "breadcrumb": {"@id": url + "#fil"}, "mainEntityOfPage": url, "about": {"@id": url + "#donnees"}},
         {"@type": "Dataset", "@id": url + "#donnees", "name": "Baromètre Accessibilité E-commerce FR 2026",
          "description": (f"Scores d’accessibilité et score global NEXUSS de {NF} boutiques e-commerce françaises mesurées sur mobile en décembre 2026, "
-                         f"regroupés en {NS} secteurs. {NX} relevés ne portaient pas sur la boutique elle-même ({NXV} pages de vérification anti-robot, {NXJ} page « JavaScript is disabled ») et sont exclus des moyennes publiées, calculées sur {N} boutiques. "
+                         f"regroupés en {NS} secteurs. {NX} fiches sont exclues des moyennes publiées, calculées sur {N} boutiques : {NXU} boutique non remesurée, {NXV} pages de vérification anti-robot et {NXJ} page « JavaScript is disabled ». "
                          "Données agrégées et anonymisées : aucune marque n’est citée."),
          "url": url, "inLanguage": "fr-FR", "creator": {"@id": "https://nexussaudit.fr/#nexuss"},
-         "temporalCoverage": "2026-12-23/2026-12-25", "spatialCoverage": "FR",
+         "temporalCoverage": "2026-12-26", "spatialCoverage": "FR",
          "variableMeasured": ["Score d’accessibilité (pré-audit automatisé, sur 100)", "Score global NEXUSS (sur 100)", "Défauts d’accessibilité détectés sur la page d’accueil mobile"],
          "measurementTechnique": "Pré-audit automatisé avec navigateur mobile (Playwright), page d’accueil"},
         {"@type": "BreadcrumbList", "@id": url + "#fil", "itemListElement": [
@@ -358,7 +359,7 @@ def build_main():
 </div>
 
 <h2 id="secteurs">Scores moyens par secteur</h2>
-<p>Les {NF} boutiques sont regroupées en {NS} secteurs. Le secteur le mieux noté en accessibilité est {e(best['label'])} ({f(best['stats']['accessibilite']['moyenne'])}/100, n = {best['n']}), et le moins bien noté est {e(worst['label'])} ({f(worst['stats']['accessibilite']['moyenne'])}/100, n = {worst['n']}). Les écarts entre secteurs restent modestes face à l’écart entre la meilleure et la moins bonne boutique ({a['min']} à {a['max']}/100).</p>
+<p>Les {N} boutiques exploitables (sur {NF} suivies) sont regroupées en {NS} secteurs. Le secteur le mieux noté en accessibilité est {e(best['label'])} ({f(best['stats']['accessibilite']['moyenne'])}/100, n = {best['n']}), et le moins bien noté est {e(worst['label'])} ({f(worst['stats']['accessibilite']['moyenne'])}/100, n = {worst['n']}). Les écarts entre secteurs restent modestes face à l’écart entre la meilleure et la moins bonne boutique ({a['min']} à {a['max']}/100).</p>
 <figure class="baro-figure">
 {svg_sectors()}
 <figcaption>Score moyen d’accessibilité par secteur, sur 100. Le trait pointillé indique la moyenne des {N} boutiques.</figcaption>
@@ -393,11 +394,11 @@ def build_main():
 
 <h2 id="methodologie">Méthodologie</h2>
 <h3>Les boutiques mesurées</h3>
-<p>La base réunit {NF} boutiques e-commerce françaises, issues de marques françaises qui vendent en ligne. Elles ont été mesurées {DATES}, en quinze vagues. Chaque mesure porte sur la page d’accueil, chargée dans un navigateur mobile automatisé (format smartphone).</p>
+<p>La base réunit {NF} boutiques e-commerce françaises, issues de marques françaises qui vendent en ligne. Elles ont été remesurées {DATES} avec la méthode Option A (NEXUSS, Google Lighthouse mobile et axe-core). Quand aucun lien vers la déclaration d’accessibilité n’est visible depuis la page d’accueil, le score d’accessibilité Option A est plafonné à 69/100 avant le calcul du score global. Chaque mesure porte sur la page d’accueil, chargée dans un navigateur mobile automatisé (format smartphone).</p>
 <h3>Les scores</h3>
 <p>Le score d’accessibilité est un pré-audit automatisé sur 100. Il additionne 10 contrôles : langue de la page, titre principal, hiérarchie des titres, alternatives des images, intitulés des boutons et liens, étiquettes des formulaires, lien d’évitement, zones repères, déclaration d’accessibilité et contrastes. Le score global NEXUSS combine ce score avec la performance mobile et la lisibilité pour Google et les IA. Les outils automatiques ne détectent qu’une partie des problèmes d’accessibilité, donc ces scores ne remplacent pas un audit RGAA manuel.</p>
 <h3>Les {NX} relevés écartés</h3>
-<p>Pour {NXV} boutiques sur {NF}, le site a répondu par une page de vérification anti-robot (code HTTP 429, « Verifying your connection ») au lieu de la page d’accueil. Pour une autre boutique, la page mesurée affichait seulement « JavaScript is disabled ». Dans ces deux cas, le score enregistré décrit cette page intermédiaire et non la boutique. Ces {NX} relevés sont comptés dans les {NF} fiches, mais exclus des moyennes, médianes et décomptes de défauts, qui portent sur {N} boutiques. À titre indicatif, sur les {NF} fiches brutes, la moyenne d’accessibilité serait de {f(ALL['accessibilite']['moyenne'])}/100 et {S['declaration_absente_fiches']} fiches sur {NF} n’auraient pas de lien vers une déclaration d’accessibilité.</p>
+<p>Pour {NXV} boutiques sur {NF}, le site a répondu par une page de vérification anti-robot (code HTTP 429, « Verifying your connection ») au lieu de la page d’accueil. Pour une autre boutique, la page mesurée affichait seulement « JavaScript is disabled ». Dans ces deux cas, le score enregistré décrit cette page intermédiaire et non la boutique. Une boutique supplémentaire n’a pas pu être remesurée, parce que son site a interrompu la connexion sécurisée. Ces {NX} fiches sont comptées dans les {NF} fiches, mais exclues des moyennes, médianes et décomptes de défauts, qui portent sur {N} boutiques. À titre indicatif, sur les {ALL['n']} fiches remesurées, la moyenne d’accessibilité serait de {f(ALL['accessibilite']['moyenne'])}/100 et {S['declaration_absente_fiches']} fiches sur {ALL['n']} n’auraient pas de lien vers une déclaration d’accessibilité.</p>
 <h3>Le regroupement en secteurs</h3>
 <p>Chaque boutique a un libellé de secteur précis dans la base (par exemple « Haute chocolaterie » ou « Luminaires design »). Ces libellés sont regroupés en {NS} secteurs, et la somme des fiches fait {NF}. Quand un libellé de campagne mélange plusieurs activités, ou range une boutique hors de son activité, la boutique est rattachée à son activité réelle : c’est pourquoi certains libellés apparaissent dans plusieurs secteurs.</p>
 <ul>
@@ -641,7 +642,7 @@ def build_sector(s):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#page", "url": url,
          "headline": f"Accessibilité e-commerce, secteur {s['label']} : baromètre 2026",
-         "description": desc, "inLanguage": "fr-FR", "datePublished": "2026-12-24", "dateModified": "2026-12-25",
+         "description": desc, "inLanguage": "fr-FR", "datePublished": "2026-12-24", "dateModified": "2026-12-26",
          "author": {"@type": "Person", "name": "Nathan Bonelli"}, "publisher": {"@id": "https://nexussaudit.fr/#nexuss"},
          "image": "https://nexussaudit.fr/assets/og-preview.png", "isPartOf": {"@id": BASE + MAIN + "#donnees"},
          "breadcrumb": {"@id": url + "#fil"}, "mainEntityOfPage": url},
