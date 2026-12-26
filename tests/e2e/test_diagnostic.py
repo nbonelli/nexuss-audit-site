@@ -54,8 +54,8 @@ def expected_status(a):
 STATUS_TITLE = {
     "b2b": "En principe hors champ : vente uniquement B2B",
     "exempte": "Exempté : microentreprise de moins de 10 salariés et de moins de 2 M€",
-    "grand": "Soumis au décret n° 2026-883 et au contrôle de la DGCCRF (grande entreprise)",
-    "soumis": "Soumis au décret n° 2026-883 et au contrôle de la DGCCRF",
+    "grand": "Soumis aux obligations d’accessibilité et au contrôle de la DGCCRF (grande entreprise)",
+    "soumis": "Soumis aux obligations d’accessibilité et au contrôle de la DGCCRF",
 }
 DECL_SNIPPET = {
     "oui": "votre déclaration et votre audit sont à jour",
