@@ -594,6 +594,7 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
 .offer-follow .price-row .p{font-weight:700;font-size:1.8rem;color:var(--navy)}
 .offer-follow ul{margin:.4rem 0 1rem;padding-left:1.2rem}
 .offer-follow li{margin:.25rem 0}
+.offer-follow .side-kicker{color:#9A3412!important} /* contraste 6,98:1 sur --slate-50 */
 .doc .juridiction{border:2px solid var(--navy);padding:.8rem 1rem;color:var(--navy)}
 
 /* Références clients : section masquée tant qu'aucune référence n'est renseignée */
