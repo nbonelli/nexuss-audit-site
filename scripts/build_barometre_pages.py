@@ -7,6 +7,7 @@ Usage : python3 scripts/build_barometre_pages.py
 import html
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
@@ -52,57 +53,167 @@ NAVY = "#0F172A"
 SLATE = "#475569"
 GRID = "#CBD5E1"
 AMBER = "#B45309"
+AMBER_INK = "#92400E"
 
 
-def svg_sectors():
+NBSP = "\u00a0"
+
+
+def _font(size, weight):
+    """Mesure la largeur du texte avec la police du site (Pillow), pour couper les libellés sans débordement."""
+    try:
+        from PIL import ImageFont
+    except ImportError:
+        return None
+    path = os.path.join(SITE, "assets", "fonts", "ibm-plex-sans.ttf")
+    if not os.path.exists(path):
+        return None
+    font = ImageFont.truetype(path, size)
+    try:
+        font.set_variation_by_name("SemiBold" if str(weight) == "600" else "Regular")
+    except Exception:
+        pass
+    return font
+
+
+def text_width(text, size, weight="400"):
+    font = text_width.cache.get((size, str(weight)))
+    if (size, str(weight)) not in text_width.cache:
+        font = _font(size, weight)
+        text_width.cache[(size, str(weight))] = font
+    if font is None:
+        # Estimation prudente si Pillow est absent (jamais plus étroit que la réalité).
+        return len(text) * size * (0.62 if str(weight) == "600" else 0.58)
+    return font.getlength(text.replace(NBSP, " "))
+
+
+text_width.cache = {}
+
+
+def wrap_label(text, max_w, size, weight="600"):
+    """Coupe un libellé en lignes qui tiennent dans max_w. Le bloc « (n = XX) » reste insécable."""
+    text = re.sub(r"\(n = (\d+)\)", lambda m: "(n" + NBSP + "=" + NBSP + m.group(1) + ")", text)
+    lines, cur = [], ""
+    for word in text.split(" "):
+        cand = (cur + " " + word).strip()
+        if cur and text_width(cand, size, weight) > max_w:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = cand
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def f1(x):
+    """Toujours une décimale : 1.0 -> 1,0."""
+    return f"{x:.1f}".replace(".", ",")
+
+
+def delta_label(v, mean):
+    from decimal import Decimal, ROUND_HALF_UP
+    d = float((Decimal(str(v)) - Decimal(str(mean))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+    if d > 0:
+        return "(+" + f1(d) + ")"
+    if d < 0:
+        return "(−" + f1(abs(d)) + ")"
+    return "(=)"
+
+
+def _sectors_svg(variant):
+    """variant = "wide" (ordinateur, libellés sur une ligne) ou "narrow" (mobile, libellés sur deux lignes au plus)."""
     rows = sorted(SECTORS, key=lambda s: -s["stats"]["accessibilite"]["moyenne"])
-    W, L, R = 340, 8, 8
-    top = 30
-    rh = 58
-    H = top + rh * len(rows) + 26
-    bw = W - L - R
     mean = E["accessibilite"]["moyenne"]
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="g1-t g1-d" class="baro-chart" font-family="IBM Plex Sans, Arial, sans-serif">']
+    suffix = "" if variant == "wide" else "-m"
+    if variant == "wide":
+        W, fs, rh, bar_h = 560, 13, 27, 13
+        label_w = max(text_width(f"{s['label']} (n = {s['n']})", fs, "600") for s in rows)
+        P0 = label_w + 16
+        P1 = W - 92
+    else:
+        W, fs, rh, bar_h = 340, 11, 34, 12
+        P0 = 146
+        P1 = W - 66
+    A0, A1 = 60, 70
+    top = 26
+    plot_top = top
+    plot_bottom = top + rh * len(rows)
+    H = plot_bottom + 6
+
+    def X(v):
+        v = min(max(v, A0), A1)
+        return P0 + (P1 - P0) * (v - A0) / (A1 - A0)
+
+    cls = "baro-chart baro-chart-wide" if variant == "wide" else "baro-chart baro-chart-narrow"
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="g1-t{suffix} g1-d{suffix}" class="{cls}" font-family="IBM Plex Sans, Arial, sans-serif">']
     desc = " ; ".join(f"{s['label']} {f(s['stats']['accessibilite']['moyenne'])} sur 100 (n = {s['n']})" for s in rows)
-    out.append('<title id="g1-t">Score moyen d’accessibilité par secteur</title>')
-    out.append(f'<desc id="g1-d">Moyenne des {N} boutiques exploitables : {f(mean)} sur 100. {e(desc)}.</desc>')
-    # graduation
-    for tick in (0, 25, 50, 75, 100):
-        x = L + bw * tick / 100
-        out.append(f'<text x="{x:.1f}" y="16" font-size="12" fill="{SLATE}" text-anchor="{"start" if tick == 0 else "end" if tick == 100 else "middle"}">{tick}</text>')
+    out.append(f'<title id="g1-t{suffix}">Score moyen d’accessibilité par secteur</title>')
+    out.append(f'<desc id="g1-d{suffix}">Échelle zoomée de {A0} à {A1} sur 100. Moyenne des {N} boutiques exploitables : {f(mean)} sur 100. {e(desc)}.</desc>')
+    # graduation zoomée, au-dessus de la zone de tracé
+    for tick in range(A0, A1 + 1, 2):
+        x = X(tick)
+        anchor = "start" if tick == A0 else "end" if tick == A1 else "middle"
+        out.append(f'<text class="x-tick" x="{x:.1f}" y="15" font-size="{fs - 1}" fill="{SLATE}" text-anchor="{anchor}">{tick}</text>')
+        out.append(f'<line x1="{x:.1f}" y1="{plot_top}" x2="{x:.1f}" y2="{plot_bottom}" stroke="#E2E8F0" stroke-width="1"/>')
+    out.append(f'<text x="{W}" y="15" font-size="{fs - 1}" fill="{SLATE}" text-anchor="end">Score (écart)</text>')
     for i, s in enumerate(rows):
         y = top + i * rh
+        cy = y + rh / 2
         v = s["stats"]["accessibilite"]["moyenne"]
-        out.append(f'<text x="{L}" y="{y + 14}" font-size="15" font-weight="600" fill="{NAVY}">{e(s["label"])} (n = {s["n"]})</text>')
-        out.append(f'<rect x="{L}" y="{y + 22}" width="{bw}" height="22" fill="#F1F5F9"/>')
-        out.append(f'<rect x="{L}" y="{y + 22}" width="{bw * v / 100:.1f}" height="22" fill="{NAVY}"/>')
-        tx = L + bw * v / 100 - 6
-        out.append(f'<text x="{tx:.1f}" y="{y + 38}" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="end">{f(v)}</text>')
-    # ligne moyenne
-    xm = L + bw * mean / 100
-    y0, y1 = top - 6, top + rh * len(rows) - 8
-    out.append(f'<line x1="{xm:.1f}" y1="{y0}" x2="{xm:.1f}" y2="{y1}" stroke="{AMBER}" stroke-width="2" stroke-dasharray="5 4"/>')
-    out.append(f'<text x="{L}" y="{H - 6}" font-size="12" fill="{AMBER}">Trait pointillé : moyenne des {N} boutiques ({f(mean)}/100)</text>')
+        label = f"{s['label']} (n = {s['n']})"
+        lines = [label] if variant == "wide" else wrap_label(label, P0 - 10, fs, "600")
+        lh = fs + 5  # interligne suffisant pour que les boîtes des deux lignes ne se touchent pas
+        first = cy + fs * 0.35 - (len(lines) - 1) * lh / 2
+        for k, line in enumerate(lines):
+            out.append(f'<text class="sector-label" x="0" y="{first + k * lh:.1f}" font-size="{fs}" font-weight="600" fill="{NAVY}">{e(line).replace(NBSP, "&#160;")}</text>')
+        bh = bar_h
+        out.append(f'<rect x="{P0:.1f}" y="{cy - bh / 2:.1f}" width="{P1 - P0:.1f}" height="{bh}" fill="#F1F5F9"/>')
+        out.append(f'<rect class="sector-bar" x="{P0:.1f}" y="{cy - bh / 2:.1f}" width="{max(X(v) - P0, 0):.1f}" height="{bh}" fill="{NAVY}"/>')
+        # score exact (élément texte séparé, contrôlé par validate_barometre.py) puis écart à la moyenne
+        out.append(f'<text class="sector-score" x="{P1 + 10:.1f}" y="{cy + fs * 0.35:.1f}" font-size="{fs}" font-weight="600" fill="{NAVY}">{f(v)}</text>')
+        dx = P1 + 10 + text_width(f(v), fs, "600") + 4
+        out.append(f'<text class="sector-delta" x="{dx:.1f}" y="{cy + fs * 0.35:.1f}" font-size="{fs - 1}" fill="{SLATE}">{delta_label(v, mean)}</text>')
+    # ligne moyenne : uniquement dans la zone de tracé, jamais sur un texte
+    xm = X(mean)
+    out.append(f'<line class="avg-line" x1="{xm:.1f}" y1="{plot_top}" x2="{xm:.1f}" y2="{plot_bottom}" stroke="{AMBER}" stroke-width="2" stroke-dasharray="5 4"/>')
     out.append("</svg>")
     return "\n".join(out)
 
 
+def svg_sectors():
+    return _sectors_svg("wide") + "\n" + _sectors_svg("narrow")
+
+
+def nice_ticks(mx, max_ticks=8):
+    """Graduations « rondes » (1, 2, 2,5 ou 5 × 10^k, entières) avec au plus max_ticks libellés."""
+    import math
+    mx = max(mx, 1)
+    for step in [m * 10 ** k for k in range(0, 7) for m in (1, 2, 5)]:
+        top = math.ceil(mx / step) * step
+        if top / step + 1 <= max_ticks - 1:
+            n = int(round(top / step))
+            return [int(round(i * step)) for i in range(n + 1)], top
+    return [0, mx], mx
+
+
 def svg_bands(tr, n, title_id, title):
     W, H = 340, 250
-    L, B = 30, 200
+    B = 200
     top = 26
     labels = [("0-29", "0 à 29"), ("30-49", "30 à 49"), ("50-69", "50 à 69"), ("70-100", "70 à 100")]
     mx = max(tr.values())
-    scale_max = ((mx // 10) + 1) * 10
+    ticks, scale_max = nice_ticks(mx)
+    L = 12 + max(text_width(str(t), 11) for t in ticks) + 6
     plot_h = B - top
     slot = (W - L - 10) / 4
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{title_id}-t {title_id}-d" class="baro-chart" font-family="IBM Plex Sans, Arial, sans-serif">']
     out.append(f'<title id="{title_id}-t">{e(title)}</title>')
     out.append(f'<desc id="{title_id}-d">' + e(" ; ".join(f"{lab} : {tr[k]} boutiques" for k, lab in labels)) + f" ; total {n}.</desc>")
-    for t in range(0, scale_max + 1, 10):
+    for t in ticks:
         y = B - plot_h * t / scale_max
-        out.append(f'<line x1="{L}" y1="{y:.1f}" x2="{W - 6}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>')
-        out.append(f'<text x="{L - 5}" y="{y + 4:.1f}" font-size="11" fill="{SLATE}" text-anchor="end">{t}</text>')
+        out.append(f'<line x1="{L:.1f}" y1="{y:.1f}" x2="{W - 6}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>')
+        out.append(f'<text class="y-tick" x="{L - 5:.1f}" y="{y + 4:.1f}" font-size="11" fill="{SLATE}" text-anchor="end">{t}</text>')
     for i, (k, lab) in enumerate(labels):
         v = tr[k]
         x = L + slot * i + slot * 0.18
@@ -112,7 +223,7 @@ def svg_bands(tr, n, title_id, title):
         out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{NAVY}"/>')
         out.append(f'<text x="{x + w / 2:.1f}" y="{y - 6:.1f}" font-size="15" font-weight="600" fill="{NAVY}" text-anchor="middle">{v}</text>')
         out.append(f'<text x="{x + w / 2:.1f}" y="{B + 20}" font-size="13" fill="{NAVY}" text-anchor="middle">{lab}</text>')
-    out.append(f'<text x="{W / 2:.1f}" y="{H - 8}" font-size="12" fill="{SLATE}" text-anchor="middle">Score d’accessibilité sur 100</text>')
+    out.append(f'<text x="{(L + W) / 2:.1f}" y="{H - 8}" font-size="12" fill="{SLATE}" text-anchor="middle">Score d’accessibilité sur 100</text>')
     out.append("</svg>")
     return "\n".join(out)
 
@@ -362,7 +473,7 @@ def build_main():
 <p>Les {N} boutiques exploitables (sur {NF} suivies) sont regroupées en {NS} secteurs. Le secteur le mieux noté en accessibilité est {e(best['label'])} ({f(best['stats']['accessibilite']['moyenne'])}/100, n = {best['n']}), et le moins bien noté est {e(worst['label'])} ({f(worst['stats']['accessibilite']['moyenne'])}/100, n = {worst['n']}). Les écarts entre secteurs restent modestes face à l’écart entre la meilleure et la moins bonne boutique ({a['min']} à {a['max']}/100).</p>
 <figure class="baro-figure">
 {svg_sectors()}
-<figcaption>Score moyen d’accessibilité par secteur, sur 100. Le trait pointillé indique la moyenne des {N} boutiques.</figcaption>
+<figcaption>Échelle zoomée de 60 à 70/100 pour rendre lisibles les écarts entre secteurs ; trait pointillé : moyenne des {N} boutiques à {f(E["accessibilite"]["moyenne"])}/100. Entre parenthèses : écart du secteur à cette moyenne.</figcaption>
 </figure>
 {sector_table("cap-secteurs", "Score d’accessibilité par secteur (sur 100). « Fiches » : boutiques de la base. « Exploitables » : relevés retenus pour les calculs.")}
 <p>Chaque secteur a sa page détaillée, avec ses défauts les plus fréquents et une checklist de conformité :</p>
@@ -715,7 +826,6 @@ def build_sector(s):
 #   barometre-accessibilite-ecommerce-2026.html -> barometre/index.html            (/barometre/)
 #   barometre-<secteur>.html                   -> barometre/<secteur>/index.html  (/barometre/<secteur>/)
 import posixpath
-import re
 
 MAIN_DIR = "barometre"
 
