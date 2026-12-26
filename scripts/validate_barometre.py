@@ -77,11 +77,11 @@ A = E["accessibilite"]
 N = S["n_exploitables"]
 main_snips = [
     f"{f(A['moyenne'])}/100", f"médiane de {f(A['mediane'])}/100", f"de {A['min']} à {A['max']}/100",
-    f"{S['n_fiches']} boutiques", f"{N} boutiques", f"{S['n_ecartes_page_verification']} boutiques sur {S['n_fiches']}", f"{S['n_ecartes']} relevés", "du 23 au 25 décembre 2026", f"regroupées en {len(S['secteurs'])} secteurs",
+    f"{S['n_fiches']} boutiques", f"{N} boutiques", f"{S['n_ecartes_page_verification']} boutiques sur {S['n_fiches']}", f"{S['n_ecartes']} relevés", "le 26 décembre 2026", f"regroupées en {len(S['secteurs'])} secteurs",
     f"{E['accessibilite_sous_50']} boutiques sur {N}",
     f"{f(E['global']['moyenne'])}/100 en moyenne (médiane {f(E['global']['mediane'])}, de {E['global']['min']} à {E['global']['max']})",
     f"{f(S['ensemble_fiches']['accessibilite']['moyenne'])}/100",
-    f"{S['declaration_absente_fiches']} fiches sur {S['n_fiches']}",
+    f"{S['declaration_absente_fiches']} fiches sur {S['ensemble_fiches']['n']}",
 ]
 for s in S["secteurs"]:
     a = s["stats"]["accessibilite"]

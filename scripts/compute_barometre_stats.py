@@ -222,9 +222,14 @@ def load_fiches():
     prospects = data["active_prospects"]
     assert len(prospects) == 650, len(prospects)
     for p in prospects:
+        avant = p.get("duel_source_avant_option_a") or p["duel_source"]
+        scores_avant = p.get("scores_avant_option_a") or p["scores"]
         fiches.append({"vague": p["wave"], "slug": p["slug"], "sector": p["sector"], "site": p["site"],
-                       "duel": p["duel_source"], "global": p["scores"]["prospect_global"],
-                       "acc": p["scores"].get("prospect_accessibilite")})
+                       "duel": p["duel_source"], "duel_avant": avant,
+                       "global": p["scores"]["prospect_global"],
+                       "global_avant": scores_avant["prospect_global"],
+                       "acc": p["scores"].get("prospect_accessibilite"),
+                       "option_a": bool(p.get("option_a"))})
     by_slug = {f["slug"]: f for f in fiches}
     assert len(by_slug) == len(fiches), "slug en double dans campaigns.json"
     for vague, (folder, expected) in LATE_WAVES.items():
@@ -234,10 +239,10 @@ def load_fiches():
         assert in_campaign == {x["slug"] for x in selected}, vague
         for x in selected:
             f = by_slug[x["slug"]]
-            assert os.path.basename(f["duel"]) == x["duel_file"], (x["slug"], f["duel"], x["duel_file"])
+            assert os.path.basename(f["duel_avant"]) == x["duel_file"], (x["slug"], f["duel_avant"], x["duel_file"])
             assert domain_of(f["site"]) == domain_of(x["url"]), x["slug"]
             assert f["sector"] == x["sector"], x["slug"]
-            assert f["global"] == x["global_prospect"], x["slug"]
+            assert f["global_avant"] == x["global_prospect"], x["slug"]
     return fiches
 
 
@@ -270,6 +275,26 @@ def compute():
     rows = []
     used_overrides = set()
     for fch in uniques:
+        if not fch["option_a"]:
+            # Mesure Option A impossible (site injoignable). On garde la fiche dans la base,
+            # sans reprendre l'ancien relevé, pour ne pas mélanger deux méthodes.
+            sector = fch["sector"]
+            if fch["slug"] in REAFFECTATIONS:
+                group = REAFFECTATIONS[fch["slug"]]
+                used_overrides.add(fch["slug"])
+            else:
+                assert sector not in MIXED_LABELS, fch["slug"]
+                assert sector in sector_to_group, sector
+                group = sector_to_group[sector]
+            rows.append({
+                "vague": fch["vague"], "group": group, "sector": sector,
+                "global": None, "acc": None,
+                "exclu": "mesure_option_a_indisponible", "checks": {},
+                "date": None,
+                "comp_acc": None, "comp_global": None,
+                "comp_blocked": True,
+            })
+            continue
         duel = json.load(open(os.path.join(DATA_ROOT, fch["duel"]), encoding="utf-8"))
         pr = duel["prospect"]
         assert pr["global_score"] == fch["global"], fch["slug"]
@@ -315,6 +340,7 @@ def compute():
     raisons = Counter(r["exclu"] for r in excluded)
 
     def block(sel):
+        sel = [r for r in sel if r["acc"] is not None and r["global"] is not None]
         return {
             "n": len(sel),
             "accessibilite": describe([r["acc"] for r in sel]),
@@ -367,7 +393,7 @@ def compute():
         v["fiches"] += 1
         v["exploitables"] += 0 if r["exclu"] else 1
 
-    decl_all = sum(1 for r in rows if defect(r["checks"].get("accessibility_declaration")))
+    decl_all = sum(1 for r in rows if r["exclu"] != "mesure_option_a_indisponible" and defect(r["checks"].get("accessibility_declaration")))
 
     # Écart avec le concurrent direct : duels où la boutique ET le concurrent ont été mesurés sur leur vraie page.
     comparable = [r for r in usable if not r["comp_blocked"]]
@@ -389,10 +415,10 @@ def compute():
         ("ecart_global_median", r1(statistics.median(ggaps))),
     ])
     n_doublons_slug = len(fiches) - len({f["slug"] for f in fiches})
-    dates = sorted(r["date"] for r in rows)
+    dates = sorted(r["date"] for r in rows if r["date"])
 
     return OrderedDict([
-        ("source", "studio/data/campaigns.json (active_prospects, vagues 1 à 15), recoupé avec campaign_2026_12_25_wave{12,13,14,15}/waveNN_selected.json, et les fichiers de duel associés"),
+        ("source", "studio/data/campaigns.json (active_prospects, vagues 1 à 15), duels Option A dans option_a_reaudit/all/duels/, recoupé avec campaign_2026_12_25_wave{12,13,14,15}/waveNN_selected.json pour l'identité des fiches"),
         ("collecte", {"debut": dates[0], "fin": dates[-1], "libelle": "décembre 2026", "fuseau": "dates en heure de Paris"}),
         ("n_fiches_avant_dedoublonnage", n_avant_dedoublonnage),
         ("n_doublons_domaine", len(doublons)),

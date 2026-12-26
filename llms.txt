@@ -14,9 +14,9 @@
 - Contrôle DGCCRF.
 - Sanction DGCCRF : 7 500 € par infraction constatée pour une personne morale, 15 000 € en récidive dans le délai d'un an (art. R. 451-4 du Code de la consommation ; Code pénal, art. 131-13, 131-38, 132-11 et 132-15). Source : https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/professionnels-vos-produits-et-services-doivent-etre-conformes-la-directive-accessibilite
 
-## Chiffres mesurés (23/12/2026)
-- 25 boutiques françaises auditées : moyenne 56,6/100 (accessibilité 55,8/100), de 44 à 78/100.
-- 25 boutiques sur 25 sans déclaration d'accessibilité détectée ; 20 sur 25 sans données structurées Schema.org.
+## Chiffres mesurés (26/12/2026)
+- 646 boutiques françaises retenues sur 649 remesurées avec la méthode Option A : moyenne 70,5/100 (accessibilité 66,4/100), de 50 à 86/100. Sans lien visible vers la déclaration d'accessibilité, le score d'accessibilité est plafonné à 69/100.
+- 567 boutiques sur 646 sans déclaration d'accessibilité détectée ; 180 sur 646 sans données structurées Schema.org.
 - Limite : le pré-audit est automatisé et ne remplace pas un audit RGAA manuel complet.
 
 ## Livrable
