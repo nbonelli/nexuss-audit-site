@@ -587,3 +587,30 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
   .doc table.cmp tbody th{width:100%}
   .doc table.cmp td::before{margin-bottom:.1rem}
 }
+
+/* Suivi mensuel optionnel, sous le bloc Offre Pilote */
+.offer-follow{margin-top:1.4rem;padding:clamp(1.2rem,2.5vw,1.8rem);border:1px solid var(--slate-300);border-left:4px solid var(--amber);border-radius:6px;background:var(--slate-50)}
+.offer-follow h3{margin-bottom:.4rem}
+.offer-follow .price-row .p{font-weight:700;font-size:1.8rem;color:var(--navy)}
+.offer-follow ul{margin:.4rem 0 1rem;padding-left:1.2rem}
+.offer-follow li{margin:.25rem 0}
+.doc .juridiction{border:2px solid var(--navy);padding:.8rem 1rem;color:var(--navy)}
+
+/* Références clients : section masquée tant qu'aucune référence n'est renseignée */
+.references[hidden]{display:none}
+.refs-track{list-style:none;margin:0;padding:.25rem;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,calc((100% - 2rem) / 3));gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory}
+.ref-card{scroll-snap-align:start;border:1px solid var(--slate-300);border-radius:6px;padding:1.2rem;background:var(--white);display:flex;flex-direction:column;gap:.6rem}
+.ref-logo{max-height:48px;width:auto;object-fit:contain}
+.ref-brand{margin:0;font-weight:600;color:var(--navy)}
+.ref-sector{display:block;font-weight:400;font-size:.9rem;color:var(--slate-600)}
+.ref-quote{margin:0}
+.ref-quote blockquote{margin:0}
+.ref-quote figcaption{margin-top:.5rem;font-size:.92rem;color:var(--slate-600)}
+.ref-result{margin:auto 0 0;font-family:var(--mono);font-size:.9rem;color:var(--navy)}
+.refs-controls{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+.refs-controls[hidden]{display:none}
+.refs-btn{width:44px;height:44px;border:1px solid var(--navy);background:var(--white);color:var(--navy);border-radius:4px;font-size:1.2rem;cursor:pointer}
+.refs-btn:hover{background:var(--slate-100)}
+@media (max-width:980px){.refs-track{grid-auto-columns:minmax(0,calc((100% - 1rem) / 2))}}
+@media (max-width:640px){.refs-track{grid-auto-columns:minmax(0,100%)}}
+@media (prefers-reduced-motion:reduce){.refs-track{scroll-behavior:auto}}

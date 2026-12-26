@@ -416,6 +416,20 @@
       </div>
     </div>
 
+    <div class="offer-follow reveal" aria-labelledby="t-suivi">
+      <p class="side-kicker">Option après la livraison</p>
+      <h3 id="t-suivi">Suivi &amp; Maintien en conformité continu</h3>
+      <div class="price-row"><span class="p">350&#8239;€</span><span class="unit">HT / mois</span></div>
+      <p>Sans engagement de durée : résiliable à tout moment par simple e-mail, avec un préavis d’un mois fin de mois civil. Paiement annuel possible à 3&#8239;500&#8239;€ HT par an, soit 2 mois offerts.</p>
+      <ul>
+        <li>Scan automatique hebdomadaire : accessibilité (WCAG 2.2 AA / RGAA), vitesse mobile et SEO technique</li>
+        <li>Mise à jour de la déclaration d’accessibilité</li>
+        <li>Correctifs des régressions sur le périmètre livré, jusqu’à 3 heures par mois</li>
+      </ul>
+      <p class="src-line">En Offre Pilote, la remise de 1&#8239;400&#8239;€ a pour contrepartie un court témoignage écrit et l’autorisation de citer votre marque comme référence. Au Tarif Standard, toute citation est soumise à votre accord écrit préalable.</p>
+      <p class="src-line">Conditions détaillées dans les <a href="cgv.html">CGV</a>.</p>
+      </div>
+
     <ul class="garanties-op reveal" aria-label="Garanties opérationnelles">
       <li><strong>Branche Git / préproduction uniquement</strong><span>Aucune modification directe de votre boutique en ligne.</span></li>
       <li><strong>Validation conjointe avant mise en ligne</strong><span>Rien n’est publié sans votre accord écrit.</span></li>
@@ -443,6 +457,22 @@
           <li>Lisibilité machine : données structurées Schema.org, <span class="mono">robots.txt</span> et <span class="mono">llms.txt</span> en place</li>
           <li>Gain mesuré sur l’affichage mobile (LCP)</li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Références clients : la section reste masquée tant que NEXUSS_CLIENT_REFERENCES est vide. -->
+<section id="references" class="references" aria-labelledby="t-references" hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="t-references">Ils nous font confiance</h2>
+    </div>
+    <div class="refs-carousel" role="region" aria-roledescription="carrousel" aria-label="Témoignages de clients">
+      <ul class="refs-track" id="refs-track" tabindex="0" aria-live="polite"></ul>
+      <div class="refs-controls" hidden>
+        <button type="button" class="refs-btn" id="refs-prev" aria-label="Témoignage précédent" aria-controls="refs-track">&#8592;</button>
+        <button type="button" class="refs-btn" id="refs-next" aria-label="Témoignage suivant" aria-controls="refs-track">&#8594;</button>
       </div>
     </div>
   </div>
@@ -554,6 +584,7 @@
     <nav class="footer-links" aria-label="Informations légales"><a href="diagnostic-eaa/">Diagnostic accessibilité</a><a href="sanctions-accessibilite-dgccrf-ecommerce/">Guides dirigeants</a><a href="guides/">Guides</a><a href="accessibilite.html">Accessibilité</a><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU &amp; Confidentialité</a><a href="cgv.html">CGV</a></nav>
   </div>
 </footer>
+<script src="references.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
