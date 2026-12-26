@@ -416,7 +416,7 @@ def build_main():
 
 {faq_html(faq)}
 
-<nav class="related" aria-labelledby="t-rel"><h2 id="t-rel">À lire aussi</h2><ul><li><a href="diagnostic-eaa/">Diagnostic accessibilité EAA en 60 secondes</a></li><li><a href="sanctions-accessibilite-dgccrf-ecommerce/">Sanctions DGCCRF et décret 2026-883</a></li><li><a href="declaration-accessibilite-ecommerce/">Déclaration d’accessibilité e-commerce</a></li><li><a href="accessibilite-shopify-conformite-eaa/">Accessibilité Shopify</a></li><li><a href="accessibilite-prestashop-conformite-eaa/">Accessibilité PrestaShop</a></li><li><a href="accessibilite-woocommerce-conformite-eaa/">Accessibilité WooCommerce</a></li><li><a href="./#livrable">Aperçu du comparatif gratuit de 2 pages</a></li></ul></nav>
+<nav class="related" aria-labelledby="t-rel"><h2 id="t-rel">À lire aussi</h2><ul><li><a href="diagnostic-eaa/">Diagnostic accessibilité EAA en 60 secondes</a></li><li><a href="sanctions-accessibilite-dgccrf-ecommerce/">Sanctions DGCCRF pour l’accessibilité e-commerce</a></li><li><a href="declaration-accessibilite-ecommerce/">Déclaration d’accessibilité e-commerce</a></li><li><a href="accessibilite-shopify-conformite-eaa/">Accessibilité Shopify</a></li><li><a href="accessibilite-prestashop-conformite-eaa/">Accessibilité PrestaShop</a></li><li><a href="accessibilite-woocommerce-conformite-eaa/">Accessibilité WooCommerce</a></li><li><a href="./#livrable">Aperçu du comparatif gratuit de 2 pages</a></li></ul></nav>
 </article>
 </main>
 """
