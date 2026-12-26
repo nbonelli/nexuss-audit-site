@@ -65,6 +65,7 @@
 - [Déclaration d’accessibilité e-commerce](https://nexussaudit.fr/declaration-accessibilite-ecommerce/) : contenu, emplacement, modèle et mentions à prévoir.
 - [Vitesse mobile et accessibilité](https://nexussaudit.fr/vitesse-mobile-conversion-ecommerce/) : pourquoi un site lent et non conforme perd des commandes.
 - [Boutique e-commerce lisible par ChatGPT, Perplexity et Google](https://nexussaudit.fr/referencement-ia-ecommerce/) : données structurées et pages propres.
+- [RGAA 5 et WCAG 2.2 en 2027 pour une boutique e-commerce](https://nexussaudit.fr/rgaa-5-wcag-2-2-ecommerce-2027/) : version bêta du 17 décembre 2026, règle du point bloquant, 126 critères WCAG 2.2, cadre applicable aux PME e-commerce et absence de certification officielle RGAA.
 
 ## Contact
 - nathan.bonelli@nexussaudit.fr
