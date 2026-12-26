@@ -230,7 +230,7 @@ def cta_box(sector=None):
     cible = f" pour votre boutique {sector}" if sector else ""
     return f"""<aside class="cta-box" aria-labelledby="t-cta">
   <h2 id="t-cta">Où se situe votre boutique&nbsp;?</h2>
-  <p>Je mesure votre page d’accueil, une fiche produit et votre panier sur mobile, puis je vous envoie un pré-audit PDF de 2 pages{cible}, gratuit et sans engagement. Si vous voulez corriger, l’Offre Client Pilote coûte 2 500 € HT au lieu de 3 900 € HT, pour les 3 premières boutiques par secteur. L’intervention dure 3 semaines, sur une copie de préproduction.</p>
+  <p>Je mesure votre page d’accueil, une fiche produit et votre panier sur mobile, puis je vous envoie un pré-audit PDF de 2 pages{cible}, gratuit et sans engagement. Si vous voulez corriger, l’Offre Client Pilote coûte 2 500 € HT au lieu de 3 900 € HT, pour les 3 premières boutiques par secteur. L’intervention dure 3 semaines, sur une copie de préproduction. Le délai de 3 semaines démarre à réception de l’accès au code (ou au CMS) et de l’acompte de 40 %.</p>
   <div class="cta-row"><a class="btn btn-primary" href="./#contact">Demander mon pré-audit gratuit (2&nbsp;pages)</a><a class="btn btn-ghost" href="diagnostic-eaa/">Faire le diagnostic en 60&nbsp;secondes</a></div>
 </aside>"""
 
