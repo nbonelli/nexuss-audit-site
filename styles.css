@@ -205,7 +205,7 @@ table.cmp .price{font-family:var(--sans);font-weight:600;font-variant-numeric:ta
 .sources details summary::-webkit-details-marker{display:none}
 .sources details summary::before{content:counter(src,decimal-leading-zero);font-family:var(--mono);font-size:.85rem;color:var(--muted)}
 .sources details summary::after{content:"+";font-family:var(--mono);font-size:1.2rem;color:var(--slate-500);justify-self:end}
-.sources details[open] summary::after{content:"\\2212"}
+.sources details[open] summary::after{content:"\2212"}
 .sources .body{padding:0 0 1.1rem 3.2rem;font-size:.95rem}
 .sources .body p{margin:0 0 .4rem}
 .sources .claim{font-weight:500;color:var(--navy)}
@@ -215,7 +215,7 @@ table.cmp .price{font-family:var(--sans);font-weight:600;font-variant-numeric:ta
 .faq summary{list-style:none;cursor:pointer;padding:1.05rem 2rem 1.05rem 0;font-weight:500;color:var(--navy);position:relative;font-size:1.05rem}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:.2rem;top:.9rem;font-family:var(--mono);font-size:1.25rem;color:var(--slate-500)}
-.faq details[open] summary::after{content:"\\2212"}
+.faq details[open] summary::after{content:"\2212"}
 .faq details p{padding:0 2rem .6rem 0;max-width:70ch}
 
 /* Contact */
@@ -569,6 +569,8 @@ footer .footer-links{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
 @media (max-width:760px){.baro-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.baro-kpis div+div{padding-left:1.2rem;border-left:1px solid var(--rule);border-top:0}.baro-kpis div:nth-child(odd){padding-left:0;border-left:0}.baro-kpis div:nth-child(n+3){border-top:1px solid var(--rule)}}
 .baro-figure{margin:1.2rem 0 1.6rem;padding:0}
 .baro-figure .baro-chart{width:100%;max-width:560px;height:auto;margin-inline:auto}
+.baro-figure .baro-chart-narrow{display:none;max-width:360px}
+@media (max-width:560px){.baro-figure .baro-chart-wide{display:none}.baro-figure .baro-chart-narrow{display:block}}
 .baro-figure figcaption{font-size:.875rem;color:var(--muted);margin-top:.5rem}
 .baro-table td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .baro-sectors{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.2rem 1.6rem}
