@@ -167,11 +167,11 @@
 <main id="contenu" class="wrap guide" tabindex="-1">
 <nav class="breadcrumb" aria-label="Fil d’Ariane"><ol><li><a href="../">Accueil</a></li><li aria-current="page">Accessibilité WooCommerce</li></ol></nav>
 <article class="doc">
-  <h1>Accessibilité WooCommerce : corriger vos plugins et votre tunnel mobile</h1>
+  <h1>Accessibilité WooCommerce&nbsp;: corriger vos plugins et votre tunnel mobile</h1>
   <p class="chapo">Une boutique WooCommerce repose sur WordPress, un thème et une série d’extensions. L’accessibilité et la vitesse mobile dépendent des mêmes choix techniques, donc les corriger ensemble évite de payer deux fois le même travail. NEXUSS le fait en 3 semaines, à forfait fixe.</p>
   <p class="maj">Par Nathan Bonelli, ingénieur web senior. Mis à jour le 24 décembre 2026.</p>
 <h2>Ce qui rend WooCommerce particulier</h2>
-<p>WooCommerce est une extension de WordPress. La boutique hérite donc du thème, du constructeur de pages éventuel et de toutes les extensions installées : paiement, livraison, cookies, avis, SEO, cache, formulaires. Chaque extension peut ajouter des scripts et des éléments d’interface.</p>
+<p>WooCommerce est une extension de WordPress. La boutique hérite donc du thème, du constructeur de pages éventuel et de toutes les extensions installées&nbsp;: paiement, livraison, cookies, avis, SEO, cache, formulaires. Chaque extension peut ajouter des scripts et des éléments d’interface.</p>
 <p>Ces ajouts ont deux effets fréquents. Ils ralentissent le chargement sur mobile, et ils introduisent des composants difficiles à utiliser au clavier ou mal annoncés par les lecteurs d’écran. Traiter les deux sujets dans la même intervention évite qu’une correction de vitesse casse l’accessibilité, ou l’inverse.</p>
 
 <h2>Les points bloquants fréquents sur WooCommerce</h2>
@@ -185,19 +185,19 @@
 </ul>
 
 <h2>Performance mobile et accessibilité ensemble</h2>
-<p>Un client sur mobile qui attend trop longtemps quitte la page, et un client qui ne peut pas utiliser le formulaire de commande au clavier ne peut pas acheter. Les deux problèmes se règlent souvent au même endroit : scripts inutiles, images mal dimensionnées, composants d’extensions remplacés par du HTML simple.</p>
-<p>Le déroulé NEXUSS :</p>
+<p>Un client sur mobile qui attend trop longtemps quitte la page, et un client qui ne peut pas utiliser le formulaire de commande au clavier ne peut pas acheter. Les deux problèmes se règlent souvent au même endroit&nbsp;: scripts inutiles, images mal dimensionnées, composants d’extensions remplacés par du HTML simple.</p>
+<p>Le déroulé NEXUSS&nbsp;:</p>
 <ol>
   <li>Mesure de la vitesse mobile et relevé d’accessibilité du parcours d’achat, à une date précise.</li>
-  <li>Corrections sur une copie de préproduction : thème enfant, réglages des extensions, scripts.</li>
+  <li>Corrections sur une copie de préproduction&nbsp;: thème enfant, réglages des extensions, scripts.</li>
   <li>Ajout de l’information sur l’accessibilité et des données structurées produit si elles manquent.</li>
   <li>Nouvelle mesure dans les mêmes conditions et rapport avant/après.</li>
 </ol>
 <p>Sur WooCommerce, un défaut d’accessibilité peut venir du thème WordPress, de l’extension WooCommerce ou d’une extension ajoutée. Les corrections les plus utiles portent sur le thème, les filtres de catalogue et le tunnel de commande, et elles se font dans un thème enfant pour durer.</p>
 <h2>Pourquoi WooCommerce demande une attention particulière</h2>
-<p>WooCommerce est une extension de WordPress. Une boutique repose donc sur trois couches : le thème WordPress, l’extension WooCommerce et les extensions ajoutées (filtres, paiement, avis, constructeur de pages). Un défaut peut venir de n’importe laquelle, et une mise à jour de WordPress ou d’une extension peut modifier le code affiché. Il faut donc vérifier le parcours réel, puis corriger dans la bonne couche, de préférence dans un thème enfant pour ne pas perdre les corrections à la prochaine mise à jour.</p>
+<p>WooCommerce est une extension de WordPress. Une boutique repose donc sur trois couches&nbsp;: le thème WordPress, l’extension WooCommerce et les extensions ajoutées (filtres, paiement, avis, constructeur de pages). Un défaut peut venir de n’importe laquelle, et une mise à jour de WordPress ou d’une extension peut modifier le code affiché. Il faut donc vérifier le parcours réel, puis corriger dans la bonne couche, de préférence dans un thème enfant pour ne pas perdre les corrections à la prochaine mise à jour.</p>
 
-<h2>Le thème : les défauts les plus courants</h2>
+<h2>Le thème&nbsp;: les défauts les plus courants</h2>
 <ul>
   <li><strong>Constructeur de pages.</strong> Certains constructeurs produisent des boutons en <code>&lt;div&gt;</code>, des titres choisis pour leur taille et des textes posés sur des images peu contrastées.</li>
   <li><strong>Menu et recherche.</strong> Icône de recherche ou de panier sans nom accessible, menu mobile qui ne se ferme pas au clavier.</li>
@@ -206,11 +206,11 @@
 </ul>
 
 <h2>Les filtres de catalogue</h2>
-<p>Les filtres par prix, taille, couleur ou marque sont souvent ajoutés par une extension. Ils posent trois problèmes fréquents :</p>
+<p>Les filtres par prix, taille, couleur ou marque sont souvent ajoutés par une extension. Ils posent trois problèmes fréquents&nbsp;:</p>
 <ul>
-  <li>les curseurs de prix ne se manipulent qu’à la souris ;</li>
-  <li>les cases à cocher sont remplacées par des pastilles de couleur sans libellé ;</li>
-  <li>la liste de produits se met à jour sans annoncer combien de produits restent affichés.</li>
+  <li>Les curseurs de prix ne se manipulent qu’à la souris.</li>
+  <li>Les cases à cocher sont remplacées par des pastilles de couleur sans libellé.</li>
+  <li>La liste de produits se met à jour sans annoncer combien de produits restent affichés.</li>
 </ul>
 <p>La correction consiste à utiliser de vrais champs de formulaire avec leur étiquette, à doubler la couleur par un nom écrit, et à annoncer le résultat dans une zone <code>aria-live</code>.</p>
 
@@ -228,12 +228,12 @@
   </tbody>
 </table>
 </div>
-<div class="callout"><p>WooCommerce propose deux tunnels de commande selon la version et les réglages : le tunnel classique et le tunnel par blocs. Vérifiez lequel est actif sur votre boutique, parce que les corrections ne se font pas au même endroit.</p></div>
+<div class="callout"><p>WooCommerce propose deux tunnels de commande selon la version et les réglages&nbsp;: le tunnel classique et le tunnel par blocs. Vérifiez lequel est actif sur votre boutique, parce que les corrections ne se font pas au même endroit.</p></div>
 
 <h2>Méthode de correction en 5 étapes</h2>
 <ol>
-  <li>Relever le parcours complet : accueil, catégorie, fiche produit, panier, commande, compte client.</li>
-  <li>Identifier la couche responsable de chaque défaut : thème, WooCommerce ou extension.</li>
+  <li>Relever le parcours complet&nbsp;: accueil, catégorie, fiche produit, panier, commande, compte client.</li>
+  <li>Identifier la couche responsable de chaque défaut&nbsp;: thème, WooCommerce ou extension.</li>
   <li>Créer un thème enfant si ce n’est pas déjà fait, puis corriger sur une copie de préproduction.</li>
   <li>Remplacer ou régler les extensions qui bloquent le clavier ou le lecteur d’écran.</li>
   <li>Mesurer à nouveau, rédiger l’information sur l’accessibilité et publier après validation.</li>
@@ -241,11 +241,12 @@
 <h2>Ce que propose NEXUSS</h2>
 <p>NEXUSS corrige votre boutique dans son code existant, sans widget ni surcouche d’accessibilité. L’intervention dure 3 semaines (15 jours ouvrés) et se fait sur une branche ou une copie de préproduction, donc votre boutique reste en ligne. Le délai de 3 semaines démarre à réception de l’accès au code (ou au CMS) et de l’acompte de 40 %.</p>
 <ul>
-  <li><strong>Offre Client Pilote : 2 500 € HT</strong> au lieu de 3 900 € HT, pour les 3 premières boutiques de chaque secteur, en échange d’un court témoignage et du droit de citer les chiffres avant/après.</li>
-  <li><strong>Forfait Standard : 3 900 € HT</strong>, une fois les places pilotes du secteur prises.</li>
-  <li><strong>Garantie de résultat technique mesuré</strong> : les critères de réussite sont écrits au devis. Si l’un d’eux n’est pas atteint à la livraison, la correction est gratuite sous 7 jours ou vous êtes remboursé intégralement.</li>
+  <li><strong>Offre Client Pilote&nbsp;: 2 500 € HT</strong> au lieu de 3 900 € HT, pour les 3 premières boutiques de chaque secteur, en échange d’un court témoignage et du droit de citer les chiffres avant/après.</li>
+  <li><strong>Forfait Standard&nbsp;: 3 900 € HT</strong>, une fois les places pilotes du secteur prises.</li>
+  <li><strong>Suivi mensuel optionnel&nbsp;: 350&nbsp;€&nbsp;HT/mois</strong> (sans engagement, résiliable avec un mois de préavis fin de mois civil)&nbsp;: scan automatique hebdomadaire, mise à jour de la déclaration d’accessibilité et correction des régressions jusqu’à 3&nbsp;heures par mois.</li>
+  <li><strong>Garantie de résultat technique mesuré</strong>&nbsp;: les critères de réussite sont écrits au devis. Si l’un d’eux n’est pas atteint à la livraison, la correction est gratuite sous 7 jours ou vous êtes remboursé intégralement.</li>
 </ul>
-<p>Avant tout engagement, vous recevez un comparatif gratuit de 2 pages : vos mesures sur mobile, votre position face à un concurrent direct et 3 priorités expliquées sans jargon. Aucun chiffre d’affaires n’est promis, parce que seuls les scores techniques se mesurent avant et après.</p>
+<p>Avant tout engagement, vous recevez un comparatif gratuit de 2 pages&nbsp;: vos mesures sur mobile, votre position face à un concurrent direct et 3 priorités expliquées sans jargon. Aucun chiffre d’affaires n’est promis, parce que seuls les scores techniques se mesurent avant et après.</p>
 <section class="faq" aria-labelledby="t-faq"><h2 id="t-faq">Questions fréquentes</h2>
 <details><summary>Une extension d’accessibilité WordPress suffit-elle ?</summary><p>Non. Ces extensions ajoutent souvent un menu de réglages d’affichage, mais elles ne corrigent pas les défauts du thème et des autres extensions. La conformité se vérifie sur le code réel de la boutique.</p></details>
 <details><summary>Peut-on améliorer la vitesse sans dégrader l’accessibilité ?</summary><p>Oui, à condition de vérifier les deux après chaque correction. Certaines optimisations, comme le chargement différé mal réglé, peuvent masquer du contenu aux lecteurs d’écran.</p></details>
@@ -255,13 +256,13 @@
 <details><summary>Les extensions de filtres sont-elles souvent en cause ?</summary><p>Oui, surtout quand elles remplacent les champs natifs par des éléments graphiques sans étiquette ou sans usage au clavier.</p></details>
 <details><summary>Le tunnel par blocs se corrige-t-il comme le tunnel classique ?</summary><p>Le principe est le même, mais le code et les réglages diffèrent. Il faut d’abord vérifier quel tunnel est actif.</p></details>
 </section>
-<p class="src-line">Sources : <a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/professionnels-vos-produits-et-services-doivent-etre-conformes-la-directive-accessibilite" rel="noopener">DGCCRF, fiche pratique directive Accessibilité</a>, <a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-e-commerce/accessibilite-des-sites-de-e-commerce" rel="noopener">France Num, accessibilité des sites e-commerce</a>. Ces pages donnent une information générale et ne remplacent pas un avis juridique.</p>
+<p class="src-line">Sources&nbsp;: <a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/professionnels-vos-produits-et-services-doivent-etre-conformes-la-directive-accessibilite" rel="noopener">DGCCRF, fiche pratique directive Accessibilité</a>, <a href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-e-commerce/accessibilite-des-sites-de-e-commerce" rel="noopener">France Num, accessibilité des sites e-commerce</a>. Ces pages donnent une information générale et ne remplacent pas un avis juridique.</p>
 <aside class="cta-box" aria-labelledby="t-cta">
   <h2 id="t-cta">Sachez où en est votre boutique avant un contrôle</h2>
   <p>Répondez à 5 questions en 60 secondes pour connaître votre statut, ou demandez directement votre pré-audit PDF personnalisé de 2 pages. Vous le recevez sous 24&nbsp;h, gratuitement et sans engagement.</p>
   <div class="cta-row"><a class="btn btn-primary" href="../diagnostic-eaa/">Faire le diagnostic en 60&nbsp;secondes</a><a class="btn btn-ghost" href="../#contact">Demander mon pré-audit PDF (2&nbsp;pages)</a></div>
 </aside>
-<nav class="related" aria-labelledby="t-rel"><h2 id="t-rel">À lire aussi</h2><ul><li><a href="../diagnostic-eaa/">Diagnostic accessibilité EAA en 60 secondes</a></li><li><a href="../sanctions-accessibilite-dgccrf-ecommerce/">Sanctions DGCCRF pour l’accessibilité e-commerce</a></li><li><a href="../accessibilite-shopify-conformite-eaa/">Accessibilité Shopify</a></li><li><a href="../accessibilite-prestashop-conformite-eaa/">Accessibilité PrestaShop</a></li><li><a href="../declaration-accessibilite-ecommerce/">Déclaration d’accessibilité e-commerce</a></li><li><a href="../#livrable">Aperçu du comparatif gratuit de 2 pages</a></li><li><a href="../guides/">Tous les guides NEXUSS</a></li><li><a href="../barometre/">Baromètre accessibilité e-commerce 2026 : 650 boutiques mesurées</a></li></ul></nav>
+<nav class="related" aria-labelledby="t-rel"><h2 id="t-rel">À lire aussi</h2><ul><li><a href="../diagnostic-eaa/">Diagnostic accessibilité EAA en 60 secondes</a></li><li><a href="../sanctions-accessibilite-dgccrf-ecommerce/">Sanctions DGCCRF pour l’accessibilité e-commerce</a></li><li><a href="../accessibilite-shopify-conformite-eaa/">Accessibilité Shopify</a></li><li><a href="../accessibilite-prestashop-conformite-eaa/">Accessibilité PrestaShop</a></li><li><a href="../declaration-accessibilite-ecommerce/">Déclaration d’accessibilité e-commerce</a></li><li><a href="../#livrable">Aperçu du comparatif gratuit de 2 pages</a></li><li><a href="../guides/">Tous les guides NEXUSS</a></li><li><a href="../barometre/">Baromètre accessibilité e-commerce 2026&nbsp;: 650 boutiques mesurées</a></li></ul></nav>
 </article>
 </main>
 <footer><div class="wrap"><img src="../assets/nexuss-logo-light.svg" alt="NEXUSS, audit et performance web" width="320" height="72"><span>NEXUSS, auto-entreprise de Nathan Bonelli</span><nav class="footer-links" aria-label="Informations légales"><a href="../">Accueil</a><a href="../diagnostic-eaa/">Diagnostic accessibilité</a><a href="../sanctions-accessibilite-dgccrf-ecommerce/">Guides dirigeants</a><a href="../guides/">Guides</a><a href="../accessibilite.html">Accessibilité</a><a href="../mentions-legales.html">Mentions légales</a><a href="../cgu.html">CGU &amp; Confidentialité</a><a href="../cgv.html">CGV</a></nav></div></footer>

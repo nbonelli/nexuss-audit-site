@@ -6,6 +6,7 @@
 - Comparatif gratuit de 2 pages : scores de la boutique, défauts relevés, position face à un concurrent direct.
 - Offre Client Pilote : 2 500 € HT, limitée aux 3 premières boutiques par secteur, contre un court témoignage et le droit de citer les chiffres avant/après.
 - Forfait Standard : 3 900 € HT.
+- Suivi mensuel optionnel : 350 € HT/mois (sans engagement, résiliable avec un mois de préavis fin de mois civil) : scan automatique hebdomadaire, mise à jour de la déclaration d’accessibilité et correction des régressions jusqu’à 3 heures par mois.
 - Délai : 3 semaines (15 jours ouvrés), sur une branche ou copie de préproduction, sans coupure de la boutique. Le délai de 3 semaines démarre à réception de l'accès au code (ou au CMS) et de l'acompte de 40 %.
 - Garantie : si un critère technique écrit au devis n'est pas atteint à la livraison, correction gratuite sous 7 jours ou remboursement intégral.
 
